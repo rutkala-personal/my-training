@@ -2,7 +2,9 @@
   "name": "my-training",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -25,6 +27,7 @@
     "tailwindcss-safe-area": "2.0.0",
     "typescript": "5.9.3",
     "vite": "8.4.6",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }

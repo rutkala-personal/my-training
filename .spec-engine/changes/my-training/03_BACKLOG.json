@@ -401,7 +401,7 @@
    "ticket_id": "CORE-006",
    "title": "Script that guards the module borders",
    "release": 1,
-   "objective": "tests/shared/borders.ts reads .spec-engine/design.json and every import under client/src. It prints each import from one module into another that mayImport does not name, and ends with code 1 when there is one. client/src/core may import no other module. Two imports of v1 are on its list of known ones and pass until their files go: ../plans/format in client/src/session/SessionScreen.tsx and in client/src/history/HistoryScreen.tsx.",
+   "objective": "tests/shared/borders.ts reads .spec-engine/changes/my-training/design.json and every import under client/src. It prints each import from one module into another that mayImport does not name, and ends with code 1 when there is one. client/src/core may import no other module. Two imports of v1 are on its list of known ones and pass until their files go: ../plans/format in client/src/session/SessionScreen.tsx and in client/src/history/HistoryScreen.tsx.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
