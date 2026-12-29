@@ -28,12 +28,22 @@ One user, Radek (Q5). Wants to know why a movement works, not only which muscles
 - The phone is the only place the data lives, so an export is the only copy outside it.
 
 ## 8. Apportioning of requirements
-Nothing is left out. The order is set at Gate 3. My proposal: release 1 holds the foundation, the atlas, the body map and the link to today's plans; release 2 holds weeks, blocks, sets and planned against done; release 3 holds suggestions, swaps and the deep texts.
+Release 1 holds the foundation, the atlas, the body map and the plan on the body; release 2 holds weeks, blocks, sets and planned against done; release 3 holds suggestions, swaps and the deep texts. This order is Claude's proposal.
+
+Asked for in the first message and left out by Claude, with the reason:
+- RPE as a second scale: it is the same fact as reps in reserve, counted from the other end (RPE 8 = 2 in reserve). One scale keeps results comparable.
+- A name for the kind of split: the body and the list of groups show what each session trains, so a label adds nothing.
+- Macrocycle as a word: a plan holds several blocks in a row (PLN-01), which is the same thing.
+- Readiness, session RPE and recovery colours: refused by the owner (Q2).
 
 ## 9. Definitions
 | Term | Meaning |
 |---|---|
-| Hard set | A working set that is not a warm-up. A set logged with 5 or more reps in reserve does not count |
+| Hard set | Every set except a warm-up. A drop set with all its drops is one (SET-03). A set logged with 5 or more reps in reserve does not count, and neither do stretching and cardio. The 5 is our number |
+| Success | Every working set reached its target reps at the target load |
+| Result of an exercise | The best estimated one-rep maximum of the session (ANA-06). With more than 10 reps or without a load: the most reps, seconds or distance at the same load. Sessions of a deload are not compared |
+| Group, muscle | 16 groups for plans and overviews, 35 muscles below them for exercises and the figure. The list stands in the design, section 8; the names are checked in `muscle-names.md` |
+| Week | 7 days from Monday. With a cycle of 7 days both views show the same |
 | Share | How much a muscle takes part: primary counts 1, secondary 0.5, light 0 |
 | Load of a muscle | Sum of hard sets × share |
 | Load of a group | For each set, the highest share among its muscles, then summed. One squat set counts once for quadriceps, not once per muscle |
@@ -43,7 +53,7 @@ Nothing is left out. The order is set at Gate 3. My proposal: release 1 holds th
 | Main lifts | Squat, deadlift, bench press, overhead press, row, pull-up |
 
 ## 10. References
-The opening of SPECIFY with the eight questions and answers, the review of the earlier code and the research. Q1 to Q8 name the owner's answers in `questions.md`, R-1 to R-61 the findings listed under Supporting information.
+The opening of SPECIFY with the eight questions and answers, the review of the earlier code and the research. Q1 to Q8 name the owner's answers in `questions.md`, R-1 to R-61 the findings listed under Supporting information. "brief" is the first message of this project. It was written by another assistant (Muse) from the owner's account: the wish to connect atlas, plan and body is given there as the owner's, the rest is research by that assistant. So "brief" is not the owner's own word.
 
 ## 11. External interfaces
 A phone screen used by touch, and files the user saves or opens. No other product is connected.
@@ -57,16 +67,16 @@ A phone screen used by touch, and files the user saves or opens. No other produc
 Status: new
 Source: proposal
 
-**FND-02** A copy of the data from before the upgrade is kept, and one action brings it back.
+**FND-02** A copy of the data from before the upgrade is kept, and one action brings it back. Before that the app says how many sessions recorded since then would be lost, and offers to export them.
 Status: new
 Source: proposal
 
-**FND-04** When stored data comes from a newer version than the app, the app says so and changes nothing. It never opens as if empty.
+**FND-04** A version of the app that meets data of a newer version opens it when the newer version only added things, and keeps what it does not know. Otherwise it says so and changes nothing. It never opens as if empty.
 Status: change
 Source: proposal
 
 #### Feature: Languages
-**FND-05** All screens, muscle names, exercise names and explanations exist in Polish and English, with a switch that works at once and is remembered.
+**FND-05** All screens, muscle names and explanations exist in Polish and English, exercise names as far as FND-06 allows, with a switch that works at once and is remembered.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
@@ -111,7 +121,7 @@ Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?threa
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS5KBwvoy1ghNBjtMhcVjJjB
 
-**ATL-08** The page plays a looping demonstration. Without one it says so.
+**ATL-08** The page of an exercise plays a looping demonstration. In a session plan each exercise can play it too, without leaving the plan. Where none exists the app says so.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, R-9, proposal
 
@@ -119,11 +129,11 @@ Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?threa
 Status: new
 Source: R-4
 
-**ATL-10** The page shows instructions, equipment, related variants and the user's own history with the exercise.
+**ATL-10** The page shows instructions, equipment, related variants and the user's own history with the exercise. It also shows difficulty, cues for good form, common mistakes and cautions, each where a named source has them.
 Status: new
-Source: proposal
+Source: brief, proposal
 
-**ATL-11** An entry nobody has checked is marked "not checked". The exercises in the user's plans are checked first.
+**ATL-11** An entry that was not compared with a second source is marked "not checked". The main lifts are compared before the first release. The user can mark any other entry as checked.
 Status: new
 Source: proposal
 
@@ -148,7 +158,7 @@ Source: proposal
 ### Module: Body map
 
 #### Feature: Showing load
-**BOD-01** One figure, front and back, is coloured by an exercise, a session, a cycle, a block, or what was done.
+**BOD-01** One figure, front and back, is coloured by an exercise, a session, a week, a cycle, a block, or what was done.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
@@ -184,9 +194,9 @@ Source: R-60, R-61
 Status: new
 Source: brief, proposal
 
-**PLN-02** A session plan can be used alone or placed in a cycle.
+**PLN-02** A session plan can be used alone or placed in a cycle. Its exercises have an order and can stand in three parts: warm-up, main part and finish.
 Status: change
-Source: R-10
+Source: R-10, brief
 
 **PLN-03** Placing sessions in a cycle creates planned sessions with dates. A session can be moved to another day, and the rest of the cycle stays or moves with it, as the user chooses.
 Status: new
@@ -201,17 +211,13 @@ Status: new
 Source: proposal
 
 #### Feature: What the body will do
-**PLN-06** A session, cycle and block each show their planned load on the body and as a list by group.
+**PLN-06** A session, week, cycle and block each show their planned load on the body and as a list by group.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
-**PLN-07** When a block aims at muscle growth, a group below 10 hard sets in 7 days is marked "low". The user can set another line for each group. A deload gets no "low" marks, because fewer sets are its purpose.
+**PLN-07** A group below 10 hard sets in 7 days is marked "low", in the plan and afterwards. The user can set another line for each group and can switch the marks off for a block with another aim than growth. A deload gets no marks, because fewer sets are its purpose.
 Status: new
 Source: R-12, R-3, proposal, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz
-
-**PLN-08** A group planned more than half above the user's own average of the last four weeks is marked "more than usual". The app does not say "too much".
-Status: new
-Source: proposal
 
 **PLN-09** Changing a plan updates the body at once, before saving.
 Status: new
@@ -238,7 +244,7 @@ Status: new
 Source: proposal
 
 #### Feature: Targets
-**SET-04** A set can have a target of reps or a range of reps, seconds, load, reps in reserve and tempo. Every target is optional.
+**SET-04** A set can have a target of reps or a range of reps, seconds, distance, load, reps in reserve, tempo and rest. The load is given in kilograms or as a percentage of the estimated one-rep maximum (ANA-06). Every target is optional.
 Status: new
 Source: R-14, brief, proposal
 
@@ -247,26 +253,26 @@ Status: new
 Source: proposal
 
 #### Feature: Next load
-**SET-06** Each exercise can have a rule: add load after every success, add load once all sets reach the top of the range, or add load when more reps stayed in reserve than the target asks. The step is set for each exercise.
+**SET-06** Each exercise can have a rule: add load after every success (section 9), add load once all sets reach the top of the range, or add load when more reps stayed in reserve than the target asks. The step is set for each exercise.
 Status: new
-Source: brief, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
+Source: brief, proposal
 
 **SET-07** When a rule is met, the app proposes the next load with the rule and the numbers behind it. Nothing changes until the user accepts. "No" is remembered for that session.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
-**SET-08** When two or more exercises of a cycle fall below their last result twice in a row, the app proposes a deload. It uses the log only.
+**SET-08** When two or more exercises of a cycle have a lower result (section 9) than the time before, twice in a row, the app proposes a deload. It uses the log only.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis, proposal
 
 ### Module: Session and log
 
 #### Feature: Following a session
-**SES-01** Each set stands with its target and last result. One tap records the set as planned; a change takes a second step.
+**SES-01** Each set stands with its target and last result. One tap records the set as planned, without scrolling to it; a change takes a second step.
 Status: change
-Source: R-16, R-35
+Source: R-16, R-35, proposal
 
-**SES-02** Recording a set starts its rest time. The timer keeps the right time when the phone is locked or the app is left.
+**SES-02** Recording a set starts its rest time: the one set for it, or else the usual one of the user. The timer keeps the right time when the phone is locked or the app is left.
 Status: change
 Source: R-16
 
@@ -287,7 +293,7 @@ Status: new
 Source: R-33
 
 #### Feature: What the log keeps
-**SES-06** Each set is recorded on its own: kind, reps or seconds, load, reps in reserve, and time.
+**SES-06** Each set is recorded on its own: kind, reps, seconds or distance, load, reps in reserve, and time.
 Status: change
 Source: brief, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
@@ -306,7 +312,7 @@ Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?threa
 ### Module: Analysis
 
 #### Feature: Planned against done
-**ANA-01** After a session, cycle or block the body shows planned, done, and the difference by muscle and group.
+**ANA-01** After a session, week, cycle or block the body shows planned, done, and the difference by muscle and group.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
@@ -331,10 +337,6 @@ Source: brief, proposal
 **ANA-06** An estimated one-rep maximum is given only from sets of 10 reps or fewer. It is always called an estimate and names its formula.
 Status: new
 Source: R-15, R-59
-
-**ANA-07** Records are kept for each exercise: heaviest load, most reps at a load, best estimate.
-Status: new
-Source: proposal
 
 #### Feature: History
 **ANA-09** Past sessions, totals and the history of each exercise are shown.
@@ -364,7 +366,7 @@ Source: R-18
 Status: new
 Source: R-19, R-58, proposal
 
-**SWP-06** When an exercise has not improved in four sessions, the app may propose a swap. The user accepts or refuses.
+**SWP-06** When an exercise has had no better result (section 9) in four sessions, the app may propose a swap. The user accepts or refuses.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
@@ -394,7 +396,7 @@ Source: existing client/src/today/nextSession.ts, R-45, R-46
 Status: change
 Source: proposal
 
-**TOD-03** The next session is shown with its body and, after a week of data, the groups still low in this cycle.
+**TOD-03** The next session is shown with its body and, after a week of data, the groups that are low in the last 7 days (PLN-07).
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
@@ -422,7 +424,7 @@ Source: R-21, proposal
 Status: new
 Source: R-21
 
-**FIL-06** All data can be erased in the app, after a question and an offer to export.
+**FIL-06** All data can be erased in the app, with archived plans and the copy from before an upgrade, after a question and an offer to export.
 Status: new
 Source: proposal
 
@@ -462,10 +464,6 @@ Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSFUbRm6u5HKKarYQcR4h56o, proposal
 
 ## 13. Usability requirements
-**USE-01** A set done as planned is recorded with one tap, one-handed, without scrolling to it.
-Status: new
-Source: proposal
-
 **USE-02** The app meets WCAG 2.2 level AA. Page zoom works. Load is never shown by colour alone: number or label stands beside it.
 Status: new
 Source: R-5, R-30, R-34, R-51, R-55
@@ -478,7 +476,7 @@ Source: proposal
 Status: new
 Source: R-44, proposal
 
-**USE-05** The app says when a new version waits. It starts at the next opening and never in the middle of a session.
+**USE-05** The app says when a new version waits. It starts the next time the app is opened while no session is running or interrupted.
 Status: new
 Source: proposal
 
@@ -490,8 +488,12 @@ Source: proposal
 Status: change
 Source: proposal
 
+**USE-08** The app uses the colours of the zohelo project, light and dark. Colours that zohelo does not have, such as the steps of load on the body, are derived from them and fit USE-02.
+Status: new
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSGUMkcwTSjqoBGoMVjiP2CZ, proposal
+
 ## 14. Performance requirements
-**PER-01** On Radek's phone the app opens to Today within 2 seconds, without a connection.
+**PER-01** On a middle-class Android phone the app opens to Today within 2 seconds, without a connection. The design names how such a phone is imitated in the check.
 Status: new
 Source: proposal
 
@@ -532,7 +534,7 @@ WCAG 2.2 level AA for accessibility. The licences CC BY 4.0, CC BY-SA 4.0, MIT a
 ## 18. Software system attributes
 
 ### 18.1 Compatibility
-**CMP-01** It works on Radek's phone, added to the home screen, and opens there in its own window, with its own name and icon. The oldest supported system is named at Gate 2.
+**CMP-01** It works on an Android phone with Chrome and on an iPhone, added to the home screen, and opens there in its own window, with its own name and icon. The oldest supported system is named in the design.
 Status: change
 Source: R-44, proposal
 
@@ -560,7 +562,7 @@ Source: proposal
 ### 18.3 Security
 **SEC-01** Training data never leaves the phone unless the user exports it. No tracking and no advertising. A rule in the browser names the only addresses that scripts, pictures and forms may reach.
 Status: new
-Source: proposal
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS3f5BvQ5WSMktKA7zgf4XHU, proposal
 
 **SEC-02** Everything that comes from a file or a form is checked before it is used.
 Status: change
@@ -580,9 +582,7 @@ Status: new
 Source: proposal
 
 ### 18.5 Flexibility
-**FLX-01** Another language or another figure can be added without changing plans or logs.
-Status: new
-Source: proposal
+No requirement of its own. Another language or figure would be a change like any other.
 
 ### 18.6 Safety
 **SAF-01** The app gives no medical advice. Suggestions concern training only, and cautions on an exercise come from a named source.
@@ -590,7 +590,7 @@ Status: new
 Source: proposal
 
 ## 19. Operation, maintenance and retirement
-**OPS-01** A release that fails can be replaced by the version before in one step, and the data stays readable.
+**OPS-01** A release that fails can be replaced by the version before in one step, and the data stays readable. For that, a new version only adds to the stored data; removing or changing something waits for one version more (FND-04).
 Status: new
 Source: proposal
 

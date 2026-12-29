@@ -3,13 +3,13 @@
 ## The owner's approvals
 Copied from `state.json` as it stood on main until 29 December 2026 (commit e848fd2). Nothing here was changed or dated again.
 
-| Step | Files | What it covers | The owner's words | Where | Date | Seal then |
+| Step | Files | What it covers | Words typed, or option pressed | Where | Date | Seal then |
 | --- | --- | --- | --- | --- | --- | --- |
 | specification | 01_SRS.md | what the app does | "I accept the specification" | [message](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSE7j3hEaS1AZf4zWQV9Axe4) | 2026-12-29 | `6055e3654535e73a` |
 | design | 02_ARCH.md, design.json, feasibility.md | how it is built and looks | "Approve the design" | [message](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSQ7y9PLtH6mN9A6bSNdD34i) | 2026-12-29 | `5327608cd4347d77` |
 | backlog | 03_BACKLOG.json, backlog-notes.md | the list of tasks (248 when approved; two were split afterwards for rule B-16, so 250) | "Approve the list" | [message](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSWJ3wTXhtJeXGV344CZWmur) | 2026-12-29 | `23e1fe4ccab8851e` |
 
-Questions 6 to 8 were answered through a message of another assistant (Muse) that said the owner takes the recommended options, not by the owner's own click. `questions.md` says so.
+Questions 6 to 8 were answered through a message of another assistant (Muse) that said the owner takes the recommended options, not by the owner's own click. At 22:27 UTC the owner confirmed them on a card.
 
 ## Reopened on 29 December 2026
 The step "research" was closed although it was not finished. A check against `LIFECYCLE.md` found:
@@ -31,7 +31,7 @@ The review of the earlier app had taken for granted that the owner uses it. `inp
 ## The corrected specification: decided by Claude, not approved by the owner (29 December 2026, late evening)
 
 What the owner did for this text, in order:
-1. 22:27 UTC, a card here: "Yes, I confirm", to the three answers 6 to 8 and to "the specification with the ten changes". The answers count (`questions.md`). For the text it does not count: the card said that 42 of 126 requirements rest on proposals, and the right number was 73. The text has changed since as well.
+1. 22:27 UTC, a card here: "Yes, I confirm", to the three answers 6 to 8 and to "the specification with the ten changes". The answers count (`questions.md`). For the text it does not count: at 22:25 UTC, on a card in the rutkala project (reported from there, not read here), the owner had been told that 42 of 126 requirements rest on proposals, and the right number was 73. The text has changed since as well.
 2. 22:43 UTC, in the rutkala project (message cmsg_012fij7cNndLKtQojFeX6DCKKNZMRtM9cjjo8zgLtbx8gg, copied here by the server): "I want you make all recommended decisions. I will.not review before release. I will validate only on deployedz production.products".
 3. 22:43 UTC, same place (cmsg_012fij7cNndLKtQojFeX6DCKCdm8NnkM5162JpFoFFme9E): "I accept that", to the answer that money above the limits, new access, permanent deleting and contacting people still come to the owner, and that facts only the owner knows stay out until they are given.
 
@@ -43,4 +43,7 @@ Decided by Claude:
 | Moving data of the earlier app is out (FND-03 and parts of others) | the owner does not have that app and starts empty |
 | Google sign-in inside the app is out (ACC-01) | there is no server to sign in to, and the address has its own sign-in (ACC-02) |
 | The weekly streak is out (ANA-08) | no source and no word of the owner; days since the last training and planned against done stay |
-| 61 requirements nobody asked for stay | each has a reason in `proposals.md`, the weakest are named there first |
+| 55 requirements nobody asked for stay, 3 went out as weak | each has a reason in `proposals.md`, the weakest are named there first |
+| Points of the first message are built or named as left out | section 8 of the specification |
+
+**Checked by a second Claude** that did not write the text, against the owner's own messages and choices: `spec-reading.md`, 29 December 2026. What it found is repaired; the repairs were read once more (end of that file).
