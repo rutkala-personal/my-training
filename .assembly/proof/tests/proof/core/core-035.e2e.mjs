@@ -17,42 +17,53 @@ const FILES = {
   figure: { front: view('M1 1'), back: view('M2 2') },
 };
 
-/** Shows a probe inside CatalogProvider; `answer(name)` gives status and body of a file, or nothing for the right one. */
+const at = '2026-12-29T09:30:00.000Z';
+const times = { createdAt: at, updatedAt: at };
+const numbers = { sets: 4, reps: 8, weightKg: 80, timeSec: null, restSec: null };
+/** A session in progress with one exercise. */
+const V1 = {
+  version: 1, user: { id: 'u', displayName: null, email: null, ...times }, plans: [{ id: 'p', name: 'Lower', ...times }], items: [{ id: 'i', planId: 'p', name: 'Squat', order: 0, ...numbers, ...times }],
+  sessions: [{ id: 's', planId: 'p', status: 'in-progress', plannedFor: null, startedAt: at, finishedAt: null, ...times }], logs: [], notes: [],
+};
+
+/** Shows the app and a probe inside CatalogProvider; `answer(name)` gives status and body of a file, or nothing for the right one. */
 async function show(page, answer = () => undefined) {
   const asked = [];
+  await page.addInitScript((v1) => localStorage.setItem('my-training:data:v1', v1), JSON.stringify(V1));
   await page.route(`${DEV}/catalog/*.json`, async (route) => {
     const name = route.request().url().match(/catalog\/(.+)\.json/)[1];
     asked.push({ name, drawn: await page.evaluate(() => window.drawn === true) });
     await route.fulfill({ status: 200, json: FILES[name], ...answer(name) });
   });
-  await showPart(page, { 'CatalogProvider, useCatalog': '/src/core/catalog.tsx' }, `h(CatalogProvider, null,
+  await showPart(page, { 'CatalogProvider, useCatalog': '/src/core/catalog.tsx', App: '/src/App.tsx' }, `h(CatalogProvider, null,
     h(function Probe() {
       const c = useCatalog();
       window.catalog = c;
       (window.seen ??= []).push(c.status);
-      return h('p', null, c.status);
+      return h('output', null, c.status);
     }),
     h(function Training() {
-      const [sets, log] = [document.body.dataset.sets ?? '0', () => { document.body.dataset.sets = '1'; }];
       requestAnimationFrame(() => { window.drawn = true; });
-      return h('button', { onClick: log }, 'Log a set');
+      return h(App);
     }))`);
   return asked;
 }
-const status = (page, name) => expect(page.locator('#part p')).toHaveText(name);
+const status = (page, name) => expect(page.locator('#part output')).toHaveText(name);
 const read = (page) => page.evaluate(() => {
   const c = window.catalog;
   return { exercises: c.exercises.length, byId: c.byId.size, squat: c.byId.get('barbell-squat')?.name.en ?? null, muscles: c.muscles.length, groups: c.groups.length, figure: c.figure?.front.width ?? null };
 });
 const NOTHING = { exercises: 0, byId: 0, squat: null, muscles: 0, groups: 0, figure: null };
 
-test('S-CORE-035-1 /catalog/exercises.json answers 500: status "failed"; the rest is shown and works', async ({ page }) => {
+test('S-CORE-035-1 /catalog/exercises.json answers 500: status "failed"; Today is shown and a session can be logged', async ({ page }) => {
   let broken = true;
   await show(page, (name) => (broken && name === 'exercises' ? { status: 500, json: {} } : undefined));
   await status(page, 'failed');
   expect(await read(page)).toEqual(NOTHING);
-  await page.getByRole('button', { name: 'Log a set' }).click();
-  await expect(page.locator('body')).toHaveAttribute('data-sets', '1');
+  await expect(page.getByText('In progress', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue session' }).click();
+  await page.getByRole('button', { name: 'Done, log Squat' }).click();
+  await expect(page.getByText('“Squat” logged.')).toBeVisible();
   broken = false;
   await page.evaluate(() => { window.seen = []; window.catalog.retry(); });
   await status(page, 'ready');
