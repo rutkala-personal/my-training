@@ -1,5 +1,5 @@
 # Pictures of the screens
-Drawn by script on 29 December 2026 with the real body figure, real muscle grading and the counting rule. The training shown is made up. They show the way through the app and the look; small distances may differ in the app. Pages longer than the screen scroll.
+Drawn by script on 29 December 2026 with the real body figure, real muscle grading and the counting rule. The training shown is made up. The atlas is shown in Polish, the rest in English. They show the way through the app and the look; small distances may differ in the app. Pages longer than the screen scroll.
 
 | File | What |
 |---|---|

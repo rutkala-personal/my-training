@@ -31,7 +31,7 @@ flowchart LR
 Training data has one arrow out: the export that Radek starts.
 
 ## 4. Solution Strategy
-- **Use the code of v1 again.** It builds with Vite since CORE-002. In release 1 its plan and session screens stand on the new storage, so release 1 is a whole app: atlas, body, plans, training, files. Release 2 replaces these screens with the new ones, and the data stays.
+- **Use the code of v1 again.** It builds with Vite since CORE-002. In release 1 its plan and session screens stand on the new storage, so release 1 is a whole app: atlas, body, plans, training, files. The present plan screen gets the body and its list above the exercises, and exercises are added from the atlas. Release 2 replaces these screens with the new ones, and the data stays. The bridge between old screens and new storage goes in release 3, when nothing uses it any more.
 - **Content is made before release, never on the phone.** A script joins the exercise base, the finer grading, Polish names and our texts into one catalogue.
 - **Plans and logs keep a number of the exercise, not its muscles.** Correcting a muscle corrects every picture, also of the past.
 - **One change, one transaction**, in the phone's database.
@@ -161,7 +161,7 @@ flowchart LR
 ```mermaid
 erDiagram
   BLOCK ||--o{ CYCLE : has
-  CYCLE ||--o{ SESSION : plans
+  CYCLE |o--o{ SESSION : plans
   SESSION_PLAN ||--|{ PLAN_ITEM : has
   SESSION_PLAN |o--o{ SESSION : "is done as"
   SESSION ||--o{ SET_RECORD : keeps
@@ -170,17 +170,19 @@ erDiagram
 ```
 | Store | Content |
 |---|---|
-| `sessionPlans`, `planItems` | plans and exercises in order, with the part of the session (warm-up, main, finish), a target for each set, superset group, rest, rule for the next load, link to the atlas |
-| `blocks`, `cycles` | aim, length, days, deload |
-| `sessions` | state, day, start, end, cycle, chosen place, end of the current rest, and a copy of the plan taken at the start |
-| `setRecords` | one row per set: kind, target, result, time, name at that moment, exercise number |
+| `sessionPlans`, `planItems` | plans, and their exercises in order: part of the session (warm-up, main, finish), rest after the exercise and after the round, group of a superset, kind of load (total, added, assisted), per side, rule for the next load (every success, top of the range, more in reserve), link to the atlas, archived since |
+| target of a set, inside an exercise | kind, reps from and to, seconds, distance, kilograms, percentage they were worked out from, reps in reserve, tempo, rest, skipped |
+| `blocks`, `cycles` | aim, start day, "low" marks on or off, archived since; order of the cycles, days, deload, and for each day its plan, with its own copy of the exercises where they differ (so a deload can have fewer sets or less load) |
+| `sessions` | state, day, start, end, time interrupted, cycle or none, chosen place, end of the current rest, and a copy of the plan taken at the start |
+| `setRecords` | one row per set: kind, copy of the target, reps, seconds, distance, kilograms, reps in reserve, time, name at that moment, exercise number, and where it came from (plan, added, swap) |
 | `weekSums` | hard sets and kilograms per week and exercise; can be rebuilt from `setRecords` at any time |
 | `ownExercises`, `exerciseEdits` | the user's additions and corrections, kept apart from the catalogue |
-| `notes`, `places`, `suggestions`, `swaps`, `meta` | as named; `meta` holds language, versions, last export and the copy from before the upgrade |
+| `ownExercises`, `exerciseEdits`, see above | also the mark "checked" with its day (ATL-11) |
+| `notes`, `places`, `suggestions`, `swaps`, `meta` | as named; a suggestion keeps its rule, its numbers and the answer; `meta` holds language, usual rest, the "low" line for each group, versions, last export and the copy from before the upgrade |
 
-- **Screens of v1 in release 1** see the new data through a small bridge, which goes in release 3 at the latest. One entry of such a screen becomes as many equal set rows as it had sets. An entry without a number of sets becomes one row marked "sets not given", which is not counted in the load.
+- **Screens of v1 in release 1** see the new data through a small bridge (section 4). One entry of such a screen becomes as many equal set rows as it had sets. An entry without a number of sets becomes one row marked "sets not given", which is not counted in the load.
 - **Percentage of the maximum (SET-04):** the target keeps the percentage and the kilograms worked out from it. A new estimate shows a proposal; the kilograms change only after a tap.
-- **A result (SET-08, SWP-06)** is worked out in one function: best estimated maximum of the session, else most reps, seconds or distance at the same load. Two sessions of different kinds are not compared.
+- **A result (SET-08, SWP-06)** is worked out in one function: best estimated maximum of the session, else most reps, seconds or distance at the same load. Two sessions of different kinds are not compared, and sessions of a deload are left out.
 - **Links:** exercises are linked by the number in the base. If a new version of the base drops one, the catalogue keeps the old entry, marked as retired.
 - **Versions:** each data version also says the oldest app version that can still read it. A change that older versions cannot read is released only after a version that can. So going back one version never needs the copy. The copy is for a fault in the upgrade itself.
 
@@ -209,22 +211,27 @@ erDiagram
 Shapes without a muscle: head, hands, feet, knees, achilles-tendon, iliotibial-band, coracobrachialis, intercostals. A group grade of the source counts for all muscles of our group; deltoids is shoulders, calves is gastrocnemius and soleus, shins is tibialis-anterior, abductors is gluteus-medius, rotator-cuff is rear-rotator-cuff, trapezius is upper-, middle- and lower-trapezius.
 
 ### Screens
-Four tabs: Today, Plan, Atlas, History. The Guide leaves the tabs and opens from a button on every main screen. Pictures of the main screens and of every changed state are in `pictures/`, light and dark.
+Four tabs: Today, Plan, Atlas, History. The Guide leaves the tabs and opens from a button on every main screen. 19 pictures are in `pictures/`, light, dark and at 320 pixels. History, Guide, credits and the editors have no picture; they use the same rows, cards and buttons.
 
 | Screen | Loading | Empty | Filled | Error |
 |---|---|---|---|---|
 | First start | none | two ways: start new, bring a file. On an iPhone in a browser tab first the steps to the home screen | after a file: counts in the file beside counts stored | what is wrong with the file; nothing stored |
-| Today | grey card | "No plan yet", button to Plan | one next step, its body, groups that stay low this week, and at most two quiet lines: new version waits, sign in to update, put it on the home screen, last export | what failed, try again, export raw data |
+| Today | grey card | "No plan yet", button to Plan | one next step, an older interrupted session as a line, body of the next session, groups that stay low this week, and at most two quiet lines: new version waits, sign in to update, put it on the home screen, last export | what failed, try again, export raw data |
 | Plan: session, cycle, block | grey rows | how to start | body, done and planned sets by group, "low" (never in a week of a deload), clip of each exercise | plan stays usable without the body |
 | Atlas: search | grey rows | "Nothing found", button to clear filters | name, equipment, "in plan" | training goes on; try again |
 | Exercise page | still picture first | no clip, no text or no fine muscles: each says so | body, list, why, cues, mistakes and cautions with their source, clip, history | same as above |
 | Muscle | figure without colour | "No exercise with your equipment", show all | load, last trained, which parts the area stands for (BOD-07), exercises | list instead of figure |
 | Session | none, data is on the phone | "Add an exercise" | sets, last time, rest | values stay, save again |
 | History and analysis | grey bars | "After your first session" | weeks, planned and done, strength | raw list of sessions |
+| Swap | grey rows | "Nothing similar at this place", search the whole atlas | candidates, groups that gain or lose in session and cycle, once or from now on | the exercise stays as it was |
+| Own exercise, linking, places | none, data is on the phone | what it is for, one button to add | the form; for linking up to three proposals, "another" and "leave it" | values stay, save again |
+| Settings, reached from Today | none | never empty | language, places, usual rest, "low" line for each group | values stay, save again |
+| Guide, credits | none, stored with the app | never empty | text in the chosen language | "Open the app again" |
+| Bring back, erase, new address | progress | "There is no copy" | what will be lost in numbers, export first, second tap | nothing changed |
 | Files | progress while checking | nothing to export yet | warning that nobody else has a copy (FIL-07), last export, content of a file before import | which part of the file is wrong; nothing changed |
 | Other window | none | none | none | "Changed in another window" with two ways; "Close the other window" while an upgrade waits |
 
-- **Colour is never alone.** Shares carry the words primary, secondary, light. Load carries the number of sets. "Low" is a word.
+- **Colour is never alone.** Shares carry the words primary, secondary, light. Load carries the number of sets: every body with load has a list of its groups beside it, because the first steps of the colours are close to each other. "Low" is a word.
 - **Difference** uses two colours around a neutral middle, with + and − numbers in the list.
 - **Hidden muscles**, such as the rhomboids, get a dashed area and a line in the list.
 - **Small muscles:** a tap picks the nearest muscle within 24 pixels and names it. The list reaches every muscle.
@@ -241,12 +248,14 @@ Taken from zohelo at Radek's wish. The source is `packages/design/tokens.json` i
 | Buttons, active tab, links | #2C6E76 | #5FB3BC | teal-strong in light, teal in dark |
 | Bars | #3B8B94 | #5FB3BC | teal |
 | "Low" and warnings | #B45309 | #F2C14E | warn |
+| Less than planned, two steps | #E8A96B, #B45309 | #9C7A3C, #F2C14E | darker step is warn, the lighter is mine |
+| More than planned, two steps | #7FBDC6, #2C6E76 | #3F8F98, #5FB3BC | teal-strong and steps of the body |
 | Body, no load to most load | #E2E8F0, #C5E3E7, #9BD0D7, #5BAFBA, #3B8B94, #1C5A61 | #2A2F34, #1F474D, #2C6E76, #3F8F98, #5FB3BC, #A6DEE3 | ends and middle from zohelo; the steps between are mine |
 
 White on zohelo's main teal has a contrast of 3.96, below the required 4.5, so light buttons use its stronger teal (5.83). All text pairs shown pass. In dark mode more load is lighter.
 
 ### Offline
-The program, the catalogue and the figure are stored on the phone at the first visit. Clips of the current block are fetched when the block changes, about 67 kB each on average, and older ones are dropped. A new version starts at the next opening while no session runs; until then a quiet line says that it waits. Each version has its own store, and the old ones are removed once the new one runs (REL-05). On first use of a plan, session or import the app asks the phone to keep the data (FIL-05).
+The program, the catalogue and the figure are stored on the phone at the first visit. Clips of the current block are fetched when the block changes; without a block, and in release 1, those of all plans that are not archived; about 67 kB each on average, and older ones are dropped. A new version starts at the next opening while no session runs; until then a quiet line says that it waits. Each version has its own store, and the old ones are removed once the new one runs (REL-05). On first use of a plan, session or import the app asks the phone to keep the data (FIL-05).
 
 The screen stays on during a running session (SES-10): the app asks again whenever it becomes visible, because the phone ends the request when it is left. An iPhone does this for an app on the home screen from iOS 18.4.
 
@@ -300,11 +309,12 @@ First come tests of what the code does today and what stays, before any change (
 | Offline use behind a sign-in | tried on Radek's Android phone on 29 December 2026: the trial page worked offline and after the sign-in had ended |
 | **[try]** A release with a key for one Worker only | the first release is the test; a missing right stops it with an error and changes nothing |
 | **[try]** Going back reaches the phone | tried once with two empty versions before the first real use (OPS-05) |
-| **[try]** Phone type is unknown. An iPhone may delete data of a web app after 7 days without use; on the home screen the days count separately (R-44) | home screen first on an iPhone, ask for permanent storage, show the answer, line about export after 14 days |
+| **[try]** Radek used an Android phone for the trial; its model is unknown, and an iPhone is not ruled out. An iPhone may delete data of a web app after 7 days without use; on the home screen the days count separately (R-44) | home screen first on an iPhone, ask for permanent storage, show the answer, line about export after 14 days |
 | **[try]** All times come from a slowed computer, not a phone | checked with the assumption A-21; Radek judges it in the live app |
 | **[try]** Tapping small muscles by finger | judged in the live app; the list is the way out |
 | About 800 exercises have no Polish name and 188 strength exercises have no fine muscles | shown in English or as a whole group, with a mark; those in Radek's plans come first |
 | 1,170 sentences on "why" are written by AI | each stays "not checked" until someone reads it; the main lifts need a named source |
+| With the line at 10 for every group, a normal week of 15 exercises marks 12 of 16 groups "low" (see picture 09), among them small ones such as the neck | the rule is what the owner chose; the line can be set for each group. Today names three and counts the rest. If it is noise in the live app, the default for small groups changes |
 | Clip colours can differ from our body | the page says the body map is the one that counts |
 | Two outside projects are small | copies in the repository; a new version only after reading its list of changes |
 
