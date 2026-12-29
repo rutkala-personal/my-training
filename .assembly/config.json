@@ -14,6 +14,7 @@
   "testPaths": ["tests/shared/**", "tests/files/samples/**"],
   "pullRequest": { "labels": [], "checks": ["check"], "workflows": ["check"] },
   "oneRun": true,
+  "coder": { "model": "claude-haiku-5-5", "dollars": 15 },
   "lineEnabledAt": "2026-12-29T00:00:00Z",
   "auditedAreas": []
 }
