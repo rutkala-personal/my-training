@@ -140,10 +140,7 @@
    "started_by": [
     "CORE-004"
    ],
-   "remove": [
-    "client/build.mjs",
-    "bunfig.toml"
-   ],
+   "remove": [],
    "divide": [],
    "read": [
     "client/src/ui/platform.tsx"
@@ -259,13 +256,7 @@
     "tests/proof/core/core-004.mjs"
    ],
    "started_by": [],
-   "remove": [
-    "client/tsconfig.json",
-    "tsconfig.base.json",
-    "server",
-    "drizzle",
-    "client/src/api.ts"
-   ],
+   "remove": [],
    "divide": [],
    "read": [
     "vite.config.ts",
@@ -507,140 +498,6 @@
    ]
   },
   {
-   "ticket_id": "CORE-009",
-   "title": "Tests of what v1 does today",
-   "release": 1,
-   "objective": "tests/shared/open-app.ts exports openApp(page, v1Document, day): it puts the document where v1 keeps it, sets the clock to the day and opens the site. The check uses it to hold v1's behaviour that stays: plans, sessions, Today, history.",
-   "module": "Foundation",
-   "feature": "Upgrade of stored data",
-   "requirements": [
-    "MNT-01"
-   ],
-   "depends_on": [
-    "CORE-008",
-    "CORE-005"
-   ],
-   "target_files": [
-    "tests/shared/open-app.ts",
-    "tests/proof/core/core-009.e2e.mjs"
-   ],
-   "new_files": [
-    "tests/shared/open-app.ts",
-    "tests/proof/core/core-009.e2e.mjs"
-   ],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "tests/shared/v1-data.ts",
-    "client/src/core/storage.ts",
-    "playwright.config.ts"
-   ],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-009-1",
-     "given": "the made-up data with a session in progress",
-     "when": "the app opens",
-     "then": "Today leads with it",
-     "examples": [
-      {
-       "input": "openApp(page, makeV1(), \"2026-12-29\")",
-       "result": "\"In progress\" and the button \"Continue session\""
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-009-2",
-     "given": "a plan with history",
-     "when": "the plan is deleted",
-     "then": "its history stays",
-     "examples": [
-      {
-       "input": "delete the plan \"Upper\"",
-       "result": "\"Upper\" is not in Plans, and is in History"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-009-3",
-     "given": "an exercise of a running session",
-     "when": "it is logged, and the app is closed and opened",
-     "then": "the log is there",
-     "examples": [
-      {
-       "input": "Squat 4 sets, 8 reps, 80 kg",
-       "result": "\"4 sets · 8 reps · 80 kg\""
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "CORE-007",
-   "title": "One command for all checks",
-   "release": 1,
-   "objective": "scripts/check-all.ts runs in this order: type check, tests/shared/borders.ts, npm test, npm run build, npm run e2e. After them it runs each of these that is in the repository: tests/files/restore.ts, tests/today/every-screen.ts, tests/today/speed.ts. It stops at the first that fails, names it and ends with its code. The workflow for pull requests runs this one command.",
-   "module": "Foundation",
-   "feature": "Upgrade of stored data",
-   "requirements": [
-    "VER-01"
-   ],
-   "depends_on": [
-    "CORE-002",
-    "CORE-006",
-    "CORE-005"
-   ],
-   "target_files": [
-    "scripts/check-all.ts",
-    "tests/proof/core/core-007.mjs"
-   ],
-   "new_files": [
-    "scripts/check-all.ts",
-    "tests/proof/core/core-007.mjs"
-   ],
-   "started_by": [
-    "by hand: node scripts/check-all.ts"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "package.json",
-    "tests/shared/borders.ts",
-    "playwright.config.ts"
-   ],
-   "uses": [
-    "tool: node",
-    "tool: npm"
-   ],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-007-1",
-     "given": "a failing unit test",
-     "when": "the command runs",
-     "then": "it stops there",
-     "examples": [
-      {
-       "input": "npm test ends with code 1",
-       "result": "\"stopped at: npm test\", code 1, no build"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-007-2",
-     "given": "all checks pass",
-     "when": "the command runs",
-     "then": "it says so",
-     "examples": [
-      {
-       "input": "node scripts/check-all.ts",
-       "result": "\"5 of 5 passed\", code 0, while none of the three is there yet"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "CORE-043",
    "title": "Form of what the user adds",
    "release": 1,
@@ -728,71 +585,110 @@
    ]
   },
   {
-   "ticket_id": "CORE-011",
-   "title": "Check of the new data",
+   "ticket_id": "CORE-061",
+   "title": "Fields for distance, percentage, parts and settings",
    "release": 1,
-   "objective": "client/src/core/db/check.ts exports checkAppData(value): {ok: true, data} or {ok: false, where}. It describes every type of model.ts with zod. In data of the app's own version it refuses unknown fields; in newer data that it may open it keeps them. It refuses numbers of 0 or less in loads, reps and seconds, double ids, and links to entries that are not there; a set may point to an exercise in planItems or in ownItems or planCopy of its session. where names the list, the position and the field.",
+   "objective": "client/src/core/db/model.ts gets optional fields only, so that data written without them stays valid: distM (metres), percent and restSec on SetTarget; distM on SetRecord; part (warmup, main or finish) on PlanItem; the LoadRule kind reserve; lowMarks on Block; usualRestSec and lowOff on Settings; and on Session the time it was interrupted, unless a field of the type already holds it.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
-    "SEC-02"
+    "OPS-01"
    ],
    "depends_on": [
     "CORE-010"
    ],
    "target_files": [
-    "client/src/core/db/check.ts",
-    "tests/proof/core/core-011.mjs"
+    "client/src/core/db/model.ts",
+    "tests/proof/core/core-061.mjs"
    ],
    "new_files": [
-    "client/src/core/db/check.ts",
-    "tests/proof/core/core-011.mjs"
+    "tests/proof/core/core-061.mjs"
    ],
-   "started_by": [
-    "FILE-002"
-   ],
+   "started_by": [],
    "remove": [],
    "divide": [],
-   "read": [
-    "client/src/core/db/model.ts"
-   ],
-   "uses": [
-    "package: zod"
-   ],
+   "read": [],
+   "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-CORE-011-1",
-     "given": "a set with a load that is a text",
-     "when": "the data is checked",
-     "then": "the place is named",
-     "examples": [
-      {
-       "input": "setRecords[3].kg = \"80\"",
-       "result": "{ok: false, where: \"setRecords 3 kg\"}"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-011-2",
-     "given": "a plan exercise of a plan that is not there",
-     "when": "the data is checked",
-     "then": "it is refused",
-     "examples": [
-      {
-       "input": "planItems[0].planId = \"x\"",
-       "result": "{ok: false, where: \"planItems 0 planId\"}"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-011-3",
-     "given": "complete data",
-     "when": "it is checked",
-     "then": "it comes back unchanged",
+     "id": "S-CORE-061-1",
+     "given": "data written without the new fields",
+     "when": "it is typed with the new model",
+     "then": "it is accepted as it is",
      "examples": [
       {
        "input": "emptyAppData(now)",
-       "result": "ok true, data deep equal"
+       "result": "no new key in settings, version 2"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-061-2",
+     "given": "a target by percentage",
+     "when": "it is typed",
+     "then": "both numbers are kept",
+     "examples": [
+      {
+       "input": "{percent: 75, kg: 90}",
+       "result": "the type accepts percent and kg together"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-066",
+   "title": "Made-up data of this version with every kind of record",
+   "release": 1,
+   "objective": "tests/shared/made-data.ts exports makeData(): AppData of version 2 that says the same as tests/shared/v1-data.ts in the new form: the same plans, exercises, sessions and notes with the same ids, one set row for each set of a log, and one place, one own exercise, one block with a cycle and one suggestion. All names are invented.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "VER-02",
+    "MNT-01"
+   ],
+   "depends_on": [
+    "CORE-061",
+    "CORE-008"
+   ],
+   "target_files": [
+    "tests/shared/made-data.ts",
+    "tests/proof/core/core-066.mjs"
+   ],
+   "new_files": [
+    "tests/shared/made-data.ts",
+    "tests/proof/core/core-066.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts",
+    "tests/shared/v1-data.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-066-1",
+     "given": "the made-up data",
+     "when": "it is counted",
+     "then": "nothing of the older data is missing",
+     "examples": [
+      {
+       "input": "makeData()",
+       "result": "3 plans, 7 exercises, 7 sessions, 4 notes, 24 set rows with setsGiven true and 1 with false"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-066-2",
+     "given": "the function is called twice",
+     "when": "both results are compared",
+     "then": "they are equal",
+     "examples": [
+      {
+       "input": "makeData() and makeData()",
+       "result": "deep equal"
       }
      ]
     }
@@ -856,6 +752,216 @@
       {
        "input": "indexedDB.open throws",
        "result": "the promise is rejected with the message \"no-database\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-009",
+   "title": "Tests of what the app does today",
+   "release": 1,
+   "objective": "tests/shared/open-app.ts exports openApp(page, day): it puts makeV1() where the app of today keeps its document and makeData() into the database of the app, sets the clock to the day and opens the site. So the same checks run before and after the screens move to the database. The check uses it to hold the behaviour that stays: plans, sessions, Today, history.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "MNT-01"
+   ],
+   "depends_on": [
+    "CORE-008",
+    "CORE-005",
+    "CORE-066",
+    "CORE-012"
+   ],
+   "target_files": [
+    "tests/shared/open-app.ts",
+    "tests/proof/core/core-009.e2e.mjs"
+   ],
+   "new_files": [
+    "tests/shared/open-app.ts",
+    "tests/proof/core/core-009.e2e.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "tests/shared/v1-data.ts",
+    "tests/shared/made-data.ts",
+    "client/src/core/storage.ts",
+    "client/src/core/db/open.ts",
+    "playwright.config.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-009-1",
+     "given": "the made-up data with a session in progress",
+     "when": "the app opens",
+     "then": "Today leads with it",
+     "examples": [
+      {
+       "input": "openApp(page, makeV1(), \"2026-12-29\")",
+       "result": "\"In progress\" and the button \"Continue session\""
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-009-2",
+     "given": "a plan with history",
+     "when": "the plan is deleted",
+     "then": "its history stays",
+     "examples": [
+      {
+       "input": "delete the plan \"Upper\"",
+       "result": "\"Upper\" is not in Plans, and is in History"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-009-3",
+     "given": "an exercise of a running session",
+     "when": "it is logged, and the app is closed and opened",
+     "then": "the log is there",
+     "examples": [
+      {
+       "input": "Squat 4 sets, 8 reps, 80 kg",
+       "result": "\"4 sets · 8 reps · 80 kg\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-007",
+   "title": "One command for all checks",
+   "release": 1,
+   "objective": "scripts/check-all.ts runs in this order: type check, tests/shared/borders.ts, npm test, npm run build, npm run e2e. After them it runs each of these that is in the repository: tests/shared/old-files.ts, tests/shared/go-back.ts, tests/files/restore.ts, tests/today/every-screen.ts, tests/today/layout.ts, tests/today/offline.ts, tests/today/speed.ts. It stops at the first that fails, names it and ends with its code. The workflow for pull requests runs this one command.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "VER-01"
+   ],
+   "depends_on": [
+    "CORE-002",
+    "CORE-006",
+    "CORE-005"
+   ],
+   "target_files": [
+    "scripts/check-all.ts",
+    "tests/proof/core/core-007.mjs"
+   ],
+   "new_files": [
+    "scripts/check-all.ts",
+    "tests/proof/core/core-007.mjs"
+   ],
+   "started_by": [
+    "by hand: node scripts/check-all.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "package.json",
+    "tests/shared/borders.ts",
+    "playwright.config.ts"
+   ],
+   "uses": [
+    "tool: node",
+    "tool: npm"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-007-1",
+     "given": "a failing unit test",
+     "when": "the command runs",
+     "then": "it stops there",
+     "examples": [
+      {
+       "input": "npm test ends with code 1",
+       "result": "\"stopped at: npm test\", code 1, no build"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-007-2",
+     "given": "all checks pass",
+     "when": "the command runs",
+     "then": "it says so",
+     "examples": [
+      {
+       "input": "node scripts/check-all.ts",
+       "result": "\"5 of 5 passed\", code 0, while none of the seven is there yet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-011",
+   "title": "Check of the new data",
+   "release": 1,
+   "objective": "client/src/core/db/check.ts exports checkAppData(value): {ok: true, data} or {ok: false, where}. It describes every type of model.ts with zod. In data of the app's own version it refuses unknown fields; in newer data that it may open it keeps them. It refuses numbers of 0 or less in loads, reps and seconds, double ids, and links to entries that are not there; a set may point to an exercise in planItems or in ownItems or planCopy of its session. where names the list, the position and the field.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "SEC-02"
+   ],
+   "depends_on": [
+    "CORE-010",
+    "CORE-061"
+   ],
+   "target_files": [
+    "client/src/core/db/check.ts",
+    "tests/proof/core/core-011.mjs"
+   ],
+   "new_files": [
+    "client/src/core/db/check.ts",
+    "tests/proof/core/core-011.mjs"
+   ],
+   "started_by": [
+    "FILE-002"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts"
+   ],
+   "uses": [
+    "package: zod"
+   ],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-011-1",
+     "given": "a set with a load that is a text",
+     "when": "the data is checked",
+     "then": "the place is named",
+     "examples": [
+      {
+       "input": "setRecords[3].kg = \"80\"",
+       "result": "{ok: false, where: \"setRecords 3 kg\"}"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-011-2",
+     "given": "a plan exercise of a plan that is not there",
+     "when": "the data is checked",
+     "then": "it is refused",
+     "examples": [
+      {
+       "input": "planItems[0].planId = \"x\"",
+       "result": "{ok: false, where: \"planItems 0 planId\"}"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-011-3",
+     "given": "complete data",
+     "when": "it is checked",
+     "then": "it comes back unchanged",
+     "examples": [
+      {
+       "input": "emptyAppData(now)",
+       "result": "ok true, data deep equal"
       }
      ]
     }
@@ -1002,152 +1108,6 @@
    ]
   },
   {
-   "ticket_id": "CORE-015",
-   "title": "Read a v1 document safely",
-   "release": 1,
-   "objective": "client/src/core/upgrade/read-v1.ts exports readV1(text): {ok: true, data} or {ok: false, reason: \"not-v1\", \"damaged\" or \"newer\"}. It accepts the stored document and the wrapped export file, and refuses what v1's import refuses.",
-   "module": "Foundation",
-   "feature": "Upgrade of stored data",
-   "requirements": [
-    "SEC-02",
-    "FND-04"
-   ],
-   "depends_on": [
-    "CORE-008"
-   ],
-   "target_files": [
-    "client/src/core/upgrade/read-v1.ts",
-    "tests/proof/core/core-015.mjs"
-   ],
-   "new_files": [
-    "client/src/core/upgrade/read-v1.ts",
-    "tests/proof/core/core-015.mjs"
-   ],
-   "started_by": [
-    "CORE-020"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "client/src/core/model.ts",
-    "client/src/files/transfer.ts",
-    "tests/shared/v1-data.ts"
-   ],
-   "uses": [
-    "package: zod"
-   ],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-015-1",
-     "given": "a wrapped v1 export",
-     "when": "it is read",
-     "then": "the document comes back",
-     "examples": [
-      {
-       "input": "{app: \"my-training\", data: makeV1()}",
-       "result": "ok true, 9 logs"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-015-2",
-     "given": "a log whose exercise is missing",
-     "when": "it is read",
-     "then": "it is refused",
-     "examples": [
-      {
-       "input": "logs[0].itemId = \"x\"",
-       "result": "{ok: false, reason: \"damaged\"}"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-015-3",
-     "given": "a document of version 3",
-     "when": "it is read",
-     "then": "it is called newer, not damaged",
-     "examples": [
-      {
-       "input": "version 3",
-       "result": "{ok: false, reason: \"newer\"}"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "CORE-016",
-   "title": "Plans and sessions from v1",
-   "release": 1,
-   "objective": "client/src/core/upgrade/plans.ts exports upgradePlans(v1): {sessionPlans, planItems, sessions, notes, user}. A plan becomes a session plan with the same id. An exercise keeps id, name, order and rest, gets exerciseId null and as many equal targets of kind work as it had sets; without a number of sets it gets one target and setsGiven false. Sessions keep all fields; cycleId, placeId, restEndsAt, planCopy and ownItems are null. Notes keep id, kind and link; a note on a log now belongs to its first set, <log id>-1.",
-   "module": "Foundation",
-   "feature": "Upgrade of stored data",
-   "requirements": [
-    "FND-01"
-   ],
-   "depends_on": [
-    "CORE-010",
-    "CORE-008"
-   ],
-   "target_files": [
-    "client/src/core/upgrade/plans.ts",
-    "tests/proof/core/core-016.mjs"
-   ],
-   "new_files": [
-    "client/src/core/upgrade/plans.ts",
-    "tests/proof/core/core-016.mjs"
-   ],
-   "started_by": [
-    "CORE-020"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "client/src/core/model.ts",
-    "client/src/core/db/model.ts",
-    "tests/shared/v1-data.ts"
-   ],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-016-1",
-     "given": "an exercise with 4 sets of 8 at 80 kg, rest 120",
-     "when": "it is upgraded",
-     "then": "it has four equal targets",
-     "examples": [
-      {
-       "input": "sets 4, reps 8, weightKg 80, restSec 120",
-       "result": "4 targets {kind work, repsMin 8, repsMax 8, kg 80}, setsGiven true, restSec 120"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-016-2",
-     "given": "an exercise without a number of sets",
-     "when": "it is upgraded",
-     "then": "the gap is kept as a gap",
-     "examples": [
-      {
-       "input": "sets null, reps 8",
-       "result": "1 target, setsGiven false"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-016-3",
-     "given": "the made-up document",
-     "when": "it is upgraded",
-     "then": "nothing is missing",
-     "examples": [
-      {
-       "input": "makeV1()",
-       "result": "3 sessionPlans, 7 planItems, 7 sessions, 4 notes, same ids"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "CORE-045",
    "title": "Days on the clock of the phone",
    "release": 1,
@@ -1167,7 +1127,7 @@
     "tests/proof/core/core-045.mjs"
    ],
    "started_by": [
-    "CORE-017"
+    "ATLAS-010"
    ],
    "remove": [],
    "divide": [],
@@ -1201,144 +1161,10 @@
    ]
   },
   {
-   "ticket_id": "CORE-017",
-   "title": "Logs from v1 become sets",
-   "release": 1,
-   "objective": "client/src/core/upgrade/logs.ts exports upgradeLogs(v1): SetRecord[]. A log becomes as many equal rows as it had sets, each with id <log id>-<number>, fromLog = the log id, the exercise name of the day of the upgrade, target null, kind work, rir null, loadKind total, origin plan. Without a number of sets it becomes one row with setsGiven false. day is the local day of completedAt, else of the session's end, start or planned day.",
-   "module": "Foundation",
-   "feature": "Upgrade of stored data",
-   "requirements": [
-    "FND-03"
-   ],
-   "depends_on": [
-    "CORE-010",
-    "CORE-045",
-    "CORE-008"
-   ],
-   "target_files": [
-    "client/src/core/upgrade/logs.ts",
-    "tests/proof/core/core-017.mjs"
-   ],
-   "new_files": [
-    "client/src/core/upgrade/logs.ts",
-    "tests/proof/core/core-017.mjs"
-   ],
-   "started_by": [
-    "CORE-020"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "client/src/core/model.ts",
-    "client/src/core/db/model.ts",
-    "client/src/core/day.ts",
-    "tests/shared/v1-data.ts"
-   ],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-017-1",
-     "given": "a log of 4 sets",
-     "when": "it is upgraded",
-     "then": "four equal sets stand for it",
-     "examples": [
-      {
-       "input": "log L1: sets 4, reps 8, weightKg 80",
-       "result": "4 rows L1-1 to L1-4, each reps 8, kg 80, fromLog \"L1\", target null"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-017-2",
-     "given": "a log without a number of sets",
-     "when": "it is upgraded",
-     "then": "one row is marked",
-     "examples": [
-      {
-       "input": "log L9: sets null, reps 10",
-       "result": "1 row, setsGiven false"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-017-3",
-     "given": "the made-up document",
-     "when": "it is upgraded",
-     "then": "every log is found again",
-     "examples": [
-      {
-       "input": "makeV1()",
-       "result": "9 different values of fromLog"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "CORE-018",
-   "title": "Compare before and after",
-   "release": 1,
-   "objective": "client/src/core/upgrade/compare.ts exports compareUpgrade(v1, data): a list of differences, empty when all is well. It compares the ids of plans, exercises, sessions, notes and logs (through fromLog), and for each log the sum of sets, reps and kilograms.",
-   "module": "Foundation",
-   "feature": "Upgrade of stored data",
-   "requirements": [
-    "FND-01"
-   ],
-   "depends_on": [
-    "CORE-010",
-    "CORE-008"
-   ],
-   "target_files": [
-    "client/src/core/upgrade/compare.ts",
-    "tests/proof/core/core-018.mjs"
-   ],
-   "new_files": [
-    "client/src/core/upgrade/compare.ts",
-    "tests/proof/core/core-018.mjs"
-   ],
-   "started_by": [
-    "CORE-020"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "client/src/core/model.ts",
-    "client/src/core/db/model.ts",
-    "tests/shared/v1-data.ts"
-   ],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-018-1",
-     "given": "a complete upgrade",
-     "when": "it is compared",
-     "then": "there is no difference",
-     "examples": [
-      {
-       "input": "makeV1() and its upgrade",
-       "result": "[]"
-      }
-     ]
-    },
-    {
-     "id": "S-CORE-018-2",
-     "given": "a lost log",
-     "when": "it is compared",
-     "then": "it is named",
-     "examples": [
-      {
-       "input": "the rows of log L4 are missing",
-       "result": "[\"log L4 is missing\"]"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "CORE-019",
    "title": "Which version may open which data",
    "release": 1,
-   "objective": "client/src/core/upgrade/version.ts exports judge(stored, app): \"open\" when stored.minReader is not above the app's data version, \"too-new\" when it is, \"upgrade\" when stored.version is below 2, \"empty\" when nothing is stored. Data that is newer but readable opens, and its unknown fields are kept when it is saved.",
+   "objective": "client/src/core/upgrade/version.ts exports judge(stored, app): \"empty\" when nothing is stored, \"too-new\" when stored.minReader is above the app's data version, \"upgrade\" when stored.version is below it, else \"open\". Data that is newer but readable opens, and its unknown fields are kept when it is saved.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
@@ -1389,14 +1215,26 @@
        "result": "\"open\""
       }
      ]
+    },
+    {
+     "id": "S-CORE-019-3",
+     "given": "data of an earlier version",
+     "when": "it is judged",
+     "then": "it is upgraded",
+     "examples": [
+      {
+       "input": "stored {version 2, minReader 2}, app 3",
+       "result": "\"upgrade\""
+      }
+     ]
     }
    ]
   },
   {
    "ticket_id": "CORE-020",
-   "title": "Upgrade at the first opening",
+   "title": "Upgrade between versions of this app",
    "release": 1,
-   "objective": "client/src/core/upgrade/run.ts exports upgradeFromText(db, text): it reads with readV1, converts, compares, writes the data and the untouched text (meta key before-upgrade) in one transaction, reads back and compares again. It returns {ok: true, counts} or {ok: false, reason}. After a failure the database is as before. The text in localStorage is never deleted or changed.",
+   "objective": "client/src/core/upgrade/run.ts exports STEPS, a list of steps {from, to, change(data)} that is empty in the first release, and upgrade(db, steps): it reads the whole database, keeps it as text under the meta key before-upgrade, runs the steps one after the other, compares the number of plans, exercises, sessions, sets and notes before and after, and writes everything in one transaction. It returns {ok: true, counts} or {ok: false, reason}. After a failure the database is as before.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
@@ -1404,10 +1242,8 @@
     "FND-02"
    ],
    "depends_on": [
-    "CORE-015",
-    "CORE-016",
-    "CORE-017",
-    "CORE-018",
+    "CORE-010",
+    "CORE-012",
     "CORE-013",
     "CORE-014"
    ],
@@ -1425,12 +1261,10 @@
    "remove": [],
    "divide": [],
    "read": [
-    "client/src/core/upgrade/read-v1.ts",
-    "client/src/core/upgrade/plans.ts",
-    "client/src/core/upgrade/logs.ts",
-    "client/src/core/upgrade/compare.ts",
     "client/src/core/db/write.ts",
-    "client/src/core/db/read.ts"
+    "client/src/core/db/read.ts",
+    "client/src/core/db/model.ts",
+    "client/src/core/db/open.ts"
    ],
    "uses": [
     "package: fake-indexeddb",
@@ -1439,25 +1273,25 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-CORE-020-1",
-     "given": "the made-up v1 document",
+     "given": "data of version 2 and a made-up step to version 3",
      "when": "it is upgraded",
-     "then": "data and copy are stored",
+     "then": "the data and the copy are stored",
      "examples": [
       {
-       "input": "upgradeFromText(db, JSON.stringify(makeV1()))",
-       "result": "ok true; meta before-upgrade equals the text; 7 sessions"
+       "input": "7 sessions, one step that adds a field",
+       "result": "ok true; meta before-upgrade holds 7 sessions; version 3"
       }
      ]
     },
     {
      "id": "S-CORE-020-2",
-     "given": "a comparison that finds a difference",
+     "given": "a step that loses a set",
      "when": "the upgrade runs",
      "then": "nothing is changed",
      "examples": [
       {
-       "input": "compareUpgrade returns [\"log L4 is missing\"]",
-       "result": "{ok: false, reason: \"log L4 is missing\"}, all stores empty"
+       "input": "the step removes one set row",
+       "result": "{ok: false, reason: \"sets 24 before, 23 after\"}, database as before"
       }
      ]
     }
@@ -1467,7 +1301,7 @@
    "ticket_id": "CORE-021",
    "title": "Bring back the copy",
    "release": 1,
-   "objective": "client/src/core/upgrade/bring-back.ts exports bringBack(db): it takes the text under meta before-upgrade, clears the other stores, week sums too, and upgrades it again in one transaction; reload of the store then makes the sums again. saveCopy(db) returns the untouched text for a file. Without a copy both return {ok: false, reason: \"no-copy\"}.",
+   "objective": "client/src/core/upgrade/bring-back.ts exports bringBack(db): it takes the copy under the meta key before-upgrade, clears the other stores, week sums too, writes the copy and upgrades it again in one transaction; reload of the store then makes the sums again. saveCopy(db) returns the text of the copy for a file. lostSessions(db) is the number of sessions that are not in the copy. Without a copy the first two return {ok: false, reason: \"no-copy\"}.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
@@ -1506,8 +1340,8 @@
      "then": "the data is as on the day of the upgrade",
      "examples": [
       {
-       "input": "bringBack(db)",
-       "result": "7 sessions, the 2 new ones are gone"
+       "input": "lostSessions(db), then bringBack(db)",
+       "result": "2, then 7 sessions; the 2 new ones are gone"
       }
      ]
     },
@@ -1648,10 +1482,124 @@
    ]
   },
   {
+   "ticket_id": "CORE-055",
+   "title": "A save does not overwrite what another window wrote",
+   "release": 1,
+   "objective": "client/src/core/db/windows.ts exports announce() and onChanged(listener), over BroadcastChannel \"my-training\". client/src/core/db/write.ts calls announce after each transaction, and refuses with the reason \"changed-elsewhere\" a change of a plan or plan exercise whose stored updatedAt is newer than the one the change was made from.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "REL-01"
+   ],
+   "depends_on": [
+    "CORE-013"
+   ],
+   "target_files": [
+    "client/src/core/db/write.ts",
+    "client/src/core/db/windows.ts",
+    "tests/proof/core/core-055.mjs"
+   ],
+   "new_files": [
+    "client/src/core/db/windows.ts",
+    "tests/proof/core/core-055.mjs"
+   ],
+   "started_by": [
+    "CORE-024"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts",
+    "client/src/core/db/open.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-055-1",
+     "given": "a plan saved in another window since it was read",
+     "when": "it is saved here",
+     "then": "the newer one stays",
+     "examples": [
+      {
+       "input": "read at 10:00, stored updatedAt 10:05",
+       "result": "rejected with \"changed-elsewhere\", the store is unchanged"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-055-2",
+     "given": "two open windows",
+     "when": "one saves a set",
+     "then": "the other is told",
+     "examples": [
+      {
+       "input": "write in window A",
+       "result": "the listener of window B is called once"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-056",
+   "title": "An upgrade waits for the other window",
+   "release": 1,
+   "objective": "client/src/core/db/open.ts closes its database when another window asks for a newer version (versionchange), and openDatabase(onWait) calls onWait while an open window keeps an upgrade waiting (blocked).",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "REL-01"
+   ],
+   "depends_on": [
+    "CORE-012",
+    "CORE-055"
+   ],
+   "target_files": [
+    "client/src/core/db/open.ts",
+    "tests/proof/core/core-056.mjs"
+   ],
+   "new_files": [
+    "tests/proof/core/core-056.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-056-1",
+     "given": "an older window that can close",
+     "when": "a newer version opens the database",
+     "then": "it goes on",
+     "examples": [
+      {
+       "input": "two windows",
+       "result": "the older one closes its database, the newer one opens"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-056-2",
+     "given": "a window that does not answer",
+     "when": "a newer version opens the database",
+     "then": "the app is told to wait",
+     "examples": [
+      {
+       "input": "versionchange is ignored",
+       "result": "onWait is called once"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CORE-024",
    "title": "One place that holds the data",
    "release": 1,
-   "objective": "client/src/core/db/store.tsx exports StoreProvider and useStore(): {status, data, weekSums, allLoaded, reload()}. status is loading, ready, no-database, too-new or upgrade-failed. At the start it opens the database, judges the version, upgrades v1 data found in localStorage when the database is empty, makes all week sums again when they are missing, and reads the base. After the first screen is drawn it reads the older sets year by year until allLoaded is true, so every screen has the whole history.",
+   "objective": "client/src/core/db/store.tsx exports StoreProvider and useStore(): {status, data, weekSums, allLoaded, reload()}. status is loading, ready, no-database, too-new, upgrade-failed or other-window. At the start it opens the database, judges the version, runs upgrade with STEPS when the data is of an earlier version, makes all week sums again when they are missing, and reads the base. When another window saved, it reads again. After the first screen is drawn it reads the older sets year by year until allLoaded is true, so every screen has the whole history.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
@@ -1663,7 +1611,9 @@
     "CORE-014",
     "CORE-020",
     "CORE-019",
-    "CORE-023"
+    "CORE-023",
+    "CORE-055",
+    "CORE-056"
    ],
    "target_files": [
     "client/src/core/db/store.tsx",
@@ -1684,7 +1634,7 @@
     "client/src/core/upgrade/run.ts",
     "client/src/core/upgrade/version.ts",
     "client/src/core/week-sums.ts",
-    "client/src/core/storage.ts"
+    "client/src/core/db/windows.ts"
    ],
    "uses": [
     "package: react",
@@ -1693,12 +1643,12 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-CORE-024-1",
-     "given": "v1 data on the phone and an empty database",
+     "given": "data of this version on the phone",
      "when": "the app starts",
      "then": "the data is there",
      "examples": [
       {
-       "input": "makeV1() in localStorage",
+       "input": "7 sessions stored",
        "result": "status \"ready\", data.sessions has 7 rows"
       }
      ]
@@ -1787,16 +1737,14 @@
    "ticket_id": "CORE-025",
    "title": "v1 screens see the new data",
    "release": 1,
-   "objective": "client/src/core/db/v1-view.ts exports toV1(data): TrainingData. Rows with the same fromLog, or the same session and item, become one log: sets = number of rows that are no warm-up, the other values from the first such row; setsGiven false gives sets null. The type Item of client/src/core/model.ts gets the optional field exerciseId, which toV1 fills. It keeps the v1 screens working until new ones take their place.",
+   "objective": "client/src/core/db/v1-view.ts exports toV1(data): TrainingData. Rows with the same fromLog, or the same session and item, become one log: sets = number of rows that are no warm-up, the other values from the first such row; setsGiven false gives sets null. The type Item of client/src/core/model.ts gets the optional field exerciseId, which toV1 fills. It keeps the present screens working until new ones take their place.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
     "FND-01"
    ],
    "depends_on": [
-    "CORE-010",
-    "CORE-016",
-    "CORE-017"
+    "CORE-010"
    ],
    "target_files": [
     "client/src/core/model.ts",
@@ -1813,21 +1761,19 @@
    "remove": [],
    "divide": [],
    "read": [
-    "client/src/core/db/model.ts",
-    "client/src/core/upgrade/plans.ts",
-    "client/src/core/upgrade/logs.ts"
+    "client/src/core/db/model.ts"
    ],
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
      "id": "S-CORE-025-1",
-     "given": "upgraded data",
-     "when": "it is turned back into the v1 form",
-     "then": "it equals the start",
+     "given": "a plan with four equal targets and a session with four set rows",
+     "when": "it is turned into the old form",
+     "then": "one exercise and one log stand for them",
      "examples": [
       {
-       "input": "toV1(upgrade of makeV1())",
-       "result": "plans, items, sessions, logs and notes equal makeV1() in id and values"
+       "input": "Squat: 4 targets 8 reps 80 kg; 4 rows 8 reps 80 kg",
+       "result": "item sets 4, reps 8, weightKg 80; one log sets 4, reps 8, weightKg 80"
       }
      ]
     }
@@ -2292,7 +2238,6 @@
    "module": "Foundation",
    "feature": "Languages",
    "requirements": [
-    "FLX-01",
     "SEC-02"
    ],
    "depends_on": [],
@@ -2530,7 +2475,7 @@
    "ticket_id": "CORE-038",
    "title": "Sign-in that has run out",
    "release": 1,
-   "objective": "client/src/core/offline.ts notices that the host answers a request for an update with its sign-in page instead of a file. It keeps the stored version, never stores that answer, and useOffline() returns {signInNeeded: true}. ui/SignInNote.tsx shows \"Sign in to get updates\" with a link that opens the start page anew.",
+   "objective": "client/src/core/offline.ts notices that the host answers a request for an update with its sign-in page instead of a file. It keeps the stored version, never stores that answer, and useOffline() returns {signInNeeded: true}.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
@@ -2543,21 +2488,15 @@
    ],
    "target_files": [
     "client/src/core/offline.ts",
-    "client/src/ui/SignInNote.tsx",
     "tests/proof/core/core-038.e2e.mjs"
    ],
    "new_files": [
-    "client/src/ui/SignInNote.tsx",
     "tests/proof/core/core-038.e2e.mjs"
    ],
-   "started_by": [
-    "TODAY-005"
-   ],
+   "started_by": [],
    "remove": [],
    "divide": [],
-   "read": [
-    "client/src/i18n/language.tsx"
-   ],
+   "read": [],
    "uses": [
     "package: react",
     "package: workbox-window"
@@ -2567,11 +2506,11 @@
      "id": "S-CORE-038-1",
      "given": "the sign-in has run out",
      "when": "the app opens and looks for an update",
-     "then": "the stored version runs",
+     "then": "the stored version runs and knows it",
      "examples": [
       {
        "input": "every request is sent on to another address",
-       "result": "\"Today\" and \"Sign in to get updates\""
+       "result": "\"Today\", useOffline() {signInNeeded: true}"
       }
      ]
     },
@@ -2579,11 +2518,11 @@
      "id": "S-CORE-038-2",
      "given": "no connection at all",
      "when": "the app opens",
-     "then": "no note is shown",
+     "then": "no sign-in is asked",
      "examples": [
       {
        "input": "network off",
-       "result": "\"Sign in to get updates\" is not on the page"
+       "result": "{signInNeeded: false}"
       }
      ]
     }
@@ -2712,7 +2651,7 @@
    "ticket_id": "CORE-039",
    "title": "The page talks only to its own address",
    "release": 1,
-   "objective": "client/public/_headers sets for every file a content security policy: everything only from the own address, scripts, styles, frames and connections also to https://accounts.google.com for the optional sign-in, no other place. It forbids showing the app inside another site.",
+   "objective": "client/public/_headers sets for every file a content security policy: scripts, styles, pictures, media, frames, connections and forms only to the own address. It forbids showing the app inside another site.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
@@ -2747,13 +2686,13 @@
     },
     {
      "id": "S-CORE-039-2",
-     "given": "a full session and an export",
-     "when": "all requests are listed",
-     "then": "none leaves the own address",
+     "given": "a form that names another address",
+     "when": "it is sent",
+     "then": "the browser stops it",
      "examples": [
       {
-       "input": "log three sets, export",
-       "result": "0 requests to other addresses"
+       "input": "<form action=\"https://example.com\">",
+       "result": "no request leaves"
       }
      ]
     }
@@ -2950,6 +2889,269 @@
    ]
   },
   {
+   "ticket_id": "CORE-064",
+   "title": "Catalogue fields for difficulty and main lift texts",
+   "release": 1,
+   "objective": "client/src/core/catalog-types.ts gets optional fields only: level (the difficulty the exercise base gives) on Exercise, and on mainLift the lists cues, mistakes and cautions, each entry with a text in en and pl and its sources.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "SEC-02"
+   ],
+   "depends_on": [
+    "CORE-034"
+   ],
+   "target_files": [
+    "client/src/core/catalog-types.ts",
+    "tests/proof/core/core-064.mjs"
+   ],
+   "new_files": [
+    "tests/proof/core/core-064.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-064-1",
+     "given": "an exercise with a difficulty",
+     "when": "the catalogue is checked",
+     "then": "it is accepted",
+     "examples": [
+      {
+       "input": "level \"beginner\"",
+       "result": "accepted, level kept"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-064-2",
+     "given": "a caution without a source",
+     "when": "the catalogue is checked",
+     "then": "it is refused",
+     "examples": [
+      {
+       "input": "cautions [{text: {en, pl}}]",
+       "result": "fault at \"cautions 0 sources\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-058",
+   "title": "A new version waits and says so",
+   "release": 1,
+   "objective": "client/src/core/offline.ts also answers waiting: true when a new version is stored and not yet running, and starts it only at an opening while no session is running; an interrupted session does not hold it back. client/src/ui/UpdateNote.tsx shows \"A new version starts the next time you open the app\" in the chosen language.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "USE-05"
+   ],
+   "depends_on": [
+    "CORE-038",
+    "CORE-030",
+    "CORE-012"
+   ],
+   "target_files": [
+    "client/src/core/offline.ts",
+    "client/src/ui/UpdateNote.tsx",
+    "tests/proof/core/core-058.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/ui/UpdateNote.tsx",
+    "tests/proof/core/core-058.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-024"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/i18n/language.tsx",
+    "client/src/core/db/open.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-058-1",
+     "given": "a running session and a stored new version",
+     "when": "the app is opened again",
+     "then": "the old version runs and says that one waits",
+     "examples": [
+      {
+       "input": "one session with status in progress",
+       "result": "the old version, and the line about the new one"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-058-2",
+     "given": "an interrupted session and a stored new version",
+     "when": "the app is opened again",
+     "then": "the new one starts",
+     "examples": [
+      {
+       "input": "one session with status interrupted",
+       "result": "the new version, no line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-059",
+   "title": "Files of earlier versions leave the phone",
+   "release": 1,
+   "objective": "tests/shared/old-files.ts builds the app twice with a different version line, opens the first, then the second, and lists what the phone stores. Only files of the running version and the clips may be left, and no page mixes files of two versions. scripts/check-all.ts runs it.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "REL-05"
+   ],
+   "depends_on": [
+    "CORE-058",
+    "CORE-005",
+    "CORE-007"
+   ],
+   "target_files": [
+    "tests/shared/old-files.ts",
+    "tests/proof/core/core-059.mjs"
+   ],
+   "new_files": [
+    "tests/shared/old-files.ts",
+    "tests/proof/core/core-059.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "vite.config.ts",
+    "client/src/core/offline.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-059-1",
+     "given": "a phone with the first version",
+     "when": "the second one starts",
+     "then": "nothing of the first is left",
+     "examples": [
+      {
+       "input": "two builds, two openings",
+       "result": "\"0 old files\", code 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-060",
+   "title": "Going back reaches the phone",
+   "release": 1,
+   "objective": "tests/shared/go-back.ts serves a newer build, stores it on the phone, adds a set, then serves the build before and opens the app twice. The phone takes the version that was put back and the set is still there. scripts/check-all.ts runs it.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "OPS-05",
+    "OPS-01"
+   ],
+   "depends_on": [
+    "CORE-058",
+    "CORE-005",
+    "CORE-007"
+   ],
+   "target_files": [
+    "tests/shared/go-back.ts",
+    "tests/proof/core/core-060.mjs"
+   ],
+   "new_files": [
+    "tests/shared/go-back.ts",
+    "tests/proof/core/core-060.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "vite.config.ts",
+    "client/src/core/offline.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-060-1",
+     "given": "a phone with the newer version and one new set",
+     "when": "the version before is served again",
+     "then": "the phone takes it and keeps the data",
+     "examples": [
+      {
+       "input": "two openings with a connection",
+       "result": "\"old version runs, 1 set kept\", code 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-054",
+   "title": "How to put the app on the home screen",
+   "release": 1,
+   "objective": "client/src/ui/InstallNote.tsx shows, only while the app runs in an ordinary browser tab, a few words on how to put it on the home screen: on an iPhone \"Share, then Add to Home Screen\", on Android \"Menu, then Add to Home screen\". In the installed app it shows nothing.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "USE-04"
+   ],
+   "depends_on": [
+    "CORE-030"
+   ],
+   "target_files": [
+    "client/src/ui/InstallNote.tsx",
+    "tests/proof/core/core-054.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/ui/InstallNote.tsx",
+    "tests/proof/core/core-054.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-024"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/i18n/language.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-054-1",
+     "given": "a tab of an iPhone",
+     "when": "the note is shown",
+     "then": "it names the iPhone steps",
+     "examples": [
+      {
+       "input": "user agent of an iPhone, display-mode browser",
+       "result": "\"Share, then Add to Home Screen\""
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-054-2",
+     "given": "the installed app",
+     "when": "the note is drawn",
+     "then": "nothing is shown",
+     "examples": [
+      {
+       "input": "display-mode standalone",
+       "result": "no text"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CONT-001",
    "title": "List of outside sources",
    "release": 1,
@@ -3083,12 +3285,11 @@
    "ticket_id": "CONT-003",
    "title": "35 muscles in 16 groups",
    "release": 1,
-   "objective": "content/muscles.json lists 16 groups with 35 muscles, names in both languages, and for each muscle the shapes and grades of the source that belong to it. The list with all ids stands in the table \"Muscles\" of 02_ARCH.md, section 8, and is copied from there. Rhomboids are hidden: the free drawings have no shape for them, so the list also holds one simple area of our own between spine and shoulder blade. scripts/content/check-muscles.ts names each shape of the figure that belongs to no muscle or to two; shapes without a muscle stand in the same table.",
+   "objective": "content/muscles.json lists 16 groups with 35 muscles, names in both languages (the quadriceps in Polish: \"Czworogłowy uda\"), for each area of the figure the muscles or the part of a muscle it stands for (upper and lower abs are areas of one muscle), and for each muscle the shapes and grades of the source that belong to it. The list with all ids stands in the table \"Muscles\" of 02_ARCH.md, section 8, and is copied from there. Rhomboids are hidden: the free drawings have no shape for them, so the list also holds one simple area of our own between spine and shoulder blade. scripts/content/check-muscles.ts names each shape of the figure that belongs to no muscle or to two; shapes without a muscle stand in the same table.",
    "module": "Content and licences",
    "feature": "Origin",
    "requirements": [
-    "LIC-01",
-    "FLX-01"
+    "LIC-01"
    ],
    "depends_on": [
     "CONT-002"
@@ -3257,10 +3458,69 @@
    ]
   },
   {
+   "ticket_id": "CONT-067",
+   "title": "Compare the main lifts with a second source",
+   "release": 1,
+   "objective": "content/checked.json lists barbell squat, deadlift, bench press, overhead press, row and pull-up by their id of the base, each with the muscles as compared, the title and address of the second source and the day. scripts/content/checked.ts refuses an entry without a source or whose muscles differ from the base without a written reason.",
+   "module": "Content and licences",
+   "feature": "Origin",
+   "requirements": [
+    "LIC-01"
+   ],
+   "depends_on": [
+    "CONT-002"
+   ],
+   "target_files": [
+    "content/checked.json",
+    "scripts/content/checked.ts",
+    "tests/proof/cont/cont-067.mjs"
+   ],
+   "new_files": [
+    "content/checked.json",
+    "scripts/content/checked.ts",
+    "tests/proof/cont/cont-067.mjs"
+   ],
+   "started_by": [
+    "by hand: node scripts/content/checked.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "scripts/content/fetch-base.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CONT-067-1",
+     "given": "an entry without a source",
+     "when": "the script runs",
+     "then": "it is named",
+     "examples": [
+      {
+       "input": "an entry without an address",
+       "result": "\"barbell-squat has no second source\", code 1"
+      }
+     ]
+    },
+    {
+     "id": "S-CONT-067-2",
+     "given": "the full list",
+     "when": "the script runs",
+     "then": "it passes",
+     "examples": [
+      {
+       "input": "node scripts/content/checked.ts",
+       "result": "\"6 checked, 0 faults\", code 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CONT-006",
    "title": "Make the catalogue",
    "release": 1,
-   "objective": "scripts/content/build.ts joins base, shares, Polish names, and the texts in content/texts, and content/clips.json, which may still be missing, into client/public/catalog/exercises.json, and writes muscles.json and figure.json, with our own area for the rhomboids, beside it. Every entry names its sources. It checks the result with core/catalog-types.ts, and stops when a source is not in content/sources.json. npm run build does not start it: the files are part of the repository.",
+   "objective": "scripts/content/build.ts joins base, shares, Polish names, and the texts in content/texts, and content/clips.json, which may still be missing, into client/public/catalog/exercises.json, and writes muscles.json and figure.json, with our own area for the rhomboids, beside it. Every entry names its sources, takes the difficulty from the base, and is checked: true only when content/checked.json names it. It checks the result with core/catalog-types.ts, and stops when a source is not in content/sources.json. npm run build does not start it: the files are part of the repository.",
    "module": "Content and licences",
    "feature": "Origin",
    "requirements": [
@@ -3272,7 +3532,9 @@
     "CONT-003",
     "CONT-001",
     "CONT-002",
-    "CORE-034"
+    "CORE-034",
+    "CORE-064",
+    "CONT-067"
    ],
    "target_files": [
     "scripts/content/build.ts",
@@ -3294,7 +3556,8 @@
     "content/sources.json",
     "scripts/content/fetch-base.ts",
     "client/src/core/catalog-types.ts",
-    "content/matches.json"
+    "content/matches.json",
+    "content/checked.json"
    ],
    "uses": [
     "tool: node",
@@ -3968,11 +4231,12 @@
    "ticket_id": "BODY-009",
    "title": "Page of a muscle",
    "release": 1,
-   "objective": "client/src/body/MuscleScreen.tsx, route muscle, shows name, figure with this muscle, the switch Body or List of muscles, and its exercises: primary first, then secondary, then light, each with equipment. An exercise opens the route exercise. Only exercises that pass fitsPlace for the chosen place are shown, with a button \"Show all\". Another muscle can be tapped at once.",
+   "objective": "client/src/body/MuscleScreen.tsx, route muscle, shows name, figure with this muscle, the switch Body or List of muscles, and its exercises: primary first, then secondary, then light, each with equipment. An exercise opens the route exercise. Only exercises that pass fitsPlace for the chosen place are shown, with a button \"Show all\". Another muscle can be tapped at once. Where the area of the figure stands for several muscles or for a part of one, the page names them.",
    "module": "Body map",
    "feature": "Choosing a muscle",
    "requirements": [
-    "BOD-05"
+    "BOD-05",
+    "BOD-07"
    ],
    "depends_on": [
     "BODY-007",
@@ -3981,7 +4245,9 @@
     "CORE-027",
     "CORE-051",
     "BODY-003",
-    "CORE-024"
+    "CORE-024",
+    "CONT-003",
+    "CONT-006"
    ],
    "target_files": [
     "client/src/body/MuscleScreen.tsx",
@@ -4028,6 +4294,18 @@
       {
        "input": "place Home: dumbbell",
        "result": "no \"Seated Cable Rows\", but \"Pullups\"; after \"Show all\" it is there"
+      }
+     ]
+    },
+    {
+     "id": "S-BODY-009-3",
+     "given": "the upper abs",
+     "when": "their page opens",
+     "then": "it says what the area is",
+     "examples": [
+      {
+       "input": "open muscle upper-abs",
+       "result": "\"Upper and lower abs are areas of one muscle\""
       }
      ]
     }
@@ -4470,7 +4748,8 @@
    "module": "Exercise atlas",
    "feature": "Exercise page",
    "requirements": [
-    "ATL-08"
+    "ATL-08",
+    "REL-04"
    ],
    "depends_on": [
     "CORE-029",
@@ -4601,7 +4880,7 @@
    "ticket_id": "ATLAS-009",
    "title": "What to know about an exercise",
    "release": 1,
-   "objective": "client/src/atlas/About.tsx shows the sentence on why these muscles work, the steps, the equipment and related variants of the same family that can be opened. Missing texts say so. client/src/atlas/ExerciseScreen.tsx shows it below the muscles.",
+   "objective": "client/src/atlas/About.tsx shows the sentence on why these muscles work, the steps, the equipment, the difficulty and related variants of the same family that can be opened. Missing texts say so. client/src/atlas/ExerciseScreen.tsx shows it below the muscles.",
    "module": "Exercise atlas",
    "feature": "Exercise page",
    "requirements": [
@@ -4642,8 +4921,8 @@
      "then": "they are there",
      "examples": [
       {
-       "input": "barbell-squat with why, its steps, equipment barbell, 77 of the family squat",
-       "result": "the sentence, its numbered steps, \"Barbell\", 6 variants and \"Show all 76\""
+       "input": "barbell-squat with why, its steps, equipment barbell, level beginner, 77 of the family squat",
+       "result": "the sentence, its numbered steps, \"Barbell\", \"Beginner\", 6 variants and \"Show all 76\""
       }
      ]
     },
@@ -4665,7 +4944,7 @@
    "ticket_id": "ATLAS-010",
    "title": "Checked or not checked",
    "release": 1,
-   "objective": "client/src/atlas/Checked.tsx shows the mark \"Not checked\" with one line on what that means and the button \"I have checked it\". The answer is stored in exerciseEdits.checkedAt and can be taken back. client/src/atlas/ExerciseScreen.tsx shows it beside the name.",
+   "objective": "client/src/atlas/Checked.tsx shows the mark \"Not checked\" with the line \"Not compared with a second source\" and the button \"I have checked it\". The answer is stored in exerciseEdits.checkedAt and can be taken back. client/src/atlas/ExerciseScreen.tsx shows it beside the name.",
    "module": "Exercise atlas",
    "feature": "Exercise page",
    "requirements": [
@@ -4798,7 +5077,7 @@
    "ticket_id": "ATLAS-012",
    "title": "Proposals for typed exercises",
    "release": 1,
-   "objective": "client/src/atlas/propose.ts exports proposals(name, exercises): up to three exercises of the atlas for a name typed in v1, best first, by shared words over all known names in both languages. Order: more shared words, then fewer other words, where names of equipment do not count as words, then equipment in the order barbell, dumbbell, body only, machine, cable, all others, then name. Nothing alike gives an empty list.",
+   "objective": "client/src/atlas/propose.ts exports proposals(name, exercises): up to three exercises of the atlas for a name typed by hand, best first, by shared words over all known names in both languages. Order: more shared words, then fewer other words, where names of equipment do not count as words, then equipment in the order barbell, dumbbell, body only, machine, cable, all others, then name. Nothing alike gives an empty list.",
    "module": "Exercise atlas",
    "feature": "Linking plan entries",
    "requirements": [
@@ -5228,76 +5507,10 @@
    ]
   },
   {
-   "ticket_id": "ACC-001",
-   "title": "Sign-in in its own place",
-   "release": 1,
-   "objective": "client/src/account/auth.ts and client/src/account/AccountCard.tsx do what the files AccountCard.tsx and auth.ts of client/src/core do today, with words in both languages. The Google script is loaded only after a tap. The card says that no training data is shared.",
-   "module": "Account",
-   "feature": "Sign-in",
-   "requirements": [
-    "ACC-01"
-   ],
-   "depends_on": [
-    "CORE-029",
-    "CORE-030"
-   ],
-   "target_files": [
-    "client/src/account/auth.ts",
-    "client/src/account/AccountCard.tsx",
-    "tests/proof/acc/acc-001.e2e.mjs"
-   ],
-   "new_files": [
-    "client/src/account/auth.ts",
-    "client/src/account/AccountCard.tsx",
-    "tests/proof/acc/acc-001.e2e.mjs"
-   ],
-   "started_by": [
-    "TODAY-003",
-    "TODAY-005"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "client/src/core/AccountCard.tsx",
-    "client/src/core/auth.ts",
-    "client/src/i18n/words.ts",
-    "client/src/i18n/language.tsx"
-   ],
-   "uses": [
-    "package: react"
-   ],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-ACC-001-1",
-     "given": "the open app",
-     "when": "nobody taps the card",
-     "then": "Google is not called",
-     "examples": [
-      {
-       "input": "open Today",
-       "result": "0 requests to accounts.google.com"
-      }
-     ]
-    },
-    {
-     "id": "S-ACC-001-2",
-     "given": "Google cannot be reached",
-     "when": "the button is tapped",
-     "then": "training goes on",
-     "examples": [
-      {
-       "input": "request fails",
-       "result": "the message on the card, the other parts work"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "FILE-001",
    "title": "Export everything of the user",
    "release": 1,
-   "objective": "client/src/files/export.ts exports makeExport(data, beforeUpgrade, now): {app: \"my-training\", version: 2, minReader, exportedAt, data, beforeUpgrade} with every list of the database, own exercises, changes, places, notes and settings, and the untouched v1 text or null in beforeUpgrade. The atlas itself is not in it. exportName(now) is my-training-YYYY-MM-DD.json. The day is stored in settings.lastExportAt after the file was made.",
+   "objective": "client/src/files/export.ts exports makeExport(data, beforeUpgrade, now): {app: \"my-training\", version: 2, minReader, exportedAt, data, beforeUpgrade} with every list of the database, own exercises, changes, places, notes and settings, and the copy from before an upgrade, or null, in beforeUpgrade. The atlas itself is not in it. exportName(now) is my-training-YYYY-MM-DD.json. The day is stored in settings.lastExportAt after the file was made.",
    "module": "Files",
    "feature": "Export and import",
    "requirements": [
@@ -5359,7 +5572,7 @@
    "ticket_id": "FILE-002",
    "title": "Read a file before anything is replaced",
    "release": 1,
-   "objective": "client/src/files/import.ts exports readFile(text): {ok: true, data, beforeUpgrade, counts, from: \"v1\" or \"v2\"} or {ok: false, where}. v1 files go through the upgrade steps of core. Files up to 60 MB are read. A newer file that this app cannot read is named as newer.",
+   "objective": "client/src/files/import.ts exports readFile(text): {ok: true, data, beforeUpgrade, counts, from: the data version of the file} or {ok: false, where}. A file of an earlier version goes through the upgrade steps of core. Files up to 60 MB are read. A newer file that this app cannot read is named as newer.",
    "module": "Files",
    "feature": "Export and import",
    "requirements": [
@@ -5368,12 +5581,10 @@
     "VER-02"
    ],
    "depends_on": [
-    "CORE-015",
-    "CORE-016",
-    "CORE-017",
-    "CORE-018",
+    "CORE-020",
+    "CORE-019",
     "CORE-011",
-    "CORE-008"
+    "CORE-066"
    ],
    "target_files": [
     "client/src/files/import.ts",
@@ -5389,12 +5600,10 @@
    "remove": [],
    "divide": [],
    "read": [
-    "client/src/core/upgrade/read-v1.ts",
-    "client/src/core/upgrade/plans.ts",
-    "client/src/core/upgrade/logs.ts",
-    "client/src/core/upgrade/compare.ts",
+    "client/src/core/upgrade/run.ts",
+    "client/src/core/upgrade/version.ts",
     "client/src/core/db/check.ts",
-    "tests/shared/v1-data.ts"
+    "tests/shared/made-data.ts"
    ],
    "uses": [
     "format: json"
@@ -5402,13 +5611,13 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-FILE-002-1",
-     "given": "a v1 export",
+     "given": "an export of this version",
      "when": "it is read",
-     "then": "it is upgraded and counted",
+     "then": "it is counted",
      "examples": [
       {
-       "input": "wrapped makeV1()",
-       "result": "from \"v1\"; plans 3, exercises 7, sessions 7, logs 9, notes 4"
+       "input": "the export of makeData()",
+       "result": "from 2; plans 3, exercises 7, sessions 7, sets 24, notes 4"
       }
      ]
     },
@@ -5430,7 +5639,7 @@
    "ticket_id": "FILE-003",
    "title": "Replace all data in one step",
    "release": 1,
-   "objective": "client/src/files/replace.ts exports replaceAll(db, data, beforeUpgrade): it clears all stores, writes the new data, makes the week sums again and keeps beforeUpgrade as the copy from before the upgrade: the text of a v1 file, or the one inside an export of this app. All of it is one transaction. eraseAll(db) empties every store.",
+   "objective": "client/src/files/replace.ts exports replaceAll(db, data, beforeUpgrade): it clears all stores, writes the new data, makes the week sums again and keeps the beforeUpgrade inside the file as the copy from before the upgrade. All of it is one transaction. eraseAll(db) empties every store.",
    "module": "Files",
    "feature": "Export and import",
    "requirements": [
@@ -5479,13 +5688,58 @@
     },
     {
      "id": "S-FILE-003-2",
-     "given": "a v1 file",
+     "given": "a file with a copy from before an upgrade",
      "when": "it replaces the data",
-     "then": "its text is kept",
+     "then": "the copy is kept",
      "examples": [
       {
-       "input": "replaceAll with the text",
-       "result": "meta before-upgrade equals the text"
+       "input": "replaceAll with beforeUpgrade",
+       "result": "meta before-upgrade equals it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "FILE-015",
+   "title": "Say that an export is the only copy",
+   "release": 1,
+   "objective": "client/src/files/ExportWarning.tsx says, in the chosen language: \"Clearing the browser's data or losing the phone deletes everything that was not exported.\"",
+   "module": "Files",
+   "feature": "Keeping the data",
+   "requirements": [
+    "FIL-07"
+   ],
+   "depends_on": [
+    "CORE-030"
+   ],
+   "target_files": [
+    "client/src/files/ExportWarning.tsx",
+    "tests/proof/file/file-015.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/files/ExportWarning.tsx",
+    "tests/proof/file/file-015.e2e.mjs"
+   ],
+   "started_by": [
+    "FILE-004"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/i18n/language.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FILE-015-1",
+     "given": "the app in English",
+     "when": "the warning is drawn",
+     "then": "it names both ways of loss",
+     "examples": [
+      {
+       "input": "language en",
+       "result": "\"Clearing the browser's data or losing the phone deletes everything that was not exported.\""
       }
      ]
     }
@@ -5495,7 +5749,7 @@
    "ticket_id": "FILE-004",
    "title": "Files on the phone",
    "release": 1,
-   "objective": "client/src/files/FilesPanel.tsx has two buttons, \"Export\" and \"Import\". Export saves the file and shows its day. Import shows day, version and number of plans, sessions and sets (rows without a number of sets are not counted) of the file beside those on the phone, and replaces only after \"Replace my data\". \"Export first\" stands beside it. Faults name what is wrong, and nothing is changed.",
+   "objective": "client/src/files/FilesPanel.tsx has two buttons, \"Export\" and \"Import\". Export saves the file and shows its day. Import shows day, version and number of plans, sessions and sets (rows without a number of sets are not counted) of the file beside those on the phone, and replaces only after \"Replace my data\". \"Export first\" stands beside it. ExportWarning stands above \"Export\" while nothing was ever exported. Faults name what is wrong, and nothing is changed.",
    "module": "Files",
    "feature": "Export and import",
    "requirements": [
@@ -5509,7 +5763,8 @@
     "FILE-003",
     "CORE-051",
     "CORE-029",
-    "CORE-024"
+    "CORE-024",
+    "FILE-015"
    ],
    "target_files": [
     "client/src/files/FilesPanel.tsx",
@@ -5529,7 +5784,8 @@
     "client/src/files/import.ts",
     "client/src/files/replace.ts",
     "client/src/core/db/store.tsx",
-    "client/src/i18n/words.ts"
+    "client/src/i18n/words.ts",
+    "client/src/files/ExportWarning.tsx"
    ],
    "uses": [
     "package: react"
@@ -5542,7 +5798,7 @@
      "then": "nothing is replaced yet",
      "examples": [
       {
-       "input": "v1 export",
+       "input": "an export with 3 plans, 7 sessions, 24 sets",
        "result": "\"3 plans, 7 sessions, 24 sets in the file\" and the button \"Replace my data\""
       }
      ]
@@ -5562,22 +5818,79 @@
    ]
   },
   {
-   "ticket_id": "FILE-005",
-   "title": "Bring the data from the old app",
+   "ticket_id": "FILE-014",
+   "title": "On an iPhone the home screen comes first",
    "release": 1,
-   "objective": "client/src/files/FirstStart.tsx shows on an app without data two ways: \"Bring my data from the old app\", with the steps to export there and choose the file here, and \"Start new\". \"Start new\" sets settings.startedAt, and the page does not come again. The new app has another address than v1, so the phone cannot hand the data over by itself. After the import it shows the numbers before and after.",
+   "objective": "client/src/files/HomeScreenFirst.tsx draws what it is given only when the app is not in an iPhone's browser tab. In such a tab it asks to put the app on the home screen first, with InstallNote, and says that the installed app starts with its own empty storage.",
    "module": "Files",
-   "feature": "Export and import",
+   "feature": "First start",
    "requirements": [
-    "FIL-02",
-    "VER-02"
+    "FIL-10"
+   ],
+   "depends_on": [
+    "CORE-054"
+   ],
+   "target_files": [
+    "client/src/files/HomeScreenFirst.tsx",
+    "tests/proof/file/file-014.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/files/HomeScreenFirst.tsx",
+    "tests/proof/file/file-014.e2e.mjs"
+   ],
+   "started_by": [
+    "FILE-005"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/ui/InstallNote.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FILE-014-1",
+     "given": "an iPhone in a browser tab",
+     "when": "the app is new",
+     "then": "no entry can be made yet",
+     "examples": [
+      {
+       "input": "user agent of an iPhone, display-mode browser",
+       "result": "the steps to the home screen, and no \"Start new\""
+      }
+     ]
+    },
+    {
+     "id": "S-FILE-014-2",
+     "given": "an Android phone in a tab",
+     "when": "the app is new",
+     "then": "the start page is shown",
+     "examples": [
+      {
+       "input": "user agent of Android",
+       "result": "what it was given"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "FILE-005",
+   "title": "First start: start new or bring a file",
+   "release": 1,
+   "objective": "client/src/files/FirstStart.tsx shows on an app without data two ways: \"Start new\", and \"Bring a file\" saved in this app on another phone or at an earlier address. \"Start new\" sets settings.startedAt, and the page does not come again. After a file it shows the counts of plans, exercises, sessions, sets and notes in the file beside those stored. On an iPhone in a browser tab HomeScreenFirst comes before both.",
+   "module": "Files",
+   "feature": "First start",
+   "requirements": [
+    "FIL-09"
    ],
    "depends_on": [
     "FILE-002",
     "FILE-003",
     "CORE-051",
     "CORE-029",
-    "CORE-024"
+    "CORE-024",
+    "FILE-014"
    ],
    "target_files": [
     "client/src/files/FirstStart.tsx",
@@ -5595,6 +5908,7 @@
    "read": [
     "client/src/files/import.ts",
     "client/src/files/replace.ts",
+    "client/src/files/HomeScreenFirst.tsx",
     "client/src/core/db/store.tsx",
     "client/src/i18n/words.ts"
    ],
@@ -5604,25 +5918,25 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-FILE-005-1",
-     "given": "a new app and a v1 file",
+     "given": "a new app and a file",
      "when": "the file is chosen",
-     "then": "the numbers are shown before and after",
+     "then": "the counts of the file and of the phone stand side by side",
      "examples": [
       {
-       "input": "makeV1() as a file",
-       "result": "\"Sessions 7 → 7, logs 9 → 9\" and the button \"Continue\""
+       "input": "the export of makeData()",
+       "result": "\"Sessions 7 → 7, sets 24 → 24\" and the button \"Continue\""
       }
      ]
     },
     {
      "id": "S-FILE-005-2",
-     "given": "a file with a difference",
+     "given": "a damaged file",
      "when": "it is chosen",
      "then": "nothing is stored",
      "examples": [
       {
-       "input": "compareUpgrade names log L4",
-       "result": "\"Nothing was changed: log L4 is missing\" and the start page stays"
+       "input": "setRecords[3].kg = \"80\"",
+       "result": "\"Nothing was changed: setRecords 3 kg\" and the start page stays"
       }
      ]
     }
@@ -5632,12 +5946,13 @@
    "ticket_id": "FILE-006",
    "title": "When the data cannot be opened",
    "release": 1,
-   "objective": "client/src/files/RescueScreen.tsx is shown for the states upgrade-failed, too-new and no-database. It says in one sentence what happened and that nothing was changed, and offers \"Try again\" and, where there is something to save, \"Save my raw data as a file\": for too-new the whole content of the phone's database, else the stored v1 text. It never offers to start empty.",
+   "objective": "client/src/files/RescueScreen.tsx is shown for the states upgrade-failed, too-new, no-database and other-window. It says in one sentence what happened and that nothing was changed, and offers \"Try again\" and, where there is something to save, \"Save my raw data as a file\" with the whole content of the phone's database. For other-window it says \"Close the other window of this app\". It never offers to start empty.",
    "module": "Files",
    "feature": "Keeping the data",
    "requirements": [
     "SEC-02",
-    "USE-03"
+    "USE-03",
+    "FIL-08"
    ],
    "depends_on": [
     "CORE-051",
@@ -5660,7 +5975,6 @@
    "divide": [],
    "read": [
     "client/src/core/db/store.tsx",
-    "client/src/core/storage.ts",
     "client/src/i18n/words.ts",
     "client/src/files/export.ts"
    ],
@@ -5684,11 +5998,23 @@
      "id": "S-FILE-006-2",
      "given": "a failed upgrade",
      "when": "the raw data is saved",
-     "then": "the file is the untouched text",
+     "then": "the file holds the stored data",
      "examples": [
       {
        "input": "tap \"Save my raw data as a file\"",
-       "result": "the file equals the stored text"
+       "result": "the file holds the 7 stored sessions"
+      }
+     ]
+    },
+    {
+     "id": "S-FILE-006-3",
+     "given": "an upgrade that waits",
+     "when": "the screen is shown",
+     "then": "it says what to do",
+     "examples": [
+      {
+       "input": "status other-window",
+       "result": "\"Close the other window of this app\""
       }
      ]
     }
@@ -5698,7 +6024,7 @@
    "ticket_id": "FILE-007",
    "title": "Go back to before the upgrade",
    "release": 1,
-   "objective": "client/src/files/BringBack.tsx stands under Files while a copy exists. It says how many sessions were added since the upgrade and that they go, offers an export first, and brings the copy back after a second tap. \"Save the old data as a file\" gives the untouched text.",
+   "objective": "client/src/files/BringBack.tsx stands under Files while a copy exists. It says how many sessions were added since the upgrade and that they go, offers an export first, and brings the copy back after a second tap. \"Save the old data as a file\" gives the copy.",
    "module": "Files",
    "feature": "Keeping the data",
    "requirements": [
@@ -5762,7 +6088,7 @@
    "ticket_id": "FILE-008",
    "title": "Will the phone keep the data",
    "release": 1,
-   "objective": "client/src/files/keep.ts exports askToKeep(), which asks the phone to keep the data for good, and spaceLeft(): {usedMB, quotaMB, low}. low is true above 80 percent. client/src/files/KeepNote.tsx calls it once, as soon as there is a session, and says \"The phone keeps your data\", or that it refused and that an export is the only safe copy, and warns when space is low.",
+   "objective": "client/src/files/keep.ts exports askToKeep(), which asks the phone to keep the data for good, and spaceLeft(): {usedMB, quotaMB, low}. low is true above 80 percent. client/src/files/KeepNote.tsx calls it once, as soon as the first plan, session or imported file is saved, and says \"The phone keeps your data\", or that it refused and that an export is the only safe copy, and warns when space is low.",
    "module": "Files",
    "feature": "Keeping the data",
    "requirements": [
@@ -5826,7 +6152,7 @@
    "ticket_id": "FILE-009",
    "title": "Erase everything",
    "release": 1,
-   "objective": "client/src/files/EraseAll.tsx asks first, offers \"Export first\", and erases only after the word \"erase\" (Polish: \"usuń\") was typed. Afterwards the app starts as new. The stored clips go too, by removeAllClips.",
+   "objective": "client/src/files/EraseAll.tsx asks first, offers \"Export first\", and erases only after the word \"erase\" (Polish: \"usuń\") was typed. Afterwards the app starts as new. Archived plans, the copy from before an upgrade and the stored clips go too, by removeAllClips.",
    "module": "Files",
    "feature": "Keeping the data",
    "requirements": [
@@ -5893,7 +6219,7 @@
    "ticket_id": "FILE-010",
    "title": "Line about the last export",
    "release": 1,
-   "objective": "client/src/files/ExportLine.tsx shows the day of the last export. 14 days after the last export, or after the first session when nothing was ever exported, and with at least one session since, it shows \"Last export 15 days ago. Export now\" with the button. It is a line on the page, not a notification.",
+   "objective": "client/src/files/ExportLine.tsx shows the day of the last export, with ExportWarning beside it. 14 days after the last export, or after the first session when nothing was ever exported, and with at least one session since, it shows \"Last export 15 days ago. Export now\" with the button. It is a line on the page, not a notification.",
    "module": "Files",
    "feature": "Export and import",
    "requirements": [
@@ -5903,7 +6229,8 @@
     "FILE-001",
     "CORE-051",
     "CORE-045",
-    "CORE-024"
+    "CORE-024",
+    "FILE-015"
    ],
    "target_files": [
     "client/src/files/ExportLine.tsx",
@@ -5921,7 +6248,8 @@
    "read": [
     "client/src/files/export.ts",
     "client/src/core/db/store.tsx",
-    "client/src/core/day.ts"
+    "client/src/core/day.ts",
+    "client/src/files/ExportWarning.tsx"
    ],
    "uses": [
     "package: react"
@@ -5981,7 +6309,7 @@
     "FILE-001",
     "FILE-002",
     "FILE-003",
-    "CORE-008"
+    "CORE-066"
    ],
    "target_files": [
     "tests/files/restore.ts",
@@ -5998,7 +6326,7 @@
     "client/src/files/export.ts",
     "client/src/files/import.ts",
     "client/src/files/replace.ts",
-    "tests/shared/v1-data.ts"
+    "tests/shared/made-data.ts"
    ],
    "uses": [
     "package: fake-indexeddb",
@@ -6013,7 +6341,7 @@
      "examples": [
       {
        "input": "node tests/files/restore.ts",
-       "result": "\"v1: same, v2: same\", code 0"
+       "result": "\"version 2: same\", code 0"
       }
      ]
     },
@@ -6267,10 +6595,215 @@
    ]
   },
   {
+   "ticket_id": "TODAY-023",
+   "title": "Screens of the atlas, muscle and credits",
+   "release": 1,
+   "objective": "client/src/today/Screens.tsx draws the screen of the present route: atlas, exercise, muscle and credits, each inside PartBoundary. It is the first part of the start of the app that can be opened.",
+   "module": "Today",
+   "feature": "Next step",
+   "requirements": [
+    "REL-03"
+   ],
+   "depends_on": [
+    "CORE-027",
+    "CORE-033",
+    "ATLAS-004",
+    "ATLAS-008",
+    "BODY-009",
+    "CONT-008"
+   ],
+   "target_files": [
+    "client/src/today/Screens.tsx",
+    "tests/proof/today/today-023.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/today/Screens.tsx",
+    "tests/proof/today/today-023.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-024"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/route.tsx",
+    "client/src/core/states.tsx",
+    "client/src/atlas/AtlasScreen.tsx",
+    "client/src/atlas/ExerciseScreen.tsx",
+    "client/src/body/MuscleScreen.tsx",
+    "client/src/credits/CreditsScreen.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TODAY-023-1",
+     "given": "the route exercise with the id barbell-squat",
+     "when": "it is drawn",
+     "then": "its page is shown",
+     "examples": [
+      {
+       "input": "open({screen: \"exercise\", id: \"barbell-squat\"})",
+       "result": "\"Barbell Squat\""
+      }
+     ]
+    },
+    {
+     "id": "S-TODAY-023-2",
+     "given": "a screen that breaks",
+     "when": "it is drawn",
+     "then": "the rest stays",
+     "examples": [
+      {
+       "input": "MuscleScreen throws",
+       "result": "\"This part cannot be shown\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "ACC-002",
+   "title": "Sign in to update",
+   "release": 1,
+   "objective": "client/src/account/SignInNote.tsx shows \"Sign in to update\" with a link that opens the start page anew, when useOffline() of core says that the host asks for its sign-in; the app keeps working without it. The host keeps the record of every sign-in; the app keeps none.",
+   "module": "Account",
+   "feature": "Sign-in",
+   "requirements": [
+    "ACC-02"
+   ],
+   "depends_on": [
+    "CORE-038"
+   ],
+   "target_files": [
+    "client/src/account/SignInNote.tsx",
+    "tests/proof/acc/acc-002.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/account/SignInNote.tsx",
+    "tests/proof/acc/acc-002.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-024"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/offline.ts",
+    "client/src/i18n/language.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-ACC-002-1",
+     "given": "an ended sign-in",
+     "when": "the app opens",
+     "then": "it works and says so",
+     "examples": [
+      {
+       "input": "signInNeeded true",
+       "result": "\"Sign in to update\" with a link to \"/\""
+      }
+     ]
+    },
+    {
+     "id": "S-ACC-002-2",
+     "given": "a valid sign-in",
+     "when": "the app opens",
+     "then": "there is no line",
+     "examples": [
+      {
+       "input": "signInNeeded false",
+       "result": "no text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "TODAY-024",
+   "title": "First opening: atlas and body map",
+   "release": 1,
+   "objective": "client/src/today/Preview.tsx has the tabs \"Atlas\" and \"Body map\" and shows Screens; \"Body map\" opens the muscle page. Above them stand the switch of the language and the link to the credits, and below them SignInNote, UpdateNote and InstallNote. client/src/main.tsx starts Preview inside StoreProvider, LanguageProvider, CatalogProvider and RouteProvider and registers the offline store. The present App.tsx stays in the code and is not shown until TODAY-004.",
+   "module": "Today",
+   "feature": "Next step",
+   "requirements": [
+    "USE-02",
+    "CMP-01"
+   ],
+   "depends_on": [
+    "TODAY-023",
+    "ACC-002",
+    "CORE-058",
+    "CORE-054",
+    "CORE-030",
+    "CORE-032",
+    "CORE-035",
+    "CORE-027",
+    "CORE-024",
+    "CORE-037",
+    "CORE-039",
+    "CONT-007"
+   ],
+   "target_files": [
+    "client/src/main.tsx",
+    "client/src/today/Preview.tsx",
+    "tests/proof/today/today-024.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/today/Preview.tsx",
+    "tests/proof/today/today-024.e2e.mjs"
+   ],
+   "started_by": [
+    "client/src/main.tsx"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/today/Screens.tsx",
+    "client/src/i18n/LanguageSwitch.tsx",
+    "client/src/i18n/language.tsx",
+    "client/src/core/db/store.tsx",
+    "client/src/core/catalog.tsx",
+    "client/src/core/route.tsx",
+    "client/src/core/offline.ts",
+    "client/src/account/SignInNote.tsx",
+    "client/src/ui/UpdateNote.tsx",
+    "client/src/ui/InstallNote.tsx",
+    "client/src/ui/platform.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TODAY-024-1",
+     "given": "the built app",
+     "when": "it opens",
+     "then": "the atlas is there",
+     "examples": [
+      {
+       "input": "open the start page",
+       "result": "tabs \"Atlas\" and \"Body map\", \"1170 exercises\""
+      }
+     ]
+    },
+    {
+     "id": "S-TODAY-024-2",
+     "given": "one visit with a connection",
+     "when": "it opens without one",
+     "then": "the body map works",
+     "examples": [
+      {
+       "input": "network off, tap \"Body map\", tap the lats",
+       "result": "the lats with their exercises"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "TODAY-004",
    "title": "Start of the app without Muse's kit",
    "release": 1,
-   "objective": "client/src/main.tsx starts App inside StoreProvider, then LanguageProvider, CatalogProvider and RouteProvider, in this order from outside to inside, and registers the offline store. It no longer imports from outside kits. SafeAreaTopScrim comes from client/src/ui/platform.tsx.",
+   "objective": "client/src/main.tsx starts App, no longer Preview.tsx, which goes, inside StoreProvider, then LanguageProvider, CatalogProvider and RouteProvider, in this order from outside to inside, and registers the offline store. It no longer imports from outside kits. SafeAreaTopScrim comes from client/src/ui/platform.tsx.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -6285,7 +6818,8 @@
     "CORE-027",
     "CORE-001",
     "CORE-037",
-    "CORE-024"
+    "CORE-024",
+    "TODAY-024"
    ],
    "target_files": [
     "client/src/main.tsx",
@@ -6296,7 +6830,9 @@
     "tests/proof/today/today-004.e2e.mjs"
    ],
    "started_by": [],
-   "remove": [],
+   "remove": [
+    "client/src/today/Preview.tsx"
+   ],
    "divide": [],
    "read": [
     "client/src/core/offline.ts",
@@ -6338,10 +6874,67 @@
    ]
   },
   {
+   "ticket_id": "FILE-016",
+   "title": "A plan changed in another window",
+   "release": 1,
+   "objective": "client/src/files/ChangedElsewhere.tsx shows \"Changed in another window\" with \"Load it\" and \"Save mine as a copy\" and calls back with the choice.",
+   "module": "Files",
+   "feature": "Keeping the data",
+   "requirements": [
+    "FIL-08"
+   ],
+   "depends_on": [
+    "CORE-030"
+   ],
+   "target_files": [
+    "client/src/files/ChangedElsewhere.tsx",
+    "tests/proof/file/file-016.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/files/ChangedElsewhere.tsx",
+    "tests/proof/file/file-016.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-001"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/i18n/language.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FILE-016-1",
+     "given": "a save refused as changed elsewhere",
+     "when": "the screen is shown",
+     "then": "both ways are there",
+     "examples": [
+      {
+       "input": "status changed-elsewhere",
+       "result": "\"Load it\" and \"Save mine as a copy\""
+      }
+     ]
+    },
+    {
+     "id": "S-FILE-016-2",
+     "given": "the same screen",
+     "when": "\"Save mine as a copy\" is tapped",
+     "then": "the choice is passed on",
+     "examples": [
+      {
+       "input": "tap",
+       "result": "onCopy() called once, onLoad() not"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "TODAY-001",
    "title": "The app runs on the new data",
    "release": 1,
-   "objective": "client/src/App.tsx takes its data from the store: toV1(data) for the present screens, and every action writes through changeFrom. While loading, failed or too new it shows the matching state, RescueScreen for no-database, too-new and upgrade-failed. FirstStart is shown without data. Without data means: no plan, no session and settings.startedAt null. The callbacks for the screens now return a promise of true or false, except the import: in place of v1's FilesCard, client/src/today/TodayScreen.tsx shows FilesPanel, which saves by itself. All actions of v1 work as before.",
+   "objective": "client/src/App.tsx takes its data from the store: toV1(data) for the present screens, and every action writes through changeFrom. While loading, failed or too new it shows the matching state, RescueScreen for no-database, too-new, upgrade-failed and other-window, and ChangedElsewhere when a save is refused as changed elsewhere. FirstStart is shown without data. Without data means: no plan, no session and settings.startedAt null. The callbacks for the screens now return a promise of true or false, except the import: in place of v1's FilesCard, client/src/today/TodayScreen.tsx shows FilesPanel, which saves by itself. All actions of v1 work as before.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -6359,7 +6952,8 @@
     "FILE-004",
     "CORE-024",
     "TODAY-004",
-    "CORE-009"
+    "CORE-009",
+    "FILE-016"
    ],
    "target_files": [
     "client/src/App.tsx",
@@ -6378,7 +6972,8 @@
     "client/src/core/db/v1-change.ts",
     "client/src/files/RescueScreen.tsx",
     "client/src/files/FirstStart.tsx",
-    "client/src/files/FilesPanel.tsx"
+    "client/src/files/FilesPanel.tsx",
+    "client/src/files/ChangedElsewhere.tsx"
    ],
    "uses": [
     "package: react"
@@ -6386,8 +6981,8 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-TODAY-001-1",
-     "given": "the upgraded made-up data",
-     "when": "the tests of v1's behaviour run",
+     "given": "the made-up data",
+     "when": "the tests of today's behaviour run",
      "then": "they pass",
      "examples": [
       {
@@ -6414,7 +7009,7 @@
    "ticket_id": "TODAY-002",
    "title": "Which screen belongs to which route",
    "release": 1,
-   "objective": "client/src/today/Screens.tsx draws the screen of the present route: atlas, exercise, muscle, link, places, own-exercise, credits and guide. Each stands inside PartBoundary, so a broken screen leaves the tabs usable. For today, plan and history it draws what it is given.",
+   "objective": "client/src/today/Screens.tsx also draws link, places, own-exercise and guide, beside atlas, exercise, muscle and credits. Each stands inside PartBoundary, so a broken screen leaves the tabs usable. For today, plan and history it draws what it is given.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -6433,19 +7028,17 @@
     "GUIDE-001",
     "ATLAS-003",
     "ATLAS-008",
-    "BODY-009"
+    "BODY-009",
+    "TODAY-023"
    ],
    "target_files": [
     "client/src/today/Screens.tsx",
     "tests/proof/today/today-002.e2e.mjs"
    ],
    "new_files": [
-    "client/src/today/Screens.tsx",
     "tests/proof/today/today-002.e2e.mjs"
    ],
-   "started_by": [
-    "TODAY-003"
-   ],
+   "started_by": [],
    "remove": [],
    "divide": [],
    "read": [
@@ -6494,17 +7087,17 @@
    "ticket_id": "TODAY-003",
    "title": "Four tabs and the guide button",
    "release": 1,
-   "objective": "client/src/App.tsx has the tabs Today, Plan, Atlas and History and shows Screens. \"Guide\" and the language switch stand at the top of each main screen. The tabs stay during a session, as in v1. A running session stays drawn, hidden, under any other screen, so typed values are not lost. In release 1 the four screens of v1 stay English; in Polish a line on top says so. The old guide overlay is no longer used, and the type of the sign-in comes from client/src/account/auth.ts.",
+   "objective": "client/src/App.tsx has the tabs Today, Plan, Atlas and History and shows Screens. \"Guide\" and the language switch stand at the top of each main screen. The tabs stay during a session, as in v1. A running session stays drawn, hidden, under any other screen, so typed values are not lost. In release 1 the four screens of v1 stay English; in Polish a line on top says so. The old guide overlay is no longer used. The app asks for no sign-in of its own. The back key closes an open sheet first, then leads one screen back.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
-    "USE-02"
+    "USE-02",
+    "USE-07"
    ],
    "depends_on": [
     "TODAY-002",
     "CORE-032",
     "CORE-030",
-    "ACC-001",
     "TODAY-001"
    ],
    "target_files": [
@@ -6520,8 +7113,7 @@
    "read": [
     "client/src/today/Screens.tsx",
     "client/src/i18n/LanguageSwitch.tsx",
-    "client/src/i18n/language.tsx",
-    "client/src/account/auth.ts"
+    "client/src/i18n/language.tsx"
    ],
    "uses": [
     "package: react",
@@ -6549,6 +7141,18 @@
       {
        "input": "tap \"Polski\"",
        "result": "\"Dziś\", \"Plan\", \"Atlas\", \"Historia\""
+      }
+     ]
+    },
+    {
+     "id": "S-TODAY-003-3",
+     "given": "an exercise page opened from the atlas",
+     "when": "back is pressed",
+     "then": "the atlas is there and the app stays open",
+     "examples": [
+      {
+       "input": "one press of back",
+       "result": "the atlas"
       }
      ]
     }
@@ -6799,7 +7403,7 @@
    "ticket_id": "GUIDE-003",
    "title": "Written steps for the operator",
    "release": 1,
-   "objective": "docs/operations.md has numbered steps with commands for: setting up the sign-in before the first release, release, going back, updating the exercise base, restoring from an export, fixing a known fault in 14 days, trying the upgrade on a copy of the real export on the phone, and ending the product: the last version stays on the phone and exports everything. It holds no key, no address of a person and no training data.",
+   "objective": "docs/operations.md has numbered steps with commands for: setting up the sign-in before the first release, release, going back, updating the exercise base, restoring from an export, fixing a known fault in 14 days, seeing the host's record of sign-ins, trying going back once with two empty versions before the first real use, and ending the product: the last version stays on the phone and exports everything. It holds no key, no address of a person and no training data.",
    "module": "Guide",
    "feature": "Help",
    "requirements": [
@@ -6860,10 +7464,69 @@
    ]
   },
   {
+   "ticket_id": "FILE-017",
+   "title": "Before the address of the app changes",
+   "release": 1,
+   "objective": "client/src/files/NewAddress.tsx takes the new address, or null. With null it draws nothing. With an address it says that the new address starts empty, asks to export first, and shows the link to the new address only after an export made now.",
+   "module": "Files",
+   "feature": "Keeping the data",
+   "requirements": [
+    "OPS-04"
+   ],
+   "depends_on": [
+    "FILE-001",
+    "CORE-024"
+   ],
+   "target_files": [
+    "client/src/files/NewAddress.tsx",
+    "tests/proof/file/file-017.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/files/NewAddress.tsx",
+    "tests/proof/file/file-017.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-005"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/files/export.ts",
+    "client/src/core/db/store.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FILE-017-1",
+     "given": "a new address is set",
+     "when": "the page is opened",
+     "then": "export comes first",
+     "examples": [
+      {
+       "input": "address \"https://new.example\"",
+       "result": "\"Export first\", no link yet; after the export the link"
+      }
+     ]
+    },
+    {
+     "id": "S-FILE-017-2",
+     "given": "no new address",
+     "when": "the component is drawn",
+     "then": "nothing is shown",
+     "examples": [
+      {
+       "input": "null",
+       "result": "no text"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "TODAY-005",
    "title": "Today with body, links and files",
    "release": 1,
-   "objective": "client/src/today/TodayScreen.tsx shows the body of the next session below the next step, then LinkNote, ExportLine, SignInNote and the parts of Files: KeepNote, BringBack and EraseAll beside FilesPanel. The sign-in card comes from client/src/account. Links lead to places and credits.",
+   "objective": "client/src/today/TodayScreen.tsx shows the body of the next session below the next step, then LinkNote, ExportLine, SignInNote, UpdateNote, InstallNote, NewAddress with no address, and the parts of Files: KeepNote, BringBack and EraseAll beside FilesPanel. Links lead to places and credits.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -6879,8 +7542,11 @@
     "FILE-008",
     "FILE-007",
     "FILE-009",
-    "ACC-001",
-    "TODAY-001"
+    "TODAY-001",
+    "ACC-002",
+    "CORE-058",
+    "CORE-054",
+    "FILE-017"
    ],
    "target_files": [
     "client/src/today/TodayScreen.tsx",
@@ -6896,12 +7562,14 @@
     "client/src/plans/SessionBody.tsx",
     "client/src/atlas/LinkNote.tsx",
     "client/src/files/ExportLine.tsx",
-    "client/src/ui/SignInNote.tsx",
+    "client/src/account/SignInNote.tsx",
+    "client/src/ui/UpdateNote.tsx",
+    "client/src/ui/InstallNote.tsx",
+    "client/src/files/NewAddress.tsx",
     "client/src/files/FilesPanel.tsx",
     "client/src/files/KeepNote.tsx",
     "client/src/files/BringBack.tsx",
-    "client/src/files/EraseAll.tsx",
-    "client/src/account/AccountCard.tsx"
+    "client/src/files/EraseAll.tsx"
    ],
    "uses": [
     "package: react"
@@ -7122,7 +7790,7 @@
    "ticket_id": "TODAY-009",
    "title": "Ten years of data and the clock",
    "release": 1,
-   "objective": "tests/today/speed.ts fills the database with 58,240 made-up sets over ten years and measures, at a quarter of the processor's speed: opening to Today without a connection, a search, the colours of a week, and saving a set. It prints each time and its limit. scripts/check-all.ts runs it.",
+   "objective": "tests/today/speed.ts fills the database with 58,240 made-up sets over ten years and measures, with the processor six times slower and a screen of 412 × 915 pixels: opening to Today without a connection, a search, the colours of a week, and saving a set. It prints each time and its limit. scripts/check-all.ts runs it.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -7227,17 +7895,294 @@
    ]
   },
   {
+   "ticket_id": "ATLAS-021",
+   "title": "Play the demonstration inside a plan",
+   "release": 1,
+   "objective": "client/src/atlas/PlayInPlan.tsx takes an exercise id and shows the button \"Show\". A tap opens Clip below the row without leaving the screen, a second tap closes it. An exercise without a clip says \"No demonstration for this exercise\".",
+   "module": "Exercise atlas",
+   "feature": "Exercise page",
+   "requirements": [
+    "ATL-08"
+   ],
+   "depends_on": [
+    "ATLAS-007",
+    "CORE-035"
+   ],
+   "target_files": [
+    "client/src/atlas/PlayInPlan.tsx",
+    "tests/proof/atlas/atlas-021.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/atlas/PlayInPlan.tsx",
+    "tests/proof/atlas/atlas-021.e2e.mjs"
+   ],
+   "started_by": [
+    "PLAN-020"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/atlas/Clip.tsx",
+    "client/src/core/catalog.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-ATLAS-021-1",
+     "given": "a plan row with a linked exercise",
+     "when": "\"Show\" is tapped",
+     "then": "the clip plays in place",
+     "examples": [
+      {
+       "input": "barbell-squat",
+       "result": "a looping video below the row, the route does not change"
+      }
+     ]
+    },
+    {
+     "id": "S-ATLAS-021-2",
+     "given": "an exercise without a clip",
+     "when": "\"Show\" is tapped",
+     "then": "it says so",
+     "examples": [
+      {
+       "input": "prying-goblet-squat",
+       "result": "\"No demonstration for this exercise\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAN-020",
+   "title": "Demonstrations in today's plan screen",
+   "release": 1,
+   "objective": "client/src/plans/PlansScreen.tsx shows PlayInPlan beside each linked exercise of an open plan.",
+   "module": "Plan",
+   "feature": "Editing",
+   "requirements": [
+    "PLN-10"
+   ],
+   "depends_on": [
+    "PLAN-003",
+    "ATLAS-021"
+   ],
+   "target_files": [
+    "client/src/plans/PlansScreen.tsx",
+    "tests/proof/plan/plan-020.e2e.mjs"
+   ],
+   "new_files": [
+    "tests/proof/plan/plan-020.e2e.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/atlas/PlayInPlan.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAN-020-1",
+     "given": "an open plan with a linked squat",
+     "when": "\"Show\" is tapped beside it",
+     "then": "the clip plays in the plan",
+     "examples": [
+      {
+       "input": "tap \"Show\" at \"Squat\"",
+       "result": "a video in the plan, the plan stays open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SESS-016",
+   "title": "The screen stays on during a session",
+   "release": 1,
+   "objective": "client/src/session/awake.ts exports useAwake(running): while a session runs it asks the phone to keep the screen on, asks again when the app is seen again, and lets go when the session is interrupted or finished. client/src/session/SessionScreen.tsx uses it. A phone that refuses changes nothing else.",
+   "module": "Session and log",
+   "feature": "Following a session",
+   "requirements": [
+    "SES-10"
+   ],
+   "depends_on": [
+    "SESS-015"
+   ],
+   "target_files": [
+    "client/src/session/SessionScreen.tsx",
+    "client/src/session/awake.ts",
+    "tests/proof/sess/sess-016.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/session/awake.ts",
+    "tests/proof/sess/sess-016.e2e.mjs"
+   ],
+   "started_by": [
+    "client/src/session/SessionScreen.tsx"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SESS-016-1",
+     "given": "a running session",
+     "when": "the app is left and seen again",
+     "then": "the screen is asked to stay on again",
+     "examples": [
+      {
+       "input": "visibilitychange hidden, then visible",
+       "result": "2 requests of wakeLock"
+      }
+     ]
+    },
+    {
+     "id": "S-SESS-016-2",
+     "given": "an interrupted session",
+     "when": "it is interrupted",
+     "then": "the screen may go dark",
+     "examples": [
+      {
+       "input": "tap \"Interrupt\"",
+       "result": "the lock is released"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "TODAY-025",
+   "title": "Check width, edges, dark mode and colours",
+   "release": 1,
+   "objective": "tests/today/layout.ts opens every route at 320 and 412 pixels wide, light and dark as the phone is set, and names each page that scrolls sideways, each button under the camera, corner or bottom bar, and each colour of a page, card, text, button or body step that is not in the table \"Colours\" of 02_ARCH.md. scripts/check-all.ts runs it.",
+   "module": "Today",
+   "feature": "Next step",
+   "requirements": [
+    "USE-06",
+    "USE-08"
+   ],
+   "depends_on": [
+    "TODAY-005",
+    "CORE-009",
+    "CORE-007"
+   ],
+   "target_files": [
+    "tests/today/layout.ts",
+    "tests/proof/today/today-025.mjs"
+   ],
+   "new_files": [
+    "tests/today/layout.ts",
+    "tests/proof/today/today-025.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "playwright.config.ts",
+    "tests/shared/open-app.ts",
+    "client/src/today/Screens.tsx",
+    "client/src/theme.css"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TODAY-025-1",
+     "given": "a row that is too wide",
+     "when": "the check runs",
+     "then": "it is named",
+     "examples": [
+      {
+       "input": "a 400 pixel row at 320",
+       "result": "\"atlas, 320: scrolls sideways\", code 1"
+      }
+     ]
+    },
+    {
+     "id": "S-TODAY-025-2",
+     "given": "all screens in order",
+     "when": "the check runs",
+     "then": "it passes",
+     "examples": [
+      {
+       "input": "node tests/today/layout.ts",
+       "result": "\"0 faults\", code 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "TODAY-026",
+   "title": "Every main function without a connection",
+   "release": 1,
+   "objective": "tests/today/offline.ts opens the app once, restarts the browser without a connection and goes through: find an exercise, open its page, a muscle, a plan, a session with one set, history, and an export. It names what failed, and what cannot be shown without a connection must say so in its place. scripts/check-all.ts runs it.",
+   "module": "Today",
+   "feature": "Next step",
+   "requirements": [
+    "REL-04"
+   ],
+   "depends_on": [
+    "TODAY-005",
+    "TODAY-007",
+    "CORE-009",
+    "CORE-007"
+   ],
+   "target_files": [
+    "tests/today/offline.ts",
+    "tests/proof/today/today-026.mjs"
+   ],
+   "new_files": [
+    "tests/today/offline.ts",
+    "tests/proof/today/today-026.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "playwright.config.ts",
+    "tests/shared/open-app.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TODAY-026-1",
+     "given": "one visit with a connection",
+     "when": "the browser is started again without one",
+     "then": "everything works",
+     "examples": [
+      {
+       "input": "node tests/today/offline.ts",
+       "result": "\"7 of 7 work\", code 0"
+      }
+     ]
+    },
+    {
+     "id": "S-TODAY-026-2",
+     "given": "an exercise whose clip is not stored",
+     "when": "its page is opened without a connection",
+     "then": "it says so",
+     "examples": [
+      {
+       "input": "open prying-goblet-squat offline",
+       "result": "\"Plays when you are online\" or \"No demonstration for this exercise\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CORE-046",
    "title": "Old sign-in files go",
    "release": 2,
-   "objective": "client/src/core/AccountCard.tsx and client/src/core/auth.ts go: since ACC-001, TODAY-003 and TODAY-005 the sign-in lives in client/src/account.",
+   "objective": "client/src/core/AccountCard.tsx and client/src/core/auth.ts go, and the Google sign-in with them: the app asks for no sign-in of its own since TODAY-003 and TODAY-005.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
     "MNT-01"
    ],
    "depends_on": [
-    "ACC-001",
     "TODAY-003",
     "TODAY-005"
    ],
@@ -7263,7 +8208,7 @@
      "then": "nothing names them",
      "examples": [
       {
-       "input": "search client/src for \"core/AccountCard\" and \"core/auth\"",
+       "input": "search client/src for \"core/AccountCard\", \"core/auth\" and \"accounts.google.com\"",
        "result": "0 hits"
       }
      ]
@@ -7386,6 +8331,157 @@
    ]
   },
   {
+   "ticket_id": "CORE-062",
+   "title": "One estimate of the maximum for all parts",
+   "release": 2,
+   "objective": "client/src/core/strength.ts exports estimate(record): Epley, load × (1 + reps ÷ 30), only for 1 to 10 reps with a total or added load, else null; one rep gives the load itself. bestEstimate(records) is the highest with its day, warm-ups and sets without a number of sets left out. Sets by percentage and Analysis both use it.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "MNT-02"
+   ],
+   "depends_on": [
+    "CORE-010"
+   ],
+   "target_files": [
+    "client/src/core/strength.ts",
+    "tests/proof/core/core-062.mjs"
+   ],
+   "new_files": [
+    "client/src/core/strength.ts",
+    "tests/proof/core/core-062.mjs"
+   ],
+   "started_by": [
+    "SETS-011"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-062-1",
+     "given": "8 reps with 80 kg",
+     "when": "the maximum is estimated",
+     "then": "the formula is used",
+     "examples": [
+      {
+       "input": "80 × (1 + 8 ÷ 30)",
+       "result": "101.3"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-062-2",
+     "given": "12 reps with 60 kg",
+     "when": "it is estimated",
+     "then": "there is none",
+     "examples": [
+      {
+       "input": "12 reps",
+       "result": "null"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-063",
+   "title": "Clips of the current block on the phone",
+   "release": 2,
+   "objective": "clipsNeeded(data, today) of client/src/core/clips.ts returns the linked exercises of the plans in the block that runs today, and those of all plans that are not archived when no block runs.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "PER-03"
+   ],
+   "depends_on": [
+    "CORE-049"
+   ],
+   "target_files": [
+    "client/src/core/clips.ts",
+    "tests/proof/core/core-063.mjs"
+   ],
+   "new_files": [
+    "tests/proof/core/core-063.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-063-1",
+     "given": "a running block with 4 exercises and 10 more in other plans",
+     "when": "the clips needed are asked",
+     "then": "only the block's count",
+     "examples": [
+      {
+       "input": "clipsNeeded(data, \"2026-12-29\")",
+       "result": "4 ids"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-063-2",
+     "given": "no running block",
+     "when": "they are asked",
+     "then": "all plans count",
+     "examples": [
+      {
+       "input": "the same data without the block",
+       "result": "14 ids"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-065",
+   "title": "Route for the settings screen",
+   "release": 2,
+   "objective": "client/src/core/route.tsx knows the screen \"settings\", so it can be opened and the back key leaves it.",
+   "module": "Foundation",
+   "feature": "Upgrade of stored data",
+   "requirements": [
+    "USE-07"
+   ],
+   "depends_on": [
+    "CORE-027"
+   ],
+   "target_files": [
+    "client/src/core/route.tsx",
+    "tests/proof/core/core-065.e2e.mjs"
+   ],
+   "new_files": [
+    "tests/proof/core/core-065.e2e.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-065-1",
+     "given": "the open app",
+     "when": "settings is opened and back is pressed",
+     "then": "the screen before is there",
+     "examples": [
+      {
+       "input": "open({screen: \"settings\"}), back()",
+       "result": "route today"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "SETS-001",
    "title": "Kinds of sets",
    "release": 2,
@@ -7436,7 +8532,7 @@
    "ticket_id": "SETS-002",
    "title": "Target as text and as numbers",
    "release": 2,
-   "objective": "client/src/sets/targets.ts exports targetText(target, language) and checkTarget(fields): {ok, target} or the field with its fault. Reps are a number or a range; seconds, load, reps in reserve (0 to 10) and tempo (four parts such as 3-1-1-0) are optional. Load takes comma or point.",
+   "objective": "client/src/sets/targets.ts exports targetText(target, language) and checkTarget(fields): {ok, target} or the field with its fault. Reps are a number or a range; seconds, distance in metres, load in kilograms or as a percentage (1 to 100) of the estimated maximum, rest, reps in reserve (0 to 10) and tempo (four parts such as 3-1-1-0) are optional. Load takes comma or point.",
    "module": "Sets and progression",
    "feature": "Targets",
    "requirements": [
@@ -7493,13 +8589,13 @@
     },
     {
      "id": "S-SETS-002-3",
-     "given": "a comma",
-     "when": "it is checked",
-     "then": "it is a number",
+     "given": "a distance, a percentage and a rest",
+     "when": "the target is written as text",
+     "then": "all are named",
      "examples": [
       {
-       "input": "\"82,5\"",
-       "result": "kg 82.5"
+       "input": "distM 500, percent 75, restSec 90",
+       "result": "\"500 m · 75 % · rest 1:30\""
       }
      ]
     }
@@ -7637,10 +8733,81 @@
    ]
   },
   {
+   "ticket_id": "SETS-011",
+   "title": "Kilograms from a percentage",
+   "release": 2,
+   "objective": "client/src/sets/percent.ts exports fromPercent(percent, estimate): the kilograms rounded to the nearest 0.5, or null without an estimate; and proposal(target, estimate): the new kilograms when they differ from the stored ones, else null. The stored kilograms change only when the user accepts.",
+   "module": "Sets and progression",
+   "feature": "Targets",
+   "requirements": [
+    "SET-04"
+   ],
+   "depends_on": [
+    "CORE-061",
+    "CORE-062"
+   ],
+   "target_files": [
+    "client/src/sets/percent.ts",
+    "tests/proof/sets/sets-011.mjs"
+   ],
+   "new_files": [
+    "client/src/sets/percent.ts",
+    "tests/proof/sets/sets-011.mjs"
+   ],
+   "started_by": [
+    "SETS-005"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts",
+    "client/src/core/strength.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SETS-011-1",
+     "given": "an estimate of 101.3 kg",
+     "when": "75 percent are asked",
+     "then": "they are worked out",
+     "examples": [
+      {
+       "input": "fromPercent(75, 101.3)",
+       "result": "76"
+      }
+     ]
+    },
+    {
+     "id": "S-SETS-011-2",
+     "given": "a stored target of 76 kg and a new estimate of 110",
+     "when": "a proposal is asked",
+     "then": "the target stays until accepted",
+     "examples": [
+      {
+       "input": "percent 75, kg 76, estimate 110",
+       "result": "82.5, the target still says 76"
+      }
+     ]
+    },
+    {
+     "id": "S-SETS-011-3",
+     "given": "no estimate",
+     "when": "kilograms are asked",
+     "then": "there are none",
+     "examples": [
+      {
+       "input": "fromPercent(75, null)",
+       "result": "null"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "SETS-005",
    "title": "Edit the targets of an exercise",
    "release": 2,
-   "objective": "client/src/sets/TargetEditor.tsx shows one row for each set with kind and target. \"Same for all\" changes every working set at once; a set can be added, copied, moved and removed; \"More\" opens seconds, reserve and tempo for a set, and for the exercise added or assisted load, per side and rest; for joined exercises also the rest between rounds. A drop belongs to the set above it. Faults stand beside their field. It returns the changed plan exercise and stores nothing.",
+   "objective": "client/src/sets/TargetEditor.tsx shows one row for each set with kind and target. \"Same for all\" changes every working set at once; a set can be added, copied, moved and removed; \"More\" opens seconds, distance, percentage, rest, reserve and tempo for a set, and for the exercise added or assisted load, per side and the usual rest of the exercise; for joined exercises also the rest between rounds. A drop belongs to the set above it. Faults stand beside their field. A percentage shows the kilograms worked out from the estimate it is given, and asks for the load when there is none. It returns the changed plan exercise and stores nothing.",
    "module": "Sets and progression",
    "feature": "Targets",
    "requirements": [
@@ -7650,7 +8817,8 @@
    "depends_on": [
     "SETS-002",
     "SETS-001",
-    "SETS-003"
+    "SETS-003",
+    "SETS-011"
    ],
    "target_files": [
     "client/src/sets/TargetEditor.tsx",
@@ -7668,7 +8836,8 @@
    "read": [
     "client/src/sets/targets.ts",
     "client/src/sets/kinds.ts",
-    "client/src/sets/load-kind.ts"
+    "client/src/sets/load-kind.ts",
+    "client/src/sets/percent.ts"
    ],
    "uses": [
     "package: react"
@@ -7764,14 +8933,13 @@
   },
   {
    "ticket_id": "PLAN-005",
-   "title": "Low and more than usual",
+   "title": "Low in a week",
    "release": 2,
-   "objective": "client/src/plans/levels.ts exports marks(load, days, aim, lines, average): for each group \"low\" when the aim is growth and the load for 7 days is below its line (10 unless the user set another), and \"more\" when it is more than half above the average of the last four weeks. Loads of cycles with another length are counted for 7 days. Without four weeks of sets there is no \"more\". Nothing says too much.",
+   "objective": "client/src/plans/levels.ts exports marks(load, days, block, lines): the groups that are \"low\" because their load counted for 7 days is below their line (10 unless the user set another). A week with a day of a deload gets no marks, and none are made when the block has another aim than growth and its marks are switched off.",
    "module": "Plan",
    "feature": "What the body will do",
    "requirements": [
-    "PLN-07",
-    "PLN-08"
+    "PLN-07"
    ],
    "depends_on": [
     "BODY-001",
@@ -7798,7 +8966,7 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-PLAN-005-1",
-     "given": "a cycle of 9 days with 12 sets for lats, aim growth",
+     "given": "a cycle of 9 days with 12 sets for lats",
      "when": "the marks are made",
      "then": "the length counts",
      "examples": [
@@ -7810,13 +8978,25 @@
     },
     {
      "id": "S-PLAN-005-2",
-     "given": "16 sets against an average of 10",
+     "given": "a week with two days of a deload",
      "when": "the marks are made",
-     "then": "it is more than usual",
+     "then": "there are none",
      "examples": [
       {
-       "input": "16 and 10",
-       "result": "\"more\"; with 15 no mark"
+       "input": "4 sets for lats, deload days in the week",
+       "result": "no mark"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAN-005-3",
+     "given": "a strength block with marks switched off",
+     "when": "the marks are made",
+     "then": "there are none",
+     "examples": [
+      {
+       "input": "aim strength, lowMarks false",
+       "result": "no mark"
       }
      ]
     }
@@ -7824,9 +9004,9 @@
   },
   {
    "ticket_id": "PLAN-006",
-   "title": "Load of a session, cycle and block",
+   "title": "Load of a session, week, cycle and block",
    "release": 2,
-   "objective": "client/src/plans/planned.ts exports plannedLoad(items), cycleLoad(cycle, plans) and blockLoad(block, cycles, plans): hard sets for each exercise and with them the load, for the session, for the cycle and for the block as an average of 7 days. A slot with items of its own, as in a deload, counts those and not the plan.",
+   "objective": "client/src/plans/planned.ts exports plannedLoad(items), weekLoad(day, cycles, plans), cycleLoad(cycle, plans) and blockLoad(block, cycles, plans): hard sets for each exercise and with them the load, for the session, for the week from Monday, for the cycle and for the block as an average of 7 days. A slot with items of its own, as in a deload, counts those and not the plan.",
    "module": "Plan",
    "feature": "What the body will do",
    "requirements": [
@@ -7889,7 +9069,7 @@
    "ticket_id": "PLAN-007",
    "title": "What the body will do",
    "release": 2,
-   "objective": "client/src/plans/LoadPanel.tsx shows, for a load and its marks, the figure, the list by group with numbers, and the words \"low\" and \"more than usual\". A tap on a group names the exercises that load it. \"Lines\" opens the lines of the groups, which are stored in settings.groupLines.",
+   "objective": "client/src/plans/LoadPanel.tsx shows, for a load and its marks, the figure, the list by group with numbers, and the word \"low\". A tap on a group names the exercises that load it. \"Lines\" opens the lines of the groups, which are stored in settings.groupLines, and switches the marks of a block with another aim than growth.",
    "module": "Plan",
    "feature": "What the body will do",
    "requirements": [
@@ -7956,10 +9136,67 @@
    ]
   },
   {
+   "ticket_id": "SETS-012",
+   "title": "Accept a new load from a new estimate",
+   "release": 2,
+   "objective": "client/src/sets/PercentNote.tsx shows \"New estimate: 75 % is now 82.5 kg (was 76)\" with \"Use it\" and \"Keep 76\". It calls back with the choice and stores nothing itself.",
+   "module": "Sets and progression",
+   "feature": "Targets",
+   "requirements": [
+    "SET-04"
+   ],
+   "depends_on": [
+    "SETS-011"
+   ],
+   "target_files": [
+    "client/src/sets/PercentNote.tsx",
+    "tests/proof/sets/sets-012.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/sets/PercentNote.tsx",
+    "tests/proof/sets/sets-012.e2e.mjs"
+   ],
+   "started_by": [
+    "PLAN-008"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/sets/percent.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SETS-012-1",
+     "given": "a proposal of 82.5 kg",
+     "when": "\"Use it\" is tapped",
+     "then": "the choice is passed on",
+     "examples": [
+      {
+       "input": "tap",
+       "result": "onAccept(82.5)"
+      }
+     ]
+    },
+    {
+     "id": "S-SETS-012-2",
+     "given": "the same proposal",
+     "when": "\"Keep 76\" is tapped",
+     "then": "nothing changes",
+     "examples": [
+      {
+       "input": "tap",
+       "result": "onKeep(), no load changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "PLAN-008",
    "title": "Editor of a session",
    "release": 2,
-   "objective": "client/src/plans/SessionEditor.tsx edits one session plan or the items of one slot: name, and each exercise with its targets and rest through TargetEditor. LoadPanel above follows every change before saving. Leaving with changes asks once. A failed save keeps the draft.",
+   "objective": "client/src/plans/SessionEditor.tsx edits one session plan or the items of one slot: name, and each exercise with its targets and rest through TargetEditor. LoadPanel above follows every change before saving. Leaving with changes asks once. It gives TargetEditor the best estimate from the log, shows PercentNote where the estimate changed, and PlayInPlan at each linked exercise. A failed save keeps the draft.",
    "module": "Plan",
    "feature": "Editing",
    "requirements": [
@@ -7970,7 +9207,10 @@
     "PLAN-007",
     "SETS-005",
     "CORE-051",
-    "CORE-024"
+    "CORE-024",
+    "SETS-012",
+    "ATLAS-021",
+    "CORE-062"
    ],
    "target_files": [
     "client/src/plans/SessionEditor.tsx",
@@ -7989,7 +9229,10 @@
     "client/src/plans/draft.ts",
     "client/src/plans/LoadPanel.tsx",
     "client/src/sets/TargetEditor.tsx",
-    "client/src/core/db/store.tsx"
+    "client/src/core/db/store.tsx",
+    "client/src/sets/PercentNote.tsx",
+    "client/src/atlas/PlayInPlan.tsx",
+    "client/src/core/strength.ts"
    ],
    "uses": [
     "package: react"
@@ -8022,6 +9265,63 @@
    ]
   },
   {
+   "ticket_id": "PLAN-022",
+   "title": "Warm-up, main part and finish",
+   "release": 2,
+   "objective": "client/src/plans/Parts.tsx shows the exercises of a session plan under \"Warm-up\", \"Main part\" and \"Finish\" in their order, and moves one to another part. An exercise without a part stands in the main part.",
+   "module": "Plan",
+   "feature": "Blocks and cycles",
+   "requirements": [
+    "PLN-02"
+   ],
+   "depends_on": [
+    "CORE-061"
+   ],
+   "target_files": [
+    "client/src/plans/Parts.tsx",
+    "tests/proof/plan/plan-022.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/plans/Parts.tsx",
+    "tests/proof/plan/plan-022.e2e.mjs"
+   ],
+   "started_by": [
+    "PLAN-019"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/model.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAN-022-1",
+     "given": "a plan with three exercises without parts",
+     "when": "one is moved to \"Warm-up\"",
+     "then": "it stands there",
+     "examples": [
+      {
+       "input": "move \"Rowing\" to warm-up",
+       "result": "part \"warmup\" on that exercise, the other two in \"Main part\""
+      }
+     ]
+    },
+    {
+     "id": "S-PLAN-022-2",
+     "given": "a plan from the first release",
+     "when": "it is shown",
+     "then": "all stand in the main part",
+     "examples": [
+      {
+       "input": "no part field",
+       "result": "3 under \"Main part\", no empty headings"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "PLAN-019",
    "title": "Add, order and join exercises",
    "release": 2,
@@ -8037,7 +9337,8 @@
     "CORE-048",
     "CORE-027",
     "ATLAS-003",
-    "PLAN-008"
+    "PLAN-008",
+    "PLAN-022"
    ],
    "target_files": [
     "client/src/plans/SessionEditor.tsx",
@@ -8057,7 +9358,8 @@
     "client/src/sets/groups.ts",
     "client/src/atlas/AtlasScreen.tsx",
     "client/src/ui/NoteField.tsx",
-    "client/src/core/route.tsx"
+    "client/src/core/route.tsx",
+    "client/src/plans/Parts.tsx"
    ],
    "uses": [
     "package: react"
@@ -8431,6 +9733,67 @@
    ]
   },
   {
+   "ticket_id": "PLAN-023",
+   "title": "The planned week on the body",
+   "release": 2,
+   "objective": "client/src/plans/WeekPlan.tsx shows the week from Monday: its planned sessions, and LoadPanel with their load and marks. Arrows lead to the week before and after.",
+   "module": "Plan",
+   "feature": "What the body will do",
+   "requirements": [
+    "PLN-06",
+    "PLN-07"
+   ],
+   "depends_on": [
+    "PLAN-006",
+    "PLAN-007"
+   ],
+   "target_files": [
+    "client/src/plans/WeekPlan.tsx",
+    "tests/proof/plan/plan-023.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/plans/WeekPlan.tsx",
+    "tests/proof/plan/plan-023.e2e.mjs"
+   ],
+   "started_by": [
+    "PLAN-014"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/plans/planned.ts",
+    "client/src/plans/LoadPanel.tsx",
+    "client/src/core/db/store.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAN-023-1",
+     "given": "two sessions planned this week",
+     "when": "the week is opened",
+     "then": "their sum is on the body",
+     "examples": [
+      {
+       "input": "squat 4 sets on Monday and Thursday",
+       "result": "\"Quadriceps 8\""
+      }
+     ]
+    },
+    {
+     "id": "S-PLAN-023-2",
+     "given": "an empty week",
+     "when": "it is opened",
+     "then": "it says how to fill it",
+     "examples": [
+      {
+       "input": "no session",
+       "result": "\"Nothing planned this week\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "PLAN-014",
    "title": "The tab Plan",
    "release": 2,
@@ -8447,7 +9810,8 @@
     "CORE-051",
     "CORE-027",
     "PLAN-008",
-    "CORE-024"
+    "CORE-024",
+    "PLAN-023"
    ],
    "target_files": [
     "client/src/plans/PlanScreen.tsx",
@@ -8466,7 +9830,8 @@
     "client/src/plans/SessionEditor.tsx",
     "client/src/plans/BlockScreen.tsx",
     "client/src/core/db/store.tsx",
-    "client/src/core/route.tsx"
+    "client/src/core/route.tsx",
+    "client/src/plans/WeekPlan.tsx"
    ],
    "uses": [
     "package: react"
@@ -8573,7 +9938,7 @@
    "ticket_id": "SESS-003",
    "title": "Write one set",
    "release": 2,
-   "objective": "client/src/session/record.ts exports recordSet(session, position, values, data, now): the Change with one SetRecord with copied name and target, the number of the exercise, kind, loadKind, perSide, result, time, origin, but not its muscles, and the end of the rest on the session; and undoSet(record). suggested(target, last) gives the values offered: the target; for a range the last result when it lies inside the range, else the lower number.",
+   "objective": "client/src/session/record.ts exports recordSet(session, position, values, data, now): the Change with one SetRecord with copied name and target, the number of the exercise, kind, loadKind, perSide, result, time, origin, but not its muscles, and the end of the rest on the session, from the rest of the set, else of the exercise, else the usual one of the settings; distance is kept like reps and seconds; and undoSet(record). suggested(target, last) gives the values offered: the target; for a range the last result when it lies inside the range, else the lower number.",
    "module": "Session and log",
    "feature": "What the log keeps",
    "requirements": [
@@ -8699,7 +10064,7 @@
    "ticket_id": "SESS-005",
    "title": "Last result beside the target",
    "release": 2,
-   "objective": "client/src/session/last.ts exports lastResults(item, data): the sets of the last session with the same exercise of the atlas, in any plan, set by set; for an unlinked exercise with the same plan exercise. Sets from v1 count and say so.",
+   "objective": "client/src/session/last.ts exports lastResults(item, data): the sets of the last session with the same exercise of the atlas, in any plan, set by set; for an unlinked exercise with the same plan exercise.",
    "module": "Session and log",
    "feature": "Following a session",
    "requirements": [
@@ -8746,7 +10111,7 @@
    "ticket_id": "SESS-006",
    "title": "Rest time that stays right",
    "release": 2,
-   "objective": "client/src/session/RestTimer.tsx counts from the stored end of the rest, so it is right after the phone was locked or the app was left. Buttons: 15 seconds less, 15 more, end. At the end it says \"Rest is over\", and vibrates and sounds once if the app is seen. The screen stays on during a session where the phone allows it.",
+   "objective": "client/src/session/RestTimer.tsx counts from the stored end of the rest, so it is right after the phone was locked or the app was left. Buttons: 15 seconds less, 15 more, end. At the end it says \"Rest is over\", and vibrates and sounds once if the app is seen.",
    "module": "Session and log",
    "feature": "Following a session",
    "requirements": [
@@ -8808,12 +10173,11 @@
    "ticket_id": "SESS-007",
    "title": "A set in one tap",
    "release": 2,
-   "objective": "client/src/session/SetRow.tsx shows a set with number, kind, target and last result, and one button that names what it records, such as \"Done: 8 × 80 kg\", at least 56 pixels high. \"Change\" opens fields for reps or seconds, load and reps in reserve with plus and minus. A recorded set shows its result with \"Undo\" and \"Correct\". A failed save keeps the values.",
+   "objective": "client/src/session/SetRow.tsx shows a set with number, kind, target and last result, and one button that names what it records, such as \"Done: 8 × 80 kg\", at least 56 pixels high. \"Change\" opens fields for reps, seconds or distance, load and reps in reserve with plus and minus. A recorded set shows its result with \"Undo\" and \"Correct\". A failed save keeps the values.",
    "module": "Session and log",
    "feature": "Following a session",
    "requirements": [
     "SES-01",
-    "USE-01",
     "REL-01"
    ],
    "depends_on": [
@@ -8877,11 +10241,10 @@
    "ticket_id": "SESS-008",
    "title": "The running session",
    "release": 2,
-   "objective": "client/src/session/SessionView.tsx shows the present set at the bottom within reach of the thumb, above it all exercises in order with supersets joined, and the rest time. After each set the next one stands there without scrolling. The last note on the exercise stands with it. It takes its list from itemsOf, so sessions of v1 and release 1 can be resumed. It starts at the first set without a record, also after the app was closed.",
+   "objective": "client/src/session/SessionView.tsx shows the present set at the bottom within reach of the thumb, above it all exercises in order with supersets joined, and the rest time. After each set the next one stands there without scrolling. The last note on the exercise stands with it. It keeps the screen on with useAwake. It takes its list from itemsOf, so sessions of the first release can be resumed. It starts at the first set without a record, also after the app was closed.",
    "module": "Session and log",
    "feature": "Following a session",
    "requirements": [
-    "USE-01",
     "SES-01",
     "SES-04",
     "REL-02"
@@ -8893,7 +10256,8 @@
     "SETS-004",
     "CORE-047",
     "CORE-051",
-    "CORE-024"
+    "CORE-024",
+    "SESS-016"
    ],
    "target_files": [
     "client/src/session/SessionView.tsx",
@@ -8914,7 +10278,8 @@
     "client/src/session/RestTimer.tsx",
     "client/src/sets/groups.ts",
     "client/src/core/notes.ts",
-    "client/src/core/db/store.tsx"
+    "client/src/core/db/store.tsx",
+    "client/src/session/awake.ts"
    ],
    "uses": [
     "package: react"
@@ -9361,7 +10726,7 @@
    "ticket_id": "STAT-004",
    "title": "Hard sets by week",
    "release": 2,
-   "objective": "client/src/history/weeks.ts exports groupWeeks(weekSums, shares, from, to): hard sets for each group and week from the sums the store holds, with primary 1 and secondary 0.5, so ten years need no reading of single sets; and daysSince(group, records, today) from the last hard set with a share of 0.5 or 1.",
+   "objective": "client/src/history/weeks.ts exports groupWeeks(weekSums, shares, from, to): hard sets for each group and week from the sums the store holds, with primary 1 and secondary 0.5, so ten years need no reading of single sets; and daysSince(group or muscle, records, today) from the last hard set with a share of 0.5 or 1.",
    "module": "Analysis",
    "feature": "Load over time",
    "requirements": [
@@ -9428,7 +10793,7 @@
    "ticket_id": "STAT-005",
    "title": "Weeks and days on the screen",
    "release": 2,
-   "objective": "client/src/history/WeekLoad.tsx shows the chosen week on the figure, bars of the last 12 weeks for a chosen group with their numbers, and for each group \"5 days ago\", once all sets are loaded. It judges nothing. Kilograms lifted stand as a second measure with \"Bodyweight sets are not in it\".",
+   "objective": "client/src/history/WeekLoad.tsx shows the chosen week on the figure, bars of the last 12 weeks for a chosen group with their numbers, and for each group and muscle \"5 days ago\", once all sets are loaded. It judges nothing. Kilograms lifted stand as a second measure with \"Bodyweight sets are not in it\".",
    "module": "Analysis",
    "feature": "Load over time",
    "requirements": [
@@ -9494,17 +10859,17 @@
   },
   {
    "ticket_id": "STAT-006",
-   "title": "Estimated maximum and records",
+   "title": "Estimated maximum by session",
    "release": 2,
-   "objective": "client/src/history/strength.ts exports estimate(record): Epley, load × (1 + reps ÷ 30), only for 1 to 10 reps with a total or added load, else null; one rep gives the load itself. records(sets) gives heaviest load, most reps at each load, best estimate, each with its day. Warm-ups and sets without a number of sets are left out.",
+   "objective": "client/src/history/strength.ts exports series(records, exerciseId): for each session the best estimate of core/strength.ts with its day, and the formula's name. Sessions without a set of 10 reps or fewer have none.",
    "module": "Analysis",
    "feature": "Strength over time",
    "requirements": [
-    "ANA-06",
-    "ANA-07"
+    "ANA-06"
    ],
    "depends_on": [
-    "CORE-010"
+    "CORE-010",
+    "CORE-062"
    ],
    "target_files": [
     "client/src/history/strength.ts",
@@ -9520,43 +10885,32 @@
    "remove": [],
    "divide": [],
    "read": [
+    "client/src/core/strength.ts",
     "client/src/core/db/model.ts"
    ],
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
      "id": "S-STAT-006-1",
-     "given": "8 reps with 80 kg",
-     "when": "the maximum is estimated",
-     "then": "the formula is used",
+     "given": "two sessions of squat",
+     "when": "the series is made",
+     "then": "each has its day",
      "examples": [
       {
-       "input": "80 × (1 + 8 ÷ 30)",
-       "result": "101.3"
+       "input": "80 × 8 on 1 December, 85 × 5 on 8 December",
+       "result": "101.3 on 1 December, 99.2 on 8 December, formula \"Epley\""
       }
      ]
     },
     {
      "id": "S-STAT-006-2",
-     "given": "12 reps with 60 kg",
-     "when": "it is estimated",
-     "then": "there is none",
+     "given": "a session with 15 reps only",
+     "when": "the series is made",
+     "then": "it has no point",
      "examples": [
       {
-       "input": "12 reps",
-       "result": "null"
-      }
-     ]
-    },
-    {
-     "id": "S-STAT-006-3",
-     "given": "three sessions",
-     "when": "records are made",
-     "then": "each has its day",
-     "examples": [
-      {
-       "input": "80 × 8 on 1 December, 85 × 5 on 8 December",
-       "result": "heaviest 85 kg on 8 December, best estimate 101.3 on 1 December"
+       "input": "15 reps",
+       "result": "[]"
       }
      ]
     }
@@ -9566,12 +10920,11 @@
    "ticket_id": "STAT-007",
    "title": "Strength of an exercise",
    "release": 2,
-   "objective": "client/src/history/StrengthView.tsx lists every exercise ever logged, unlinked ones by their name, and shows for the chosen one its sessions, the best estimate for each session as a line with numbers, called \"Estimated maximum (Epley formula)\", and the three records with days. Without a set of 10 reps or fewer it says why there is no estimate.",
+   "objective": "client/src/history/StrengthView.tsx lists every exercise ever logged, unlinked ones by their name, and shows for the chosen one its sessions, the best estimate for each session as a line with numbers, called \"Estimated maximum (Epley formula)\",. Without a set of 10 reps or fewer it says why there is no estimate.",
    "module": "Analysis",
    "feature": "Strength over time",
    "requirements": [
-    "ANA-06",
-    "ANA-07"
+    "ANA-06"
    ],
    "depends_on": [
     "STAT-006",
@@ -9629,78 +10982,17 @@
    ]
   },
   {
-   "ticket_id": "STAT-008",
-   "title": "Streak of weeks",
-   "release": 2,
-   "objective": "client/src/history/streak.ts exports streak(sessions, today): the weeks in a row in which all planned sessions were finished; weeks without a planned session count when at least one was finished. A session moved to another week counts there. The running week adds to the streak when it is done and never ends it.",
-   "module": "Analysis",
-   "feature": "History",
-   "requirements": [
-    "ANA-08"
-   ],
-   "depends_on": [
-    "CORE-023",
-    "CORE-010"
-   ],
-   "target_files": [
-    "client/src/history/streak.ts",
-    "tests/proof/stat/stat-008.mjs"
-   ],
-   "new_files": [
-    "client/src/history/streak.ts",
-    "tests/proof/stat/stat-008.mjs"
-   ],
-   "started_by": [
-    "STAT-009"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "client/src/core/week-sums.ts",
-    "client/src/core/db/model.ts"
-   ],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-STAT-008-1",
-     "given": "three weeks with all planned sessions, then a week with one missed",
-     "when": "the streak is counted",
-     "then": "it starts anew",
-     "examples": [
-      {
-       "input": "done, done, done, missed, done",
-       "result": "1"
-      }
-     ]
-    },
-    {
-     "id": "S-STAT-008-2",
-     "given": "two weeks without a plan and one session each",
-     "when": "the streak is counted",
-     "then": "they count",
-     "examples": [
-      {
-       "input": "finished, finished",
-       "result": "2"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "STAT-009",
    "title": "The tab History",
    "release": 2,
-   "objective": "client/src/history/HistoryTab.tsx shows streak, totals, the week, past sessions 20 at a time and strength. While older sets are still being read, it says so and shows no totals. A missed session has \"Not missed: plan again\", as in v1. A session opens with its sets, note and Compared; set records can be corrected there. Sets from v1 say \"from v1\". Before the first session it says what will stand here. A fault of a part leaves the list of sessions.",
+   "objective": "client/src/history/HistoryTab.tsx shows totals, the week, past sessions 20 at a time and strength. While older sets are still being read, it says so and shows no totals. A missed session has \"Not missed: plan again\". A session opens with its sets, note and Compared; set records can be corrected there. Before the first session it says what will stand here. A fault of a part leaves the list of sessions.",
    "module": "Analysis",
    "feature": "History",
    "requirements": [
     "ANA-09",
-    "ANA-08",
     "USE-03"
    ],
    "depends_on": [
-    "STAT-008",
     "STAT-005",
     "STAT-003",
     "STAT-007",
@@ -9721,7 +11013,6 @@
    "remove": [],
    "divide": [],
    "read": [
-    "client/src/history/streak.ts",
     "client/src/history/WeekLoad.tsx",
     "client/src/history/Compared.tsx",
     "client/src/history/StrengthView.tsx",
@@ -9735,13 +11026,13 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-STAT-009-1",
-     "given": "the upgraded made-up data",
+     "given": "the made-up data",
      "when": "the tab opens",
-     "then": "v1's numbers are the same",
+     "then": "the numbers are those of the data",
      "examples": [
       {
        "input": "7 sessions, 3 finished",
-       "result": "\"3 sessions\", 24 sets marked \"from v1\""
+       "result": "\"3 sessions\""
       }
      ]
     },
@@ -9761,9 +11052,9 @@
   },
   {
    "ticket_id": "STAT-010",
-   "title": "Look back at a cycle and a block",
+   "title": "Look back at a week, cycle and block",
    "release": 2,
-   "objective": "client/src/history/PeriodReview.tsx lets the user choose a cycle or block, finished or running, and shows Compared for it with the number of sessions done, missed and moved. client/src/history/HistoryTab.tsx offers it above the past sessions. A running one counts only days up to today.",
+   "objective": "client/src/history/PeriodReview.tsx lets the user choose a week, cycle or block, finished or running, and shows Compared for it with the number of sessions done, missed and moved. client/src/history/HistoryTab.tsx offers it above the past sessions. A running one counts only days up to today.",
    "module": "Analysis",
    "feature": "Planned against done",
    "requirements": [
@@ -9889,7 +11180,7 @@
    "ticket_id": "TODAY-011",
    "title": "Groups still low",
    "release": 2,
-   "objective": "client/src/today/low.ts exports stillLow(cycle, records, sessions, lines, today): groups whose sets done so far in this cycle plus those of its open sessions stay below their line, only for blocks with the aim growth and from the eighth day with data on.",
+   "objective": "client/src/today/low.ts exports stillLow(cycle, records, sessions, lines, today): groups whose sets done this week plus those still planned this week stay below their line, by the rules of levels.ts, from the eighth day with data on.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -9950,7 +11241,7 @@
    "ticket_id": "TODAY-019",
    "title": "Files, account and places under More",
    "release": 2,
-   "objective": "client/src/today/MorePanel.tsx is a part that opens with a tap on \"More\" and holds FilesPanel, BringBack, EraseAll, the sign-in card, and links to places and credits.",
+   "objective": "client/src/today/MorePanel.tsx is a part that opens with a tap on \"More\" and holds FilesPanel, BringBack, EraseAll, and links to places and credits.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -9960,7 +11251,6 @@
     "FILE-004",
     "FILE-007",
     "FILE-009",
-    "ACC-001",
     "CORE-027"
    ],
    "target_files": [
@@ -9980,7 +11270,6 @@
     "client/src/files/FilesPanel.tsx",
     "client/src/files/BringBack.tsx",
     "client/src/files/EraseAll.tsx",
-    "client/src/account/AccountCard.tsx",
     "client/src/core/route.tsx"
    ],
    "uses": [
@@ -10005,7 +11294,7 @@
    "ticket_id": "TODAY-012",
    "title": "The new Today",
    "release": 2,
-   "objective": "client/src/today/TodayTab.tsx leads with one next step and its button, below it the body of that session, then \"Still low in this cycle\" with numbers, an older interrupted session with \"Resume\" and \"Finish as it is\", KeepNote, and the lines for links, export and sign-in. MorePanel stands below. Without a plan: \"No plan yet\" and a button.",
+   "objective": "client/src/today/TodayTab.tsx leads with one next step and its button, below it the body of that session, then \"Still low this week\" with the three lowest groups and how many more, an older interrupted session with \"Resume\" and \"Finish as it is\", KeepNote, and the lines for links, export and sign-in. MorePanel stands below, and a button to the settings. Without a plan: \"No plan yet\" and a button.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -10022,7 +11311,8 @@
     "ATLAS-014",
     "FILE-010",
     "FILE-008",
-    "CORE-038"
+    "CORE-038",
+    "ACC-002"
    ],
    "target_files": [
     "client/src/today/TodayTab.tsx",
@@ -10045,7 +11335,7 @@
     "client/src/atlas/LinkNote.tsx",
     "client/src/files/ExportLine.tsx",
     "client/src/files/KeepNote.tsx",
-    "client/src/ui/SignInNote.tsx"
+    "client/src/account/SignInNote.tsx"
    ],
    "uses": [
     "package: react"
@@ -10146,10 +11436,166 @@
    ]
   },
   {
+   "ticket_id": "SESS-017",
+   "title": "The usual rest in the settings",
+   "release": 2,
+   "objective": "client/src/session/RestSetting.tsx shows the usual rest in seconds with plus and minus 15, and stores it in settings.usualRestSec.",
+   "module": "Session and log",
+   "feature": "Following a session",
+   "requirements": [
+    "SES-02"
+   ],
+   "depends_on": [
+    "CORE-051",
+    "CORE-061"
+   ],
+   "target_files": [
+    "client/src/session/RestSetting.tsx",
+    "tests/proof/sess/sess-017.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/session/RestSetting.tsx",
+    "tests/proof/sess/sess-017.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-021"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/store.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SESS-017-1",
+     "given": "no usual rest",
+     "when": "90 seconds are set",
+     "then": "it is stored",
+     "examples": [
+      {
+       "input": "plus until 90",
+       "result": "settings.usualRestSec 90, shown \"1:30\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAN-021",
+   "title": "Lines for low in the settings",
+   "release": 2,
+   "objective": "client/src/plans/LineSettings.tsx shows for each of the 16 groups its line, 10 at first, with a field to change it, and stores it in settings.groupLines.",
+   "module": "Plan",
+   "feature": "What the body will do",
+   "requirements": [
+    "PLN-07"
+   ],
+   "depends_on": [
+    "CORE-051",
+    "CORE-035"
+   ],
+   "target_files": [
+    "client/src/plans/LineSettings.tsx",
+    "tests/proof/plan/plan-021.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/plans/LineSettings.tsx",
+    "tests/proof/plan/plan-021.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-021"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/core/db/store.tsx",
+    "client/src/core/catalog.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAN-021-1",
+     "given": "the settings",
+     "when": "the line of the neck is set to 4",
+     "then": "it is stored",
+     "examples": [
+      {
+       "input": "type 4 at \"Neck\"",
+       "result": "settings.groupLines has neck: 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "TODAY-021",
+   "title": "Settings screen",
+   "release": 2,
+   "objective": "client/src/today/SettingsScreen.tsx, route settings, holds the switch of the language, the link to places, RestSetting and LineSettings.",
+   "module": "Today",
+   "feature": "Next step",
+   "requirements": [
+    "TOD-01"
+   ],
+   "depends_on": [
+    "CORE-065",
+    "SESS-017",
+    "PLAN-021",
+    "CORE-032"
+   ],
+   "target_files": [
+    "client/src/today/SettingsScreen.tsx",
+    "tests/proof/today/today-021.e2e.mjs"
+   ],
+   "new_files": [
+    "client/src/today/SettingsScreen.tsx",
+    "tests/proof/today/today-021.e2e.mjs"
+   ],
+   "started_by": [
+    "TODAY-013"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "client/src/i18n/LanguageSwitch.tsx",
+    "client/src/session/RestSetting.tsx",
+    "client/src/plans/LineSettings.tsx",
+    "client/src/core/route.tsx"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-TODAY-021-1",
+     "given": "the open settings",
+     "when": "it is drawn",
+     "then": "all four are there",
+     "examples": [
+      {
+       "input": "open({screen: \"settings\"})",
+       "result": "\"Language\", \"Places\", \"Usual rest\", \"Lines for low\""
+      }
+     ]
+    },
+    {
+     "id": "S-TODAY-021-2",
+     "given": "Polish chosen there",
+     "when": "settings are left and opened again",
+     "then": "the screen is Polish",
+     "examples": [
+      {
+       "input": "tap \"Polski\"",
+       "result": "\"Język\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "TODAY-013",
    "title": "New screens on their routes",
    "release": 2,
-   "objective": "client/src/today/Screens.tsx draws TodayTab, PlanScreen, BlockScreen, HistoryTab and, while a session runs, SessionView with SessionEnd, which stays drawn, hidden, under other screens. It hands useActions to them. The screens that client/src/App.tsx still gives it become optional and are no longer drawn.",
+   "objective": "client/src/today/Screens.tsx draws TodayTab, PlanScreen, BlockScreen, HistoryTab, SettingsScreen and, while a session runs, SessionView with SessionEnd, which stays drawn, hidden, under other screens. It hands useActions to them. The screens that client/src/App.tsx still gives it become optional and are no longer drawn.",
    "module": "Today",
    "feature": "Next step",
    "requirements": [
@@ -10167,7 +11613,8 @@
     "STAT-009",
     "SESS-008",
     "TODAY-002",
-    "TODAY-007"
+    "TODAY-007",
+    "TODAY-021"
    ],
    "target_files": [
     "client/src/today/Screens.tsx",
@@ -10186,7 +11633,8 @@
     "client/src/plans/BlockScreen.tsx",
     "client/src/history/HistoryTab.tsx",
     "client/src/session/SessionView.tsx",
-    "client/src/session/SessionEnd.tsx"
+    "client/src/session/SessionEnd.tsx",
+    "client/src/today/SettingsScreen.tsx"
    ],
    "uses": [
     "package: react"
@@ -10435,7 +11883,8 @@
     "PLAN-001",
     "PLAN-002",
     "PLAN-003",
-    "TODAY-005"
+    "TODAY-005",
+    "PLAN-020"
    ],
    "target_files": [
     "tests/proof/plan/plan-015.mjs"
@@ -10584,7 +12033,6 @@
    "module": "Today",
    "feature": "Next step",
    "requirements": [
-    "USE-01",
     "USE-02",
     "PER-02"
    ],
@@ -10643,7 +12091,7 @@
    "ticket_id": "CORE-050",
    "title": "The bridge to the old form goes",
    "release": 3,
-   "objective": "client/src/core/db/v1-view.ts and client/src/core/db/v1-change.ts go, because no screen uses the old form since TODAY-020. The upgrade of v1 files stays. tests/shared/borders.ts loses its list of two known imports, because their files are gone since SESS-012 and STAT-011.",
+   "objective": "client/src/core/db/v1-view.ts and client/src/core/db/v1-change.ts go, because no screen uses the old form since TODAY-020. tests/shared/borders.ts loses its list of two known imports, because their files are gone since SESS-012 and STAT-011.",
    "module": "Foundation",
    "feature": "Upgrade of stored data",
    "requirements": [
@@ -10676,13 +12124,13 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-CORE-050-1",
-     "given": "a v1 file",
+     "given": "an export of this app",
      "when": "it is imported after this change",
      "then": "it still opens",
      "examples": [
       {
-       "input": "makeV1() as a file",
-       "result": "3 plans, 7 sessions, 9 logs"
+       "input": "the export of makeData()",
+       "result": "3 plans, 7 sessions"
       }
      ]
     },
@@ -13722,7 +15170,7 @@
    "ticket_id": "SETS-006",
    "title": "Rules for the next load",
    "release": 3,
-   "objective": "client/src/sets/rule.ts exports two rules and check(item, sessions): \"linear\" is met when all working sets of the last session reached their reps; \"double\" when all working sets reached the top of their range. The step in kilograms is set for each exercise; for assisted load the help goes down. Unfinished sessions, deload cycles and sets without a number of sets do not count.",
+   "objective": "client/src/sets/rule.ts exports three rules and check(item, sessions): \"linear\" is met when all working sets of the last session reached their reps; \"double\" when all working sets reached the top of their range; \"reserve\" when every working set kept more reps in reserve than its target asks. The step in kilograms is set for each exercise; for assisted load the help goes down. Unfinished sessions, deload cycles and sets without a number of sets do not count.",
    "module": "Sets and progression",
    "feature": "Next load",
    "requirements": [
@@ -13774,6 +15222,18 @@
        "result": "{met: false}"
       }
      ]
+    },
+    {
+     "id": "S-SETS-006-3",
+     "given": "reserve, target 2 in reserve",
+     "when": "the last session kept 3, 3, 3",
+     "then": "the rule is met",
+     "examples": [
+      {
+       "input": "rir 3, 3, 3 at 80 kg",
+       "result": "{met: true, from: 80, to: 82.5}"
+      }
+     ]
     }
    ]
   },
@@ -13781,7 +15241,7 @@
    "ticket_id": "SETS-007",
    "title": "Choose the rule of an exercise",
    "release": 3,
-   "objective": "client/src/sets/RuleEditor.tsx offers \"No rule\", \"Add load after every success\" and \"Add load at the top of the range\", with one line of explanation, and the step in kilograms. \"Top of the range\" needs a range and says so when there is none.",
+   "objective": "client/src/sets/RuleEditor.tsx offers \"No rule\", \"Add load after every success\", \"Add load at the top of the range\" and \"Add load when more reps stay in reserve\", with one line of explanation, and the step in kilograms. \"Top of the range\" needs a range and says so when there is none.",
    "module": "Sets and progression",
    "feature": "Next load",
    "requirements": [
