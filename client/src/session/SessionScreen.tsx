@@ -219,11 +219,12 @@ function EndSessionControls({
   loggedCount: number;
   totalCount: number;
   /** Returns false when the on-phone save failed; nothing has ended. */
-  onFinish: () => boolean;
-  onInterrupt: () => boolean;
+  onFinish: () => boolean | Promise<boolean>;
+  onInterrupt: () => boolean | Promise<boolean>;
 }) {
   const [confirming, setConfirming] = useState<"finish" | "interrupt" | null>(null);
   const [endFailed, setEndFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
   const unlogged = totalCount - loggedCount;
 
   if (confirming === null) {
@@ -281,7 +282,8 @@ function EndSessionControls({
         <button
           type="button"
           aria-label={finishing ? "Yes, finish session" : "Yes, interrupt session"}
-          onClick={() => setEndFailed(!(finishing ? onFinish() : onInterrupt()))}
+          disabled={busy}
+          onClick={async () => { setBusy(true); let ok = false; try { ok = await (finishing ? onFinish() : onInterrupt()); } catch { ok = false; } setBusy(false); setEndFailed(!ok); }}
           className="min-h-12 flex-1 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)]"
         >
           {finishing ? "Yes, finish session" : "Yes, interrupt session"}
@@ -313,10 +315,10 @@ export function SessionScreen({
   data: TrainingData;
   session: Session;
   /** Returns false when the on-phone save failed; the draft stays put. */
-  onSaveLog: (itemId: string, values: LogValues) => boolean;
+  onSaveLog: (itemId: string, values: LogValues) => boolean | Promise<boolean>;
   /** MOD-SESSION-002: end as finished / interrupted. False = save failed. */
-  onFinish: () => boolean;
-  onInterrupt: () => boolean;
+  onFinish: () => boolean | Promise<boolean>;
+  onInterrupt: () => boolean | Promise<boolean>;
   onBack: () => void;
 }) {
   const items = useMemo(() => planItems(data, session.planId), [data, session.planId]);
@@ -335,6 +337,7 @@ export function SessionScreen({
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saveFailed, setSaveFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -397,7 +400,7 @@ export function SessionScreen({
     setSaveFailed(false);
   };
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     const nextErrors: Record<string, string> = {};
     const values = {} as LogValues;
@@ -411,7 +414,8 @@ export function SessionScreen({
       setSaveFailed(false);
       return;
     }
-    if (!onSaveLog(item.id, values)) {
+    setBusy(true); let ok = false; try { ok = await onSaveLog(item.id, values); } catch { ok = false; } setBusy(false);
+    if (!ok) {
       setSaveFailed(true);
       return;
     }
@@ -545,6 +549,7 @@ export function SessionScreen({
 
         <button
           type="submit"
+          disabled={busy}
           aria-label={savedLog ? `Save log for ${item.name}` : `Done, log ${item.name}`}
           className="mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)]"
         >

@@ -1,0 +1,11 @@
+{
+  // The Worker only hands out the files of the app: no script, no database, no paid part.
+  "name": "my-training",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application" // an unknown address gets the start page
+  },
+  "workers_dev": true,
+  "preview_urls": false // the sign-in does not cover the addresses of preview versions
+}

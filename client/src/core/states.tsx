@@ -7,6 +7,8 @@
 // the phone, and offers a retry or a way to keep training.
 
 import { Component, type ReactNode } from "react";
+import { useWords } from "../i18n/language";
+const W = { en: { again: "Try again", wrong: "Something went wrong", long: "This screen could not be shown. Your training data stays saved on this phone — reload to try again.", reload: "Reload app", part: "This part cannot be shown. Your training is not affected." }, pl: { again: "Spróbuj ponownie", wrong: "Coś poszło nie tak", long: "Nie można pokazać tego ekranu.", reload: "Wczytaj aplikację ponownie", part: "Nie można pokazać tej części. Twój trening jest bezpieczny." } };
 import { RefreshCw, TriangleAlert, type LucideIcon } from "lucide-react";
 
 /** Skeleton shown while the on-phone data document loads on open. */
@@ -58,18 +60,19 @@ export function EmptyState({
 export function ErrorState({
   title,
   body,
-  actionLabel,
+  actionLabel: given,
   onAction,
   dismissLabel,
   onDismiss,
 }: {
   title: string;
   body: string;
-  actionLabel: string;
+  actionLabel?: string;
   onAction: () => void;
   dismissLabel?: string;
   onDismiss?: () => void;
 }) {
+  const again = useWords(W).again, actionLabel = given ?? again;
   return (
     <div
       role="alert"
@@ -130,13 +133,16 @@ export class ScreenErrorBoundary extends Component<
     if (!this.state.failed) return this.props.children;
     return (
       <div className="mx-auto w-full max-w-xl px-5 py-8">
-        <ErrorState
-          title="Something went wrong"
-          body="This screen could not be shown. Your training data stays saved on this phone — reload to try again."
-          actionLabel="Reload app"
-          onAction={() => window.location.reload()}
-        />
+        <Broken />
       </div>
     );
   }
+}
+
+function Broken() { const w = useWords(W); return <ErrorState title={w.wrong} body={w.long} actionLabel={w.reload} onAction={() => window.location.reload()} />; }
+function PartNote({ name, onAgain }: { name: string; onAgain: () => void }) { const w = useWords(W); return <div role="alert" aria-label={name}><p>{w.part}</p><button type="button" onClick={onAgain}>{w.again}</button></div>; }
+export class PartBoundary extends Component<{ name: string; children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  override render() { return this.state.failed ? <PartNote name={this.props.name} onAgain={() => this.setState({ failed: false })} /> : this.props.children; }
 }

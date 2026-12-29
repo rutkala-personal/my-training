@@ -1,0 +1,2 @@
+import { useLanguage, useWords } from './language';
+export function LanguageSwitch() { const { language, setLanguage } = useLanguage(), w = useWords({ en: 'Language', pl: 'Język' }); return <div role="group" aria-label={w}>{(['pl', 'en'] as const).map((l) => <button key={l} type="button" aria-pressed={language === l} onClick={() => void setLanguage(l)} style={{ minHeight: 44, minWidth: 44 }}>{l === 'pl' ? 'Polski' : 'English'}</button>)}</div>; }
