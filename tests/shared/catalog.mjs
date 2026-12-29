@@ -41,11 +41,21 @@ export const exercises = [
 ];
 export const CATALOG = { exercises, muscles, groups, figure };
 
-/** Answers the three files of the catalogue; `change` replaces parts of CATALOG. */
+/** Answers the three files of the catalogue; `change` replaces parts of CATALOG. With `change.failAfter`, a promise, the first answer for the figure waits for it and is a failure. */
 export async function serveCatalog(page, change = {}) {
   const all = { ...CATALOG, ...change };
   const files = { exercises: all.exercises, muscles: { muscles: all.muscles, groups: all.groups }, figure: all.figure };
-  await page.route(`${DEV}/catalog/*.json`, (route) => route.fulfill({ json: files[route.request().url().match(/catalog\/(.+)\.json/)[1]] }));
+  let { failAfter } = change;
+  await page.route(`${DEV}/catalog/*.json`, async (route) => {
+    const name = route.request().url().match(/catalog\/(.+)\.json/)[1];
+    if (failAfter && name === 'figure') {
+      const wait = failAfter;
+      failAfter = undefined;
+      await wait;
+      return route.fulfill({ status: 500, body: '' });
+    }
+    return route.fulfill({ json: files[name] });
+  });
 }
 
 /** One second of red, 32 by 32 pixels. It is WebM, because the browser of the checks has no H.264; the browser looks at the content, not at the name. */
