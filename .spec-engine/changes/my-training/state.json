@@ -25,6 +25,13 @@
         "link": "https://github.com/rutkala-personal/my-training/blob/main/.spec-engine/changes/my-training/approvals.md",
         "date": "2026-12-29"
       }
+    },
+    "design": {
+      "seal": "8a3a5b16e9c992a18145f51433a21d19434c6652e88d2ee0d658c3bc3de43844",
+      "report": {
+        "link": "https://github.com/rutkala-personal/my-training/blob/main/.spec-engine/changes/my-training/02_ARCH.md",
+        "date": "2026-12-29"
+      }
     }
   }
 }
