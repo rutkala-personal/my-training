@@ -1,14 +1,14 @@
-- CORE-01 | does not apply | nothing is behind a sign-in; one user, data only on the phone (Q5)
-- CORE-02 | does not apply | nothing is behind a sign-in
-- CORE-03 | does not apply | nothing is behind a sign-in
+- CORE-01 | ACC-02
+- CORE-02 | ACC-02
+- CORE-03 | ACC-02
 - CORE-04 | SEC-02, FIL-02
 - CORE-05 | SEC-01
-- CORE-06 | does not apply | the product uses no secret key; the Google client ID is public and typed in by the user
+- CORE-06 | does not apply | the product uses no secret key
 - CORE-07 | VER-01
 - CORE-08 | LIC-01, SEC-03
 - CORE-09 | SEC-03
 - CORE-10 | does not apply | one user, who is also the owner
-- CORE-11 | does not apply | nothing is behind a sign-in
+- CORE-11 | ACC-02
 - CORE-12 | does not apply | the owner keeps data only about themselves, on their own phone
 - CORE-13 | SES-09, FIL-06
 - CORE-14 | FIL-01, FIL-06
@@ -25,3 +25,29 @@
 - CORE-25 | OPS-02
 - CORE-26 | does not apply | no paid service (CON-02)
 - CORE-27 | OPS-03
+- OFF-01 | CMP-01
+- OFF-02 | USE-04
+- OFF-03 | REL-04, PER-01
+- OFF-04 | REL-04
+- OFF-05 | USE-05, REL-05
+- OFF-06 | USE-05
+- OFF-07 | REL-05
+- OFF-08 | FIL-05
+- OFF-09 | FIL-04, REL-01
+- OFF-10 | REL-02
+- OFF-11 | FND-01, FIL-02, VER-02, VER-03
+- OFF-12 | FND-04
+- OFF-13 | FIL-08
+- OFF-14 | FIL-07
+- OFF-15 | FIL-01, FIL-03, FIL-07, VER-03
+- OFF-16 | USE-04, FIL-10
+- OFF-17 | SEC-01
+- OFF-18 | USE-06
+- OFF-19 | USE-07
+- OFF-20 | SES-02
+- OFF-21 | SES-10
+- OFF-22 | USE-06
+- OFF-23 | OPS-04, FIL-09
+- OFF-24 | FIL-10
+- OFF-25 | ACC-02, REL-04
+- OFF-26 | OPS-05
