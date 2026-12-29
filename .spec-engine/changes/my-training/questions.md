@@ -1,6 +1,6 @@
 # Questions to the owner: my-training with exercise atlas
 
-Step 4 of the design order. Only what neither the input nor the research answers. All were answered on 29 December 2026 by the owner's own choice. Q-6 to Q-8 first came through a message of another assistant; the owner then confirmed them on a card, together with the corrected specification, by pressing "Yes, I confirm" (22:27 UTC). That is a pressed option, not typed words.
+Step 4 of the design order. Only what neither the input nor the research answers. All were answered on 29 December 2026 by the owner's own choice. Q-6 to Q-8 first came through a message of another assistant; the owner then confirmed them on a card, together with the corrected specification, by pressing "Yes, I confirm" (22:27 UTC). That is a pressed option, not typed words. The card held the three short answers and nothing more; what the specification adds to them is marked "proposal" there. Checked again the same evening against the corrected `input.md`: no answer depends on the earlier app.
 
 - Q-1 | Body map | What does "the real body" mean? | not in: input, research
   Answer: "Coloured by your training" (one figure, no measurements, no photos) | https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF
