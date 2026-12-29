@@ -1,5 +1,6 @@
 // CORE-027: which screen is open. The first route is { screen: "today" }. open(route) adds an entry to the history of the browser
-// (the route is its state), back() does what the back key does. A page that is loaded again starts at "today".
+// (the route is its state), back() does what the back key does. A page that is loaded again starts at "today";
+// this first entry gets its state before the screen is painted (useLayoutEffect), so that nothing opened early is overwritten.
 // All names and types stand in the agreed names of client/src/core/route.tsx.
 import { expect, test } from '../../shared/check.mjs';
 import { showPart } from '../../shared/part.mjs';
@@ -32,6 +33,7 @@ test('S-CORE-027-1 open exercise, open muscle, history.back() twice: route.scree
 
 test('S-CORE-027-1 back() goes one screen back, and another screen can follow', async ({ page }) => {
   await show(page);
+  await isOn(page, 'today');
   await open(page, { screen: 'plan' });
   await isOn(page, 'plan');
   await open(page, { screen: 'block', id: 'b1' });
