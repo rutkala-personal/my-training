@@ -1,6 +1,6 @@
 # my-training: full specification
 
-Gate 1 (SPECIFY). Approved by Radek on 2026-12-29. It says what the product does and why. How it is built follows at Gate 2.
+Specification, 29 December 2026. It says what the product does and why. How it is built follows in the design. The owner accepted an earlier text; this one was decided by Claude on the owner's word of 22:43 UTC that day (`approvals.md`), and the owner judges it in the live app. Requirements that nobody asked for are in `proposals.md` with their reasons.
 
 ## 1. Purpose
 One place where a strength plan, the log of what was done and a picture of the body belong together. Picking an exercise shows which muscles work. Tapping a muscle shows its exercises. Opening a session, week or block shows what the body will do, and afterwards what it did.

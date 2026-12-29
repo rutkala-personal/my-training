@@ -27,3 +27,20 @@ All 52 topics have a source, a second session tried to disprove the findings (`s
 
 ## Opened once more in the evening of 29 December 2026
 The review of the earlier app had taken for granted that the owner uses it. `input.md` was corrected (PR 286, 288), so every later step was opened and is checked against it again. The specification stays open. On a card at 22:27 UTC the owner pressed "Yes, I confirm" for the corrected specification and the answers to questions 6 to 8. The answers stand. **The approval of the specification is not used:** the text has changed since, and the owner had been told that 42 of its 126 requirements rest only on proposals, when 73 had no source outside Claude and the earlier app.
+
+## The corrected specification: decided by Claude, not approved by the owner (29 December 2026, late evening)
+
+What the owner did for this text, in order:
+1. 22:27 UTC, a card here: "Yes, I confirm", to the three answers 6 to 8 and to "the specification with the ten changes". The answers count (`questions.md`). For the text it does not count: the card said that 42 of 126 requirements rest on proposals, and the right number was 73. The text has changed since as well.
+2. 22:43 UTC, in the rutkala project (message cmsg_012fij7cNndLKtQojFeX6DCKKNZMRtM9cjjo8zgLtbx8gg, copied here by the server): "I want you make all recommended decisions. I will.not review before release. I will validate only on deployedz production.products".
+3. 22:43 UTC, same place (cmsg_012fij7cNndLKtQojFeX6DCKCdm8NnkM5162JpFoFFme9E): "I accept that", to the answer that money above the limits, new access, permanent deleting and contacting people still come to the owner, and that facts only the owner knows stay out until they are given.
+
+So nobody asked the owner again. **These words are the ground on which Claude decides. They are not a review of this text and not an approval of it.**
+
+Decided by Claude:
+| Decision | Reason |
+| --- | --- |
+| Moving data of the earlier app is out (FND-03 and parts of others) | the owner does not have that app and starts empty |
+| Google sign-in inside the app is out (ACC-01) | there is no server to sign in to, and the address has its own sign-in (ACC-02) |
+| The weekly streak is out (ANA-08) | no source and no word of the owner; days since the last training and planned against done stay |
+| 61 requirements nobody asked for stay | each has a reason in `proposals.md`, the weakest are named there first |
