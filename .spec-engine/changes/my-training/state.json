@@ -14,6 +14,14 @@
     },
     "questions": {
       "seal": "07d9e1f2ed4cce62f11c19512aeac72a4e818a88bf87e9f4cda245388c973a93"
+    },
+    "specification": {
+      "seal": "6055e3654535e73a9a5ef6371dbf3c34b22f361b87d27584c9a7da74f69461cb",
+      "approval": {
+        "words": "I accept the specification",
+        "link": "https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSE7j3hEaS1AZf4zWQV9Axe4",
+        "date": "2026-12-29"
+      }
     }
   }
 }
