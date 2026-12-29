@@ -1,4 +1,5 @@
 // Agreed names of client/src/core/catalog-types.ts (CORE-034). Each type is made from its zod check with z.infer.
+// Its only import is zod: Node itself runs this file for scripts/content/build.ts.
 export interface TwoTexts { en: string; pl: string }
 /** `sources` name entries of content/sources.json; a source of a main lift is a study or a book with its address. */
 export interface TitledSource { title: string; url: string }
