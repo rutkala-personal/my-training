@@ -1,0 +1,27 @@
+- CORE-01 | does not apply | nothing is behind a sign-in; one user, data only on the phone (Q5)
+- CORE-02 | does not apply | nothing is behind a sign-in
+- CORE-03 | does not apply | nothing is behind a sign-in
+- CORE-04 | SEC-02, FIL-02
+- CORE-05 | SEC-01
+- CORE-06 | does not apply | the product uses no secret key; the Google client ID is public and typed in by the user
+- CORE-07 | VER-01
+- CORE-08 | LIC-01, SEC-03
+- CORE-09 | SEC-03
+- CORE-10 | does not apply | one user, who is also the owner
+- CORE-11 | does not apply | nothing is behind a sign-in
+- CORE-12 | does not apply | the owner keeps data only about themselves, on their own phone
+- CORE-13 | SES-09, FIL-06
+- CORE-14 | FIL-01, FIL-06
+- CORE-15 | does not apply | no data of other people and no server that holds training data
+- CORE-16 | USE-02, BOD-06
+- CORE-17 | USE-03
+- CORE-18 | GUI-01, GUI-02
+- CORE-19 | REL-01, REL-03, FND-04
+- CORE-20 | PER-01, PER-02
+- CORE-21 | does not apply | it runs only while the user looks at it
+- CORE-22 | FIL-01, FIL-03, VER-03
+- CORE-23 | OPS-01, FND-02
+- CORE-24 | VER-01, MNT-01
+- CORE-25 | OPS-02
+- CORE-26 | does not apply | no paid service (CON-02)
+- CORE-27 | OPS-03
