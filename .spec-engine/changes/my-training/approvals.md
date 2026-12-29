@@ -24,3 +24,6 @@ Until the evening of 29 December `gates` had a second reason to be red: the fram
 
 ## Research closed again on 29 December 2026
 All 52 topics have a source, a second session tried to disprove the findings (`second-reading.md`), the link check has run (`quotes-report.md`), and the lab's list of standard elements for this type of product exists (set `offline-app`). The specification and every later step stay open; the owner's old approvals do not count for a changed text.
+
+## Opened once more in the evening of 29 December 2026
+The review of the earlier app had taken for granted that the owner uses it. `input.md` was corrected (PR 286, 288), so every later step was opened and is checked against it again. The specification stays open. On a card at 22:27 UTC the owner pressed "Yes, I confirm" for the corrected specification and the answers to questions 6 to 8. The answers stand. **The approval of the specification is not used:** the text has changed since, and the owner had been told that 42 of its 126 requirements rest only on proposals, when 73 had no source outside Claude and the earlier app.
