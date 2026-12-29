@@ -29,6 +29,14 @@ import { EmptyState } from "../core/states";
 import { NUMERIC_FIELDS, parseNumeric, type NumericField } from "../core/fields";
 import { itemSummary, planItems } from "./format";
 
+/** A save or a delete answers now, or later as a promise. */
+type Outcome = boolean | Promise<boolean>;
+
+/** Reads an answer that may come later; a failure counts as false. */
+function settle(outcome: Outcome): Promise<boolean> {
+  return Promise.resolve(outcome).catch(() => false);
+}
+
 /** One exercise being typed. Numbers stay as text until save. */
 interface DraftItem {
   key: string;
@@ -97,10 +105,10 @@ function PlanForm({
   /** Null when creating a new plan. */
   existingPlan: Plan | null;
   existingItems: Item[];
-  /** Returns false when the on-phone save failed; the draft stays put. */
-  onSave: (plan: Plan, items: Item[], removedItems: Item[]) => boolean;
-  /** Edit mode only. Returns false when the on-phone save failed. */
-  onDelete?: () => boolean;
+  /** Answers false when the on-phone save failed; the draft stays put. May answer later. */
+  onSave: (plan: Plan, items: Item[], removedItems: Item[]) => Outcome;
+  /** Edit mode only. Answers false when the on-phone delete failed. May answer later. */
+  onDelete?: () => Outcome;
   onCancel: () => void;
 }) {
   const editing = existingPlan !== null;
@@ -112,6 +120,7 @@ function PlanForm({
   const [saveFailed, setSaveFailed] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
+  const [busy, setBusy] = useState<"save" | "delete" | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
   const updateDraft = (key: string, patch: Partial<DraftItem>) => {
@@ -138,8 +147,9 @@ function PlanForm({
       return next;
     });
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (busy !== null) return;
     const nextErrors: Record<string, string> = {};
 
     const planName = name.trim();
@@ -192,7 +202,17 @@ function PlanForm({
       .filter((item) => !keptIds.has(item.id))
       .map((item) => ({ ...item, archivedAt: now, updatedAt: now }));
 
-    setSaveFailed(!onSave(plan, items, removedItems));
+    setBusy("save");
+    const saved = await settle(onSave(plan, items, removedItems));
+    setBusy(null);
+    setSaveFailed(!saved);
+  };
+
+  const runDelete = async (remove: () => Outcome) => {
+    setBusy("delete");
+    const deleted = await settle(remove());
+    setBusy(null);
+    setDeleteFailed(!deleted);
   };
 
   return (
@@ -358,7 +378,8 @@ function PlanForm({
         <button
           type="submit"
           aria-label={editing ? "Save changes" : "Save plan"}
-          className="min-h-14 flex-1 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)]"
+          disabled={busy === "save"}
+          className="min-h-14 flex-1 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)] disabled:opacity-30"
         >
           {editing ? "Save changes" : "Save plan"}
         </button>
@@ -389,8 +410,9 @@ function PlanForm({
                 <button
                   type="button"
                   aria-label="Yes, delete plan"
-                  onClick={() => setDeleteFailed(!onDelete())}
-                  className="min-h-12 flex-1 rounded-full bg-[var(--danger)] px-5 text-base font-bold text-[var(--on-danger)]"
+                  disabled={busy === "delete"}
+                  onClick={() => void runDelete(onDelete)}
+                  className="min-h-12 flex-1 rounded-full bg-[var(--danger)] px-5 text-base font-bold text-[var(--on-danger)] disabled:opacity-30"
                 >
                   Yes, delete plan
                 </button>
@@ -434,12 +456,12 @@ export function PlansScreen({
   onResumeSession,
 }: {
   data: TrainingData;
-  /** Returns false when the on-phone save failed. */
-  onCreatePlan: (plan: Plan, items: Item[]) => boolean;
-  /** Removed exercises arrive archived; history is never touched. */
-  onUpdatePlan: (plan: Plan, items: Item[], removedItems: Item[]) => boolean;
-  /** Archives the plan; sessions and logs stay. */
-  onDeletePlan: (planId: string) => boolean;
+  /** Answers false when the on-phone save failed. May answer later. */
+  onCreatePlan: (plan: Plan, items: Item[]) => Outcome;
+  /** Removed exercises arrive archived; history is never touched. May answer later. */
+  onUpdatePlan: (plan: Plan, items: Item[], removedItems: Item[]) => Outcome;
+  /** Archives the plan; sessions and logs stay. May answer later. */
+  onDeletePlan: (planId: string) => Outcome;
   /** MOD-SESSION-001: start following this plan now. */
   onStartSession: (planId: string) => void;
   /** Back into the session already in progress. */
@@ -476,8 +498,8 @@ export function PlansScreen({
           existingPlan={null}
           existingItems={[]}
           onCancel={() => setCreating(false)}
-          onSave={(plan, items) => {
-            const saved = onCreatePlan(plan, items);
+          onSave={async (plan, items) => {
+            const saved = await settle(onCreatePlan(plan, items));
             if (saved) {
               setNotice(`“${plan.name}” saved on this phone.`);
               setCreating(false);
@@ -497,16 +519,16 @@ export function PlansScreen({
           existingPlan={editingPlan}
           existingItems={planItems(data, editingPlan.id)}
           onCancel={() => setEditingPlanId(null)}
-          onSave={(plan, items, removedItems) => {
-            const saved = onUpdatePlan(plan, items, removedItems);
+          onSave={async (plan, items, removedItems) => {
+            const saved = await settle(onUpdatePlan(plan, items, removedItems));
             if (saved) {
               setNotice(`“${plan.name}” updated.`);
               setEditingPlanId(null);
             }
             return saved;
           }}
-          onDelete={() => {
-            const deleted = onDeletePlan(editingPlan.id);
+          onDelete={async () => {
+            const deleted = await settle(onDeletePlan(editingPlan.id));
             if (deleted) {
               setNotice(`“${editingPlan.name}” deleted. Its history is kept.`);
               setEditingPlanId(null);
