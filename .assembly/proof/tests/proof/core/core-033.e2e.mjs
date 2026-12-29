@@ -6,10 +6,11 @@ import { expect, test } from '../../shared/check.mjs';
 import { showPart } from '../../shared/part.mjs';
 
 export const PROVES = ['client/src/core/states.tsx'];
-const IMPORTS = { StoreProvider: '/src/core/db/store.tsx', 'LanguageProvider, useLanguage': '/src/i18n/language.tsx', 'ErrorState, PartBoundary, ScreenErrorBoundary': '/src/core/states.tsx' };
+const IMPORTS = { 'StoreProvider, useStore': '/src/core/db/store.tsx', 'LanguageProvider, useLanguage': '/src/i18n/language.tsx', 'ErrorState, PartBoundary, ScreenErrorBoundary': '/src/core/states.tsx' };
 const BREAKS = `h(function BodyMap() { if (!window.repaired) throw new Error('broken'); return h('b', null, 'The body'); })`;
 async function show(page, draw, language) {
-  await showPart(page, IMPORTS, `h(StoreProvider, null, h(LanguageProvider, null, h(function Set() { window.language = useLanguage(); return h('i', null, window.language.language); }), ${draw}))`);
+  await showPart(page, IMPORTS, `h(StoreProvider, null, h(LanguageProvider, null, h(function Set() { window.language = useLanguage(); return h('i', { title: useStore().status }, window.language.language); }), ${draw}))`);
+  await expect(page.locator('#part i[title="ready"]')).toBeVisible(); // a choice before that would be replaced by the stored one
   await expect.poll(async () => { await page.evaluate((l) => window.language?.setLanguage(l), language); return page.locator('#part i').textContent(); }).toBe(language);
 }
 
