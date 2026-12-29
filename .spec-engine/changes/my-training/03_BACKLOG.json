@@ -2474,7 +2474,8 @@
    "depends_on": [
     "CORE-028",
     "CORE-003",
-    "CORE-002"
+    "CORE-002",
+    "CORE-008"
    ],
    "target_files": [
     "vite.config.ts",
@@ -6221,7 +6222,8 @@
    ],
    "depends_on": [
     "CORE-022",
-    "GUIDE-001"
+    "GUIDE-001",
+    "BODY-001"
    ],
    "target_files": [
     "client/src/guide/text.ts",
@@ -6809,7 +6811,8 @@
     "CORE-041",
     "CORE-042",
     "CONT-006",
-    "CORE-002"
+    "CORE-002",
+    "CONT-007"
    ],
    "target_files": [
     "docs/operations.md",
