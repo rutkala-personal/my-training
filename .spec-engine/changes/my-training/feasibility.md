@@ -3,10 +3,10 @@
 One way for every feature and every requirement on the whole product. Compared on 2026-12-29 for fit, licence, cost, upkeep and what happens if the part disappears. Every part taken is free, its version is fixed, and its files are kept in our repository or lock file, so a vanished project stops updates, not the app. Nothing is reused from another product of ours: none was found that does any of this.
 
 ## Functions
-- Foundation: Upgrade of stored data | build | only we know the v1 data; v1 refuses any other version
+- Foundation: Upgrade of stored data | build | only we know our data; the way is a short list of steps in one transaction
 - Foundation: Languages | build | two fixed languages need a typed word list, not a library; a missing word then fails the build
 - FND-05 | take Polish names from MoveKit Exercise Database at commit 8aeb7b5 | covers about 370 of our exercises; the rest and all explanations are written by us; its texts and clips are excluded by its licence and stay out | CC BY 4.0 for the names | 0 | https://github.com/movekit-dev/exercise-database
-- Foundation: Notes | build | v1 already stores notes for four kinds of things; only screens and one more kind are missing
+- Foundation: Notes | build | the code already stores notes for four kinds of things; only screens and one more kind are missing
 - Exercise atlas: Finding an exercise | build | 1,170 names fit in memory; a plain search without Polish letters is enough, a search service would need a connection
 - ATL-01 | take Open Exercise DB at commit d973c14 | the only compared base with 1,170 exercises and matching clips under a free licence | Unlicense | 0 | https://github.com/erikpr1994/open-exercise-db
 - Exercise atlas: Exercise page | build | no taken part joins our muscles, texts, history and body
@@ -34,10 +34,9 @@ One way for every feature and every requirement on the whole product. Compared o
 - Files: Export and import | build | exists in v1 and is extended
 - Files: Keeping the data | take idb 8.0.4 | thin layer over the phone's own database; less code to get wrong than calling it directly | ISC | 0 | https://github.com/jakearchibald/idb
 - Guide: Help | build | our own words
-- Account: Sign-in | build | exists in v1 and stays
+- Account: Sign-in | take Cloudflare Access | the owner's choice; the app itself only shows "Sign in to update" | service, free for up to 50 users | 0 | https://developers.cloudflare.com/cloudflare-one/access-controls/policies/
 
 ## Requirements on the whole product
-- USE-01 | build | screen order decides it
 - USE-02 | take axe-core for Playwright 4.14.1 | finds part of the accessibility faults by script; the rest is checked by hand | MPL-2.0, used in tests only | 0 | https://github.com/dequelabs/axe-core-npm
 - USE-03 | build | v1 has shared loading, empty and error parts to extend
 - PER-01 | take vite-plugin-pwa 2.0.0 | keeps the whole program on the phone, supports our build tool | MIT | 0 | https://github.com/vite-pwa/vite-plugin-pwa
@@ -50,16 +49,26 @@ One way for every feature and every requirement on the whole product. Compared o
 - REL-01 | build | each change is one database transaction
 - REL-02 | build | each set is written at once, in the strict mode of the database
 - REL-03 | build | atlas and body map load apart from training, behind an error boundary
-- SEC-01 | build | no server, and the page may only connect to its own address and, on request, Google sign-in
+- SEC-01 | build | no server, and the page may only connect to its own address
 - SEC-02 | take zod 4.6.7 | one description checks the file and gives the type; v1 checks by hand and drops unknown fields silently | MIT | 0 | https://github.com/colinhacks/zod
 - SEC-03 | build | lock file plus the automatic warnings of GitHub
 - MNT-01 | take Vitest 5.1.2 | runs with the same build tool | MIT | 0 | https://github.com/vitest-dev/vitest
 - MNT-02 | build | one file, client/src/body/load.ts
-- FLX-01 | build | words and figures are files beside the program; plans and logs keep only numbers of things
 - SAF-01 | build | rule for our texts, checked by reading
 - OPS-01 | build | the host keeps old versions; our data rule keeps them readable
 - OPS-02 | build | written steps in docs/operations.md
 - OPS-03 | build | follows from no server and a full export
 - VER-01 | take Playwright 1.66.1 | tests the app in Chrome and Safari engines at phone size | Apache-2.0 | 0 | https://github.com/microsoft/playwright
-- VER-02 | build | made-up v1 data first, then a copy of Radek's export on the phone, never in the repository
+- VER-02 | build | made-up data of each earlier version; real data never comes into the repository
 - VER-03 | build | one test exports, erases, imports and compares
+- FIL-09 | build | one screen before Today; the reading of files exists already
+- FIL-10 | build | the app sees whether it runs from the home screen (display mode)
+- USE-04 | build | Android offers an event for its own install button; an iPhone has none, so written steps
+- USE-05 | build | the offline program tells the page that a newer one waits
+- USE-06 | build | flexible layout and the safe area of the phone; tailwindcss-safe-area is in the program already
+- USE-07 | build | each screen has its own address, so the back button of the phone works
+- USE-08 | reuse colours of zohelo, packages/design/tokens.json at commit d78cff9 | the owner's wish; only the values are copied
+- REL-04 | build | every main function reads from the phone only; missing clips are named
+- REL-05 | build | one store for each version, handled by vite-plugin-pwa (see PER-01)
+- OPS-04 | build | written steps and one screen that leads through export and import, made when a move is planned; the Worker's name stays
+- OPS-05 | build | the host's own way back and the check for a new offline program at each opening
