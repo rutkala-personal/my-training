@@ -1,0 +1,363 @@
+{
+ "app": "my-training",
+ "kind": "training-data",
+ "exportedAt": "2026-12-29T08:00:00.000Z",
+ "data": {
+  "version": 1,
+  "user": {
+   "id": "u",
+   "displayName": null,
+   "email": null,
+   "createdAt": "2026-12-01T10:00:00.000Z",
+   "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  "plans": [
+   {
+    "id": "p0",
+    "name": "Upper",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   },
+   {
+    "id": "p1",
+    "name": "Lower",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   },
+   {
+    "id": "p2",
+    "name": "Old",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": "2026-12-01T10:00:00.000Z"
+   }
+  ],
+  "items": [
+   {
+    "id": "i0",
+    "planId": "p0",
+    "name": "Squat",
+    "order": 0,
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   },
+   {
+    "id": "i1",
+    "planId": "p0",
+    "name": "Row 1",
+    "order": 1,
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   },
+   {
+    "id": "i2",
+    "planId": "p0",
+    "name": "Row 2",
+    "order": 2,
+    "sets": null,
+    "reps": null,
+    "weightKg": null,
+    "timeSec": 60,
+    "restSec": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   },
+   {
+    "id": "i3",
+    "planId": "p0",
+    "name": "Row 3",
+    "order": 3,
+    "sets": null,
+    "reps": null,
+    "weightKg": null,
+    "timeSec": null,
+    "restSec": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   },
+   {
+    "id": "i4",
+    "planId": "p0",
+    "name": "Row 4",
+    "order": 4,
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "i5",
+    "planId": "p1",
+    "name": "Squat",
+    "order": 5,
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   },
+   {
+    "id": "i6",
+    "planId": "p1",
+    "name": "Row 6",
+    "order": 6,
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z",
+    "archivedAt": null
+   }
+  ],
+  "sessions": [
+   {
+    "id": "s0",
+    "planId": "p0",
+    "status": "finished",
+    "plannedFor": null,
+    "startedAt": "2026-12-01T10:00:00.000Z",
+    "finishedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "s1",
+    "planId": "p0",
+    "status": "finished",
+    "plannedFor": null,
+    "startedAt": "2026-12-01T10:00:00.000Z",
+    "finishedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "s2",
+    "planId": "p0",
+    "status": "finished",
+    "plannedFor": null,
+    "startedAt": "2026-12-01T10:00:00.000Z",
+    "finishedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "s3",
+    "planId": "p1",
+    "status": "in-progress",
+    "plannedFor": null,
+    "startedAt": "2026-12-29T09:30:00.000Z",
+    "finishedAt": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "s4",
+    "planId": "p0",
+    "status": "planned",
+    "plannedFor": null,
+    "startedAt": null,
+    "finishedAt": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "s5",
+    "planId": "p0",
+    "status": "interrupted",
+    "plannedFor": null,
+    "startedAt": "2026-12-01T10:00:00.000Z",
+    "finishedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "s6",
+    "planId": "p0",
+    "status": "missed",
+    "plannedFor": null,
+    "startedAt": null,
+    "finishedAt": null,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   }
+  ],
+  "logs": [
+   {
+    "id": "l0",
+    "sessionId": "s0",
+    "itemId": "i0",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l1",
+    "sessionId": "s1",
+    "itemId": "i1",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l2",
+    "sessionId": "s2",
+    "itemId": "i2",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l3",
+    "sessionId": "s0",
+    "itemId": "i3",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l4",
+    "sessionId": "s1",
+    "itemId": "i4",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l5",
+    "sessionId": "s2",
+    "itemId": "i5",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l6",
+    "sessionId": "s0",
+    "itemId": "i6",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l7",
+    "sessionId": "s1",
+    "itemId": "i0",
+    "sets": 3,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "l8",
+    "sessionId": "s2",
+    "itemId": "i1",
+    "sets": null,
+    "reps": 8,
+    "weightKg": 80,
+    "timeSec": null,
+    "restSec": null,
+    "completedAt": "2026-12-01T10:00:00.000Z",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   }
+  ],
+  "notes": [
+   {
+    "id": "n0",
+    "targetType": "plan",
+    "targetId": "p1",
+    "text": "x",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "n1",
+    "targetType": "item",
+    "targetId": "i1",
+    "text": "x",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "n2",
+    "targetType": "session",
+    "targetId": "s1",
+    "text": "x",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "id": "n3",
+    "targetType": "log",
+    "targetId": "l1",
+    "text": "x",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+   }
+  ]
+ }
+}
