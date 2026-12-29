@@ -1,5 +1,7 @@
 // CORE-008: a made-up v1 document with every kind of record. makeV1() returns a TrainingData of client/src/core/model.ts.
 // "Deleted" and "removed" mean the archive fields of that model. A log "without a number of sets" has sets null.
+// The two active plans are "Upper" and "Lower"; "Upper" has a finished session with logs. The session in progress is of "Lower", whose first
+// exercise is "Squat"; it was started on 2026-12-29 at 09:30 UTC. Nothing else in the data is later.
 // The file is also run by programs, so its imports from client/src are types only.
 import { expect, test } from '../../shared/check.mjs';
 
@@ -32,6 +34,11 @@ test('S-CORE-008-1 every kind of record is there', async () => {
   expect(logs.reduce((sum, l) => sum + (l.sets ?? 0), 0)).toBe(24);
   expect(notes.map((n) => n.targetType).sort()).toEqual(['item', 'log', 'plan', 'session']);
   expect(user.email, 'no address of a person').toBe(null);
+  const plan = (name) => plans.find((p) => p.name === name && active(p))?.id;
+  expect(sessions.some((s) => s.status === 'finished' && s.planId === plan('Upper') && logs.some((l) => l.sessionId === s.id)), 'Upper has history').toBe(true);
+  const now = sessions.find((s) => s.status === 'in-progress');
+  expect([now.planId, now.startedAt]).toEqual([plan('Lower'), '2026-12-29T09:30:00.000Z']);
+  expect(items.filter((i) => i.planId === now.planId && active(i)).sort((a, b) => a.order - b.order)[0].name).toBe('Squat');
 });
 
 test('S-CORE-008-2 makeV1() and makeV1(): deep equal', async () => {

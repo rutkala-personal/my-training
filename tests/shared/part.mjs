@@ -2,10 +2,10 @@
 export const DEV = 'http://127.0.0.1:5173';
 const REACT = `/@fs${new URL('./react.ts', import.meta.url).pathname}`;
 
-/** `imports`: { Name: '/src/file.tsx' }; `draw`: the text of an expression that uses h(...) and the names. */
+/** `imports`: { Name: '/src/file.tsx' }, or '* as name' for a whole file such as a style sheet; `draw`: the text of an expression that uses h(...) and the names. */
 export async function showPart(page, imports, draw) {
-  const names = Object.entries(imports).map(([names, from]) => `import { ${names} } from ${JSON.stringify(from)};`).join('\n');
-  await page.route(`${DEV}/part`, (route) => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><head>
+  const names = Object.entries(imports).map(([names, from]) => `import ${names.startsWith('*') ? names : `{ ${names} }`} from ${JSON.stringify(from)};`).join('\n');
+  await page.route(`${DEV}/part`, (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: `<!doctype html><html lang="en"><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>part</title>
 <script type="module">
 import RefreshRuntime from '/@react-refresh';
