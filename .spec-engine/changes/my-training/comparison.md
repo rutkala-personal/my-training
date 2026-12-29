@@ -17,13 +17,30 @@
 The lab's list for offline apps on the phone (set `offline-app`, commit 771362d) has 26 elements. Together with the 27 for every product, 47 are covered and 6 do not apply. New in the draft for them:
 | Requirement | What | Was it there before? |
 |---|---|---|
-| FIL-09, FIL-10, change in FND-01 | The data from the old app comes by a file | planned in task FILE-005, not in the specification; see `data-move.md` |
+| FIL-09, FIL-10 | An empty app offers a start or a saved file; on an iPhone the home screen comes first | partly in task FILE-005 |
 | ACC-02 | Only the owner can open the address; the app on the phone works without the sign-in | the owner's decision, not in the specification |
 | OPS-04 | The address is meant to last | new |
 | OPS-05 | Going back reaches the phone too, and is tried once | partly in OPS-01 |
 | REL-04, REL-05 | Everything works offline; versions never mix | in design and tasks |
 | USE-06, USE-07 | Fits every phone, light and dark; back leads one screen back | in design and tasks |
 | FIL-05, SEC-01, CMP-01 | When permanent storage is asked for; the browser's rule against sending data away; own window and icon | made more exact |
+
+## The old app is no reason any more
+On 29 December 2026 the owner said, by the report of the rutkala project, that they do not have the old app and start with an empty one. Nobody had ever said that they use it or have data in it: another assistant wrote that v1 was accepted and that two weeks of real use were "still open", and Claude's review took the data for granted.
+
+**A wrong label, found the same evening.** 28 requirements named "owner" as a source with a link to the tab "v1 review" of the design document. That tab is Claude's own review of the code, not the owner's words. For 25 it was the only source, and 6 more rested on v1's code. So 73 of the 126 requirements had no source outside Claude and v1, not 42 as the owner had been told. The labels are corrected.
+
+| What | Now |
+|---|---|
+| FND-03 (old logs become sets), the move of old data in FND-01, FIL-02, FIL-09, VER-02 | out; moving between versions of the new app stays |
+| ACC-01, optional Google sign-in | proposed to go: there is no server it could sign in to, and the address already has its own sign-in (ACC-02) |
+| ANA-08, streak | proposed to go: no source and no word of the owner; days since the last training (ANA-04) and planned against done (ANA-01) stay |
+| ATL-14, ATL-15, SES-04, SES-05, ANA-09, TOD-02, DAT-01 | proposed to stay, now marked as Claude's proposals |
+| PLN-02, PLN-03, PLN-10, SES-01, TOD-01, FIL-01, FIL-02, FIL-04, GUI-01, CMP-01 | stay; research supports them, wholly or in part (R-10, R-16, R-21, R-29, R-35, R-42, R-44, R-45, R-46, R-50, R-52) |
+| SES-06, SES-07, ANA-05 | stay; the first message asks for them, and Q3 needs the first two |
+| FND-01, FND-02, FND-04, USE-03, CON-01, REL-01, REL-02, SEC-02, MNT-01, VER-02 | stay as technical proposals: they protect data or quality |
+
+Now 123 requirements: 28 rest on the owner's own answers, 59 only on Claude's proposals, the others on research or the first message. The research notes in the first message came from another assistant too.
 
 ## Changes of reasons only
 - PLN-04: "half the sets" is ours; the source names no amount. PLN-07: the line of 10 has a source, counting a helping muscle as half a set in it comes from R-3.

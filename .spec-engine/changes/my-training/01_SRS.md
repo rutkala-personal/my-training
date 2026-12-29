@@ -6,11 +6,11 @@ Gate 1 (SPECIFY). Approved by Radek on 2026-12-29. It says what the product does
 One place where a strength plan, the log of what was done and a picture of the body belong together. Picking an exercise shows which muscles work. Tapping a muscle shows its exercises. Opening a session, week or block shows what the body will do, and afterwards what it did.
 
 ## 2. Scope
-**In:** the exercise atlas, the body map, blocks and weeks, sets with their own targets, planned against done, swaps, suggestions, two languages, and the safe upgrade of all v1 data.
-**Out:** sleep, soreness, energy and any recovery percentage (Q2); body measurements and photos (Q1); other users and sharing (Q5); changes to the plan without a tap, and plans written by the app (Q6); nutrition; reminders, as in v1.
+**In:** the exercise atlas, the body map, blocks and weeks, sets with their own targets, planned against done, swaps, suggestions, two languages, and safe upgrades of the stored data.
+**Out:** sleep, soreness, energy and any recovery percentage (Q2); body measurements and photos (Q1); other users and sharing (Q5); changes to the plan without a tap, and plans written by the app (Q6); nutrition; reminders; data of the earlier app, which the owner does not have.
 
 ## 3. Product perspective
-The product continues my-training v1, accepted on 15 December 2026. v1 keeps working for everything it does today. Each requirement says whether it is built, a change, or new.
+The product is built from the code of an earlier app (v1), which another assistant wrote. The owner does not have that app and starts with an empty one. So v1 is code that can be used again, and never a reason for a requirement. Each requirement says whether the code has it already, has to change, or is new.
 
 ## 4. Product functions
 Thirteen parts: a foundation, and modules for atlas, body map, plan, sets and progression, session and log, analysis, swaps, content and licences, Today, files, guide and account.
@@ -22,7 +22,6 @@ One user, Radek (Q5). Wants to know why a movement works, not only which muscles
 - Muscle shares are an ordered judgement, not a measurement. The app never shows them as a percentage of activation.
 - About 800 of the 1,170 exercises have no Polish name yet, and 188 of the 807 strength exercises have no fine muscle grading.
 - A 3D clip colours muscles by the coarser list of its source, so it can differ from the body map.
-- What v1 did not store cannot be recovered: old names of renamed exercises and old targets.
 
 ## 7. Assumptions and dependencies
 - The exercise base, the finer grading and the Polish names come from three outside projects (content and licences).
@@ -44,31 +43,27 @@ Nothing is left out. The order is set at Gate 3. My proposal: release 1 holds th
 | Main lifts | Squat, deadlift, bench press, overhead press, row, pull-up |
 
 ## 10. References
-The opening of SPECIFY with the eight questions and answers, the v1 review and the research, all in this document. Q1 to Q8 name the owner's answers, R-1 to R-61 the findings listed under Supporting information.
+The opening of SPECIFY with the eight questions and answers, the review of the earlier code and the research. Q1 to Q8 name the owner's answers, R-1 to R-61 the findings listed under Supporting information.
 
 ## 11. External interfaces
-A phone screen used by touch, and files the user saves or opens. Optional Google sign-in stays as in v1. No other product is connected.
+A phone screen used by touch, and files the user saves or opens. No other product is connected.
 
 ## 12. Functions
 
 ### Core: Foundation
 
 #### Feature: Upgrade of stored data
-**FND-01** Data stored by v1 opens in the new version with every plan, exercise, session, log and note kept. The data comes by a file (FIL-09), because the new app has another address. The counts before and after are compared; if they differ, nothing is changed and the user is told.
+**FND-01** A new version of the app takes over every plan, exercise, session, set and note of the version before. The counts before and after are compared; if they differ, nothing is changed and the user is told.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **FND-02** A copy of the data from before the upgrade is kept, and one action brings it back.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
-
-**FND-03** An old log becomes the same number of equal sets, marked "from v1". It takes the exercise name as it is on the day of the upgrade. Planned values are shown as "not kept".
-Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **FND-04** When stored data comes from a newer version than the app, the app says so and changes nothing. It never opens as if empty.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 #### Feature: Languages
 **FND-05** All screens, muscle names, exercise names and explanations exist in Polish and English, with a switch that works at once and is remembered.
@@ -138,17 +133,17 @@ Status: new
 Source: proposal
 
 #### Feature: Linking plan entries
-**ATL-13** For each exercise typed in v1 the app proposes atlas exercises. The user confirms, picks another or leaves it unlinked. Nothing is linked without a tap.
+**ATL-13** For each exercise typed by hand the app proposes atlas exercises. The user confirms, picks another or leaves it unlinked. Nothing is linked without a tap.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1
+Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1, proposal
 
 **ATL-14** An unlinked exercise stays fully usable and is listed as "not on the body map".
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **ATL-15** The same atlas exercise in several plans has one history.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 ### Module: Body map
 
@@ -189,13 +184,13 @@ Source: R-60, R-61
 Status: new
 Source: brief
 
-**PLN-02** A v1 plan becomes one session. It can be used alone, as today, or placed in a cycle.
+**PLN-02** A session plan can be used alone or placed in a cycle.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-10
 
 **PLN-03** Placing sessions in a cycle creates planned sessions with dates. A session can be moved to another day, and the rest of the cycle stays or moves with it, as the user chooses.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-29, proposal
 
 **PLN-04** A cycle can be marked as a deload. It starts with half the sets and the same load, and both can be changed. Half is our start value; the sources only say that sets are lowered.
 Status: new
@@ -225,7 +220,7 @@ Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
 #### Feature: Editing
 **PLN-10** Plans are created, edited, reordered and deleted; deleting keeps the history.
 Status: built
-Source: existing client/src/plans/PlansScreen.tsx
+Source: existing client/src/plans/PlansScreen.tsx, R-10
 
 ### Module: Sets and progression
 
@@ -269,7 +264,7 @@ Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q6, owner https:
 #### Feature: Following a session
 **SES-01** Each set stands with its target and last result. One tap records the set as planned; a change takes a second step.
 Status: change
-Source: R-16, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-16, R-35
 
 **SES-02** Recording a set starts its rest time. The timer keeps the right time when the phone is locked or the app is left.
 Status: change
@@ -281,11 +276,11 @@ Source: proposal
 
 **SES-04** One session runs at a time and can be interrupted and resumed. The break does not count as training time.
 Status: built
-Source: existing client/src/App.tsx
+Source: existing client/src/App.tsx, proposal
 
 **SES-05** An interrupted session can be finished as it is, without resuming it.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **SES-10** The screen stays on while a session runs, where the phone allows it. It may go dark again when the session is interrupted or finished.
 Status: new
@@ -294,11 +289,11 @@ Source: R-33
 #### Feature: What the log keeps
 **SES-06** Each set is recorded on its own: kind, reps or seconds, load, reps in reserve, and time.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: brief, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
 
 **SES-07** The log keeps its own copy of the exercise name and target. Renaming or changing a plan never changes the past.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: brief, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3, proposal
 
 **SES-08** Correcting the muscles of an exercise corrects past views of the body too, because the log keeps the link and not the muscles.
 Status: new
@@ -328,9 +323,9 @@ Source: R-3
 Status: new
 Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q2
 
-**ANA-05** Kilograms lifted stay as a second measure and say that bodyweight sets are not in them.
+**ANA-05** Kilograms lifted are shown as a second measure and say that bodyweight sets are not in them.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: brief
 
 #### Feature: Strength over time
 **ANA-06** An estimated one-rep maximum is given only from sets of 10 reps or fewer. It is always called an estimate and names its formula.
@@ -342,13 +337,9 @@ Status: new
 Source: proposal
 
 #### Feature: History
-**ANA-08** The streak counts weeks in which the planned sessions were done. Without a plan it counts weeks with at least one session.
-Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
-
 **ANA-09** Past sessions, totals and the history of each exercise are shown.
 Status: built
-Source: existing client/src/history/HistoryScreen.tsx
+Source: existing client/src/history/HistoryScreen.tsx, proposal
 
 ### Module: Swaps
 
@@ -397,11 +388,11 @@ Source: proposal
 #### Feature: Next step
 **TOD-01** Today leads with one next step: running, overdue, today, next, or the last session to repeat.
 Status: built
-Source: existing client/src/today/nextSession.ts
+Source: existing client/src/today/nextSession.ts, R-45, R-46
 
 **TOD-02** An interrupted session leads only until a newer session is finished. After that it is a line below.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **TOD-03** The next session is shown with its body and, after a week of data, the groups still low in this cycle.
 Status: new
@@ -412,11 +403,11 @@ Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
 #### Feature: Export and import
 **FIL-01** An export holds everything of the user: plans, logs, links, own exercises, notes and settings. It does not hold the atlas itself.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-21, R-44
 
-**FIL-02** Files from v1 and from every later version can be imported. The file is checked whole and shown before anything is replaced.
+**FIL-02** Files from this and from every earlier version of the app can be imported. The file is checked whole and shown before anything is replaced.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-42, proposal
 
 **FIL-03** The app shows the date of the last export and offers one after 14 days with new sessions. It is a line on Today, not a notification.
 Status: new
@@ -425,7 +416,7 @@ Source: proposal
 #### Feature: Keeping the data
 **FIL-04** Ten years of training with four sessions a week fit without loss. The app warns well before space runs out.
 Status: new
-Source: R-21, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-21, proposal
 
 **FIL-05** When the first plan, session or imported file is saved, the app asks the phone to keep its data permanently. It says when the phone refused.
 Status: new
@@ -443,12 +434,12 @@ Source: R-21, R-44
 Status: new
 Source: R-24
 
-#### Feature: Moving from the old app
-**FIL-09** An app without data offers two ways: bring the data from the old app, or start new. It explains how to save the export file in the old app, reads the file, and shows the counts of plans, exercises, sessions, logs and notes from the file beside those it stored. The old app and its data are not touched. Then the app says that training goes on only in the new one.
+#### Feature: First start
+**FIL-09** An app without data offers two ways: start new, or bring a file saved in this app on another phone or at an earlier address. After a file it shows the counts of plans, exercises, sessions, sets and notes from the file beside those it stored.
 Status: new
 Source: R-44, proposal
 
-**FIL-10** On an iPhone the app asks to be put on the home screen before the first entry and before the file is brought, because the installed app starts with its own empty storage.
+**FIL-10** On an iPhone the app asks to be put on the home screen before the first entry, because the installed app starts with its own empty storage.
 Status: new
 Source: R-44, proposal
 
@@ -457,7 +448,7 @@ Source: R-44, proposal
 #### Feature: Help
 **GUI-01** The guide covers every new part in both languages, and says only what the app really does.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-50, R-52
 
 **GUI-02** The guide explains how load is counted, and why it is a judgement and not a measurement.
 Status: new
@@ -466,10 +457,6 @@ Source: proposal
 ### Module: Account
 
 #### Feature: Sign-in
-**ACC-01** Google sign-in is optional, shares no training data and never blocks training.
-Status: built
-Source: existing client/src/core/AccountCard.tsx
-
 **ACC-02** Only the owner can open the address of the app. When that sign-in has ended, the app on the phone keeps working without it and shows "Sign in to update". The host records every sign-in, allowed or refused.
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSFUbRm6u5HKKarYQcR4h56o
@@ -485,7 +472,7 @@ Source: R-5, R-30, R-34, R-51, R-55
 
 **USE-03** Every new screen has its loading, empty and error state, each saying what to do.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **USE-04** The app explains in a few words how to put it on the home screen of an iPhone and of an Android phone, as long as it runs in an ordinary browser tab.
 Status: new
@@ -528,12 +515,12 @@ Source: proposal
 
 **DAT-01** Deleting a plan or exercise archives it. Records of what was done always keep a readable name.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 ## 16. Design constraints
 **CON-01** The product can be built and tested from its repository alone, without files from one person's or one assistant's machine.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **CON-02** Running the product costs nothing. A paid service needs Radek's decision first.
 Status: new
@@ -545,18 +532,18 @@ WCAG 2.2 level AA for accessibility. The licences CC BY 4.0, CC BY-SA 4.0, MIT a
 ## 18. Software system attributes
 
 ### 18.1 Compatibility
-**CMP-01** It works on Radek's phone, added to the home screen as in v1, and opens there in its own window, with its own name and icon. The oldest supported system is named at Gate 2.
+**CMP-01** It works on Radek's phone, added to the home screen, and opens there in its own window, with its own name and icon. The oldest supported system is named at Gate 2.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: R-44, proposal
 
 ### 18.2 Reliability
 **REL-01** A change is saved whole or not at all, and a failed save keeps the data and offers a retry.
 Status: built
-Source: existing client/src/App.tsx
+Source: existing client/src/App.tsx, proposal
 
 **REL-02** Closing the app or losing power in the middle of a session loses at most the entry being typed.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **REL-03** If the atlas or the body map fails, training and logging still work.
 Status: new
@@ -577,16 +564,16 @@ Source: proposal
 
 **SEC-02** Everything that comes from a file or a form is checked before it is used.
 Status: change
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **SEC-03** Outside parts of the program are listed with their version, and a known serious fault is fixed within 14 days.
 Status: new
 Source: proposal
 
 ### 18.4 Maintainability
-**MNT-01** Behaviour of v1 that stays is covered by automatic tests before anything is changed.
+**MNT-01** What the code already does and what stays is covered by automatic tests before it is changed.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **MNT-02** The calculation of load exists once and is used by atlas, plan, analysis and swaps.
 Status: new
@@ -628,9 +615,9 @@ Source: proposal
 Status: new
 Source: proposal
 
-**VER-02** The upgrade is tested on made-up v1 data with every kind of record, and then on a copy of Radek's own export, on their phone.
+**VER-02** Every change of the stored data is tested on made-up data of each earlier version, with every kind of record.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+Source: proposal
 
 **VER-03** Restoring from an export is tried before each release that changes stored data.
 Status: new

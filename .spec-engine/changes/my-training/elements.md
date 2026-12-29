@@ -3,7 +3,7 @@
 - CORE-03 | ACC-02
 - CORE-04 | SEC-02, FIL-02
 - CORE-05 | SEC-01
-- CORE-06 | does not apply | the product uses no secret key; the Google client ID is public and typed in by the user
+- CORE-06 | does not apply | the product uses no secret key
 - CORE-07 | VER-01
 - CORE-08 | LIC-01, SEC-03
 - CORE-09 | SEC-03
