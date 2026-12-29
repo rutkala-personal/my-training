@@ -1,0 +1,54 @@
+# Research
+
+- R-1 | Exercise atlas | product | "where a workout’s focus goes" | https://www.jefit.com/features/bodymap | 2026-12-29
+- R-2 | Body map | product | "from 0% to 100%, based on how much it was trained" | https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery | 2026-12-29
+- R-3 | Analysis | practice | "The relative evidence for the ‘fractional’ quantification method was strongest" | https://sportrxiv.org/index.php/server/preprint/view/460 | 2026-12-29
+- R-4 | Exercise atlas | practice | "the limited evidence validating the amplitude of surface electromyograms" | https://link.springer.com/content/pdf/10.1007/s40279-021-01619-2.pdf | 2026-12-29
+- R-5 | Body map | standard | "at least 24 by 24 CSS pixels" | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html | 2026-12-29
+- R-6 | Foundation | standard | "all data pertaining to the health status of a data subject" | https://gdpr-info.eu/recitals/no-35/ | 2026-12-29
+- R-7 | Content and licences | practice | "Do not assume they are public domain" | https://github.com/yuhonas/free-exercise-db | 2026-12-29
+- R-8 | Content and licences | standard | "use them anywhere, with credit to Peak Health" | https://github.com/erikpr1994/open-exercise-db | 2026-12-29
+- R-9 | Exercise atlas | layout | "Every exercise has a looping 3D clip that colours the working muscles" | https://github.com/erikpr1994/open-exercise-db | 2026-12-29
+- R-10 | Plan | product | "for you to complete at any time" | https://help.hevyapp.com/hc/en-us/articles/34953606698903-Build-a-Workout-Program-Create-Organize-Routines | 2026-12-29
+- R-11 | Plan | practice | "Deloading could reduce volume by lowering sets" | https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/ | 2026-12-29
+- R-12 | Plan | standard | "≥10 sets/week (dose-response)" | https://www.acsm.org/wp-content/uploads/2026/03/Pronouncement-ppt-deck_resistance-training-ps.pdf | 2026-12-29
+- R-13 | Sets and progression | product | "Warm-up sets are lighter-weight sets used to prepare the body for heavy sets." | https://help.hevyapp.com/hc/en-us/articles/34896293707927-Set-Types-in-Hevy-Explained-Drop-Sets-Warm-Up-Sets-and-More | 2026-12-29
+- R-14 | Sets and progression | layout | "This allows you to input two values––for example, 6 to 8." | https://www.hevyapp.com/features/exercise-programming-options/ | 2026-12-29
+- R-15 | Analysis | standard | "The accuracy of these predictions appears to be enhanced if fewer than 10 RTF are used." | https://www.unm.edu/~rrobergs/478PredictionAccuracy.pdf | 2026-12-29
+- R-16 | Session and log | product | "mark sets as completed to start the automatic rest timer" | https://www.hevyapp.com/features/track-workouts/ | 2026-12-29
+- R-17 | Swaps | product | "replace any exercise in a Boostcamp program, for one workout or for every future week" | https://www.boostcamp.app/features/swap-exercises | 2026-12-29
+- R-18 | Swaps | practice | "The new exercise keeps the program's prescription." | https://www.boostcamp.app/features/swap-exercises | 2026-12-29
+- R-19 | Swaps | standard | "Excessive and random variation may lead to redundant stimuli, compromising muscular gains." | https://newbaselineclimbing.com/does-varying-resistance-exercises-promote-superior-muscle-hypertrophy-and-strength-gains-a-systematic-review/ | 2026-12-29
+- R-20 | Files | product | "Hevy will automatically create a custom exercise on your account" | https://help.hevyapp.com/hc/en-us/articles/35687878672663-Tutorial-Log-Previous-Workouts-and-Import-CSV | 2026-12-29
+- R-21 | Files | practice | "Browsers can store up to 5 MiB of local storage" | https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria | 2026-12-29
+- R-22 | Sets and progression | practice | "Training intensity could remain high during the deload" | https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/ | 2026-12-29
+- none | Foundation | product | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Foundation | practice | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Foundation | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Exercise atlas | standard | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Body map | practice | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Body map | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Plan | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Sets and progression | standard | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Session and log | practice | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Session and log | standard | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Session and log | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Analysis | product | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Analysis | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Swaps | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Content and licences | product | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Content and licences | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Today | product | v1 behaviour stays, the review of v1 is the source
+- none | Today | practice | v1 behaviour stays, the review of v1 is the source
+- none | Today | standard | v1 behaviour stays, the review of v1 is the source
+- none | Today | layout | v1 behaviour stays, the review of v1 is the source
+- none | Files | standard | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Files | layout | no source yet, still to be researched; requirements come from the review of v1 or are marked as proposals
+- none | Guide | product | v1 behaviour stays, the review of v1 is the source
+- none | Guide | practice | v1 behaviour stays, the review of v1 is the source
+- none | Guide | standard | v1 behaviour stays, the review of v1 is the source
+- none | Guide | layout | v1 behaviour stays, the review of v1 is the source
+- none | Account | product | v1 behaviour stays, the review of v1 is the source
+- none | Account | practice | v1 behaviour stays, the review of v1 is the source
+- none | Account | standard | v1 behaviour stays, the review of v1 is the source
+- none | Account | layout | v1 behaviour stays, the review of v1 is the source
