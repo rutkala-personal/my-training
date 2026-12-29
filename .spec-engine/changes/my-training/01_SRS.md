@@ -43,7 +43,7 @@ Nothing is left out. The order is set at Gate 3. My proposal: release 1 holds th
 | Main lifts | Squat, deadlift, bench press, overhead press, row, pull-up |
 
 ## 10. References
-The opening of SPECIFY with the eight questions and answers, the review of the earlier code and the research. Q1 to Q8 name the owner's answers, R-1 to R-61 the findings listed under Supporting information.
+The opening of SPECIFY with the eight questions and answers, the review of the earlier code and the research. Q1 to Q8 name the owner's answers in `questions.md`, R-1 to R-61 the findings listed under Supporting information.
 
 ## 11. External interfaces
 A phone screen used by touch, and files the user saves or opens. No other product is connected.
@@ -68,7 +68,7 @@ Source: proposal
 #### Feature: Languages
 **FND-05** All screens, muscle names, exercise names and explanations exist in Polish and English, with a switch that works at once and is remembered.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q7
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
 **FND-06** A name or text not yet available in the chosen language is shown in the other one with a mark. Nothing is machine-translated silently.
 Status: new
@@ -84,11 +84,11 @@ Source: proposal
 #### Feature: Finding an exercise
 **ATL-01** The atlas holds all 1,170 exercises of the base, including stretching, plyometrics and cardio.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q8
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY
 
 **ATL-02** The user marks the equipment they have, in one or more places such as gym and home. The atlas then shows only what can be done there, and one tap shows everything.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q8
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
 **ATL-03** Search finds an exercise by its name or another known name, in Polish or English, with or without Polish letters.
 Status: new
@@ -96,24 +96,24 @@ Source: proposal
 
 **ATL-04** Results can be narrowed by muscle, movement pattern, kind of exercise, one or two sides, and "already in my plan".
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF, proposal
 
 #### Feature: Exercise page
 **ATL-05** The page shows the body, front and back, with primary, secondary and light muscles, and the same as a list.
 Status: new
-Source: R-1, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1
+Source: R-1, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS5KBwvoy1ghNBjtMhcVjJjB, proposal
 
 **ATL-06** Each exercise has one sentence on why these muscles work.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q4
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS5KBwvoy1ghNBjtMhcVjJjB
 
 **ATL-07** Each main lift also explains its phases and what technique changes, such as stance, grip, depth or bar position.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q4
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS5KBwvoy1ghNBjtMhcVjJjB
 
 **ATL-08** The page plays a looping demonstration. Without one it says so.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3, R-9
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, R-9, proposal
 
 **ATL-09** Muscles are named primary, secondary or light. No percentage of activation appears anywhere.
 Status: new
@@ -135,7 +135,7 @@ Source: proposal
 #### Feature: Linking plan entries
 **ATL-13** For each exercise typed by hand the app proposes atlas exercises. The user confirms, picks another or leaves it unlinked. Nothing is linked without a tap.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1, proposal
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF, proposal
 
 **ATL-14** An unlinked exercise stays fully usable and is listed as "not on the body map".
 Status: new
@@ -150,7 +150,7 @@ Source: proposal
 #### Feature: Showing load
 **BOD-01** One figure, front and back, is coloured by an exercise, a session, a cycle, a block, or what was done.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
 **BOD-02** A muscle that cannot be seen from outside, such as the rhomboids, is shown as a marked area and in the list.
 Status: new
@@ -162,12 +162,12 @@ Source: proposal
 
 **BOD-04** The colours show training load. They never claim fatigue or recovery.
 Status: new
-Source: R-2, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q2
+Source: R-2, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis
 
 #### Feature: Choosing a muscle
 **BOD-05** Tapping a muscle shows its exercises, primary first, and its load in the chosen period.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF, proposal
 
 **BOD-06** Every muscle can also be chosen from a list, because small muscles are hard to hit by finger.
 Status: new
@@ -182,7 +182,7 @@ Source: R-60, R-61
 #### Feature: Blocks and cycles
 **PLN-01** A plan can hold blocks, each with an aim, a length and a cycle of training and rest days.
 Status: new
-Source: brief
+Source: brief, proposal
 
 **PLN-02** A session plan can be used alone or placed in a cycle.
 Status: change
@@ -203,11 +203,11 @@ Source: proposal
 #### Feature: What the body will do
 **PLN-06** A session, cycle and block each show their planned load on the body and as a list by group.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
 **PLN-07** When a block aims at muscle growth, a group below 10 hard sets in 7 days is marked "low". The user can set another line for each group. A deload gets no "low" marks, because fewer sets are its purpose.
 Status: new
-Source: R-12, R-3, proposal, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
+Source: R-12, R-3, proposal, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz
 
 **PLN-08** A group planned more than half above the user's own average of the last four weeks is marked "more than usual". The app does not say "too much".
 Status: new
@@ -215,7 +215,7 @@ Source: proposal
 
 **PLN-09** Changing a plan updates the body at once, before saving.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
+Source: proposal
 
 #### Feature: Editing
 **PLN-10** Plans are created, edited, reordered and deleted; deleting keeps the history.
@@ -240,24 +240,24 @@ Source: proposal
 #### Feature: Targets
 **SET-04** A set can have a target of reps or a range of reps, seconds, load, reps in reserve and tempo. Every target is optional.
 Status: new
-Source: R-14, brief
+Source: R-14, brief, proposal
 
 **SET-05** Bodyweight exercises take added or assisted load. One-sided exercises say whether reps are per side.
 Status: new
 Source: proposal
 
 #### Feature: Next load
-**SET-06** Each exercise can have a rule: add load after every success, or add load once all sets reach the top of the range. The step is set for each exercise.
+**SET-06** Each exercise can have a rule: add load after every success, add load once all sets reach the top of the range, or add load when more reps stayed in reserve than the target asks. The step is set for each exercise.
 Status: new
-Source: brief, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q6
+Source: brief, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
 **SET-07** When a rule is met, the app proposes the next load with the rule and the numbers behind it. Nothing changes until the user accepts. "No" is remembered for that session.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q6
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
 **SET-08** When two or more exercises of a cycle fall below their last result twice in a row, the app proposes a deload. It uses the log only.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q6, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q2
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis, proposal
 
 ### Module: Session and log
 
@@ -289,11 +289,11 @@ Source: R-33
 #### Feature: What the log keeps
 **SES-06** Each set is recorded on its own: kind, reps or seconds, load, reps in reserve, and time.
 Status: change
-Source: brief, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
+Source: brief, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
 **SES-07** The log keeps its own copy of the exercise name and target. Renaming or changing a plan never changes the past.
 Status: change
-Source: brief, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3, proposal
+Source: brief, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
 **SES-08** Correcting the muscles of an exercise corrects past views of the body too, because the log keeps the link and not the muscles.
 Status: new
@@ -301,14 +301,14 @@ Source: proposal
 
 **SES-09** No field asks for sleep, soreness, energy or how the session felt.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q2
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis
 
 ### Module: Analysis
 
 #### Feature: Planned against done
 **ANA-01** After a session, cycle or block the body shows planned, done, and the difference by muscle and group.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
 **ANA-02** Sets that were skipped, added or moved by a swap are named, so the difference has a reason.
 Status: new
@@ -319,13 +319,13 @@ Source: proposal
 Status: new
 Source: R-3
 
-**ANA-04** For each group the app shows days since it was last trained, as a fact without a judgement.
+**ANA-04** For each muscle and each group the app shows days since it was last trained, as a fact without a judgement.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q2
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis, proposal
 
 **ANA-05** Kilograms lifted are shown as a second measure and say that bodyweight sets are not in them.
 Status: change
-Source: brief
+Source: brief, proposal
 
 #### Feature: Strength over time
 **ANA-06** An estimated one-rep maximum is given only from sets of 10 reps or fewer. It is always called an estimate and names its formula.
@@ -346,15 +346,15 @@ Source: existing client/src/history/HistoryScreen.tsx, proposal
 #### Feature: Replacing an exercise
 **SWP-01** An exercise can be replaced from the plan or during a session, for this time or from now on.
 Status: new
-Source: R-17, brief
+Source: R-17, brief, proposal
 
 **SWP-02** Candidates share the movement pattern and primary muscles and fit the equipment of the chosen place. The closest come first, and the whole atlas can be searched.
 Status: new
-Source: brief, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q8
+Source: brief, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
 **SWP-03** Before the choice, the body shows which muscles gain and lose load in the session and the cycle.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1
+Source: proposal
 
 **SWP-04** Sets and reps stay. The load does not carry over; the last load used with the new exercise is offered if there is one.
 Status: new
@@ -366,7 +366,7 @@ Source: R-19, R-58, proposal
 
 **SWP-06** When an exercise has not improved in four sessions, the app may propose a swap. The user accepts or refuses.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q6
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, proposal
 
 ### Module: Content and licences
 
@@ -396,7 +396,7 @@ Source: proposal
 
 **TOD-03** The next session is shown with its body and, after a week of data, the groups still low in this cycle.
 Status: new
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
 ### Module: Files
 
@@ -459,7 +459,7 @@ Source: proposal
 #### Feature: Sign-in
 **ACC-02** Only the owner can open the address of the app. When that sign-in has ended, the app on the phone keeps working without it and shows "Sign in to update". The host records every sign-in, allowed or refused.
 Status: new
-Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSFUbRm6u5HKKarYQcR4h56o
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSFUbRm6u5HKKarYQcR4h56o, proposal
 
 ## 13. Usability requirements
 **USE-01** A set done as planned is recorded with one tap, one-handed, without scrolling to it.
