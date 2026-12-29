@@ -4,16 +4,7 @@
   "sets": [],
   "steps": {
     "input": {
-      "seal": "6cbdc04b3811ddb321dae394cebc824316c33cc98b459ac0f7a0144bfd01da3b"
-    },
-    "initial": {
-      "seal": "a3f22199f4fab83b29786e59f174f10ebd7f24a4adbc3134ffc70cce0917853f"
-    },
-    "research": {
-      "seal": "308d190f2e6e8112b1c100e2aa75b24cca3fba0f04f3bed0a2a33871822f6692"
-    },
-    "questions": {
-      "seal": "dbb2c9419d443d071efb7f386c8581c888d76020852c17f49b83a4ba3b7fcaf3"
+      "seal": "9432f19a748006f8d04b59e21091ed2b07d05b4fe629f1fe08798fc8bb7d52da"
     }
   }
 }
