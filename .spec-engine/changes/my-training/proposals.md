@@ -6,7 +6,7 @@ Why Claude decides: on 29 December 2026 (22:43 UTC) the owner wrote: "I want you
 
 A requirement stays only if at least one holds: without it something the owner chose does not work; without it data can be lost or shown wrongly; without it a mistake costs the owner money or privacy. A few stay for ease of use only, and are named as that.
 
-A second Claude judged every reason on 29 December 2026. Out because their reason was weak: PLN-08 (a mark "more than usual"), ANA-07 (records), FLX-01 (room for another language or figure). USE-01 became part of SES-01.
+A second Claude judged the reasons on 29 December 2026 in two readings (`spec-reading.md`). Out because their reason was weak: PLN-08 (a mark "more than usual"), ANA-07 (records), FLX-01 (room for another language or figure). USE-01 became part of SES-01.
 
 ## The weakest ones
 Look at these first in the live app. They are useful by Claude's judgement only.
@@ -20,7 +20,7 @@ Look at these first in the live app. They are useful by Claude's judgement only.
 | Requirement | Reason |
 |---|---|
 | FND-07 | The height of a bench or a grip has to be the same next time, or the comparison with the last result means little. Without a note it stands on paper |
-| PLN-05 | A block of six weeks holds about twenty sessions. Without a copy the next one is typed again |
+| PLN-05 | Session plans can be used again without it. But cycles, their days and the deload of the next block would be set up again by hand |
 | USE-06, USE-07 | A button under the bar of the phone, or a back gesture that closes the app, stops the work in a session |
 | PER-01, PER-02, PER-03 | The app is used in short rests, and gyms often have poor reception (our assumption) |
 
@@ -85,21 +85,20 @@ These carry "proposal" beside their source. The source covers the core; the addi
 | ATL-08 | loops, says when there is none | a movement is seen by repetition; an empty place looks like a fault |
 | ATL-10 | variants and own history | from there a swap and the next load are chosen |
 | ATL-13 | the app proposes the link | searching 1,170 entries for each own exercise is slow |
-| BOD-01, PLN-06, ANA-01 | a cycle beside the week | cycles of 7 to 10 days (first message) do not fit a week |
-| PLN-01, PLN-03 | an aim for each block; the rest of the cycle moves along if wished | PLN-07 needs the aim; a missed day is common |
-| PLN-04 | starts with half the sets | our number inside the first message's 30 to 50 percent |
+| BOD-01, PLN-06, ANA-01 | a cycle beside the week | cycles of 8 to 10 days (first message) do not fit a week |
+| PLN-01, PLN-03 | an aim for each block; the rest of the cycle moves along if wished | the aim says why the block looks as it does and which marks make sense; a missed day is common |
+| PLN-04 | starts with half the sets | our number; the first message names 30 to 50 percent |
 | PLN-07, TOD-03 | own line for each group, off for a block or a deload, shown on Today | 10 sets fit growth, not every aim |
-| SET-04, SES-06 | every target optional; time of each set | not every exercise is planned in detail; the rest between sets can be seen |
+| SET-04, SES-06 | every target optional; time of each set | not every exercise is planned in detail; the time gives the order of the sets and the length of the session |
 | SET-06, SET-07 | step for each exercise, numbers shown, "no" is remembered | 2.5 kg is little for a squat and much for a curl; the owner decides, so the ground must be visible |
 | SET-08, SWP-06 | two exercises twice in a row; four sessions | **our numbers, no source.** Both only suggest |
-| SES-01 | no scrolling | the set to record is always the next one |
-| SES-04, REL-01, ANA-09 | stay as the code has them | see the tables above |
+| SES-01 | no scrolling | most often the set to record is the next one; another can still be chosen (SES-03) |
 | SES-07 | own copy of the name too | a renamed exercise must stay readable |
 | ANA-05 | says what is not in it | the number misleads otherwise |
 | SWP-01 | once or from now on | equipment taken today is no reason to change the plan |
 | SWP-05 | no warning | the data is too thin for a rule (R-58) |
 | FIL-02, FIL-09 | checked and shown before anything is replaced; counts compared | a wrong file would delete the only copy |
-| FIL-04 | ten years, four sessions a week | our size for the test |
+| FIL-04 | ten years, four sessions a week | our number: a long use, so that space is not found missing late |
 | FIL-10, USE-04, CMP-01, REL-04 | order of the first steps, words for both phones, own name, says what is missing offline | the phone keeps data more safely from the home screen (R-44) |
 | ACC-02 | the words shown, the record of sign-ins | the owner must know why updates stop; an unknown sign-in must be visible |
 | SEC-01 | rule in the browser, no tracking | keeps "only you" true also when a part of the program is faulty |

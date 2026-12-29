@@ -34,14 +34,15 @@ Asked for in the first message and left out by Claude, with the reason:
 - RPE as a second scale: it is the same fact as reps in reserve, counted from the other end (RPE 8 = 2 in reserve). One scale keeps results comparable.
 - A name for the kind of split: the body and the list of groups show what each session trains, so a label adds nothing.
 - Macrocycle as a word: a plan holds several blocks in a row (PLN-01), which is the same thing.
-- Readiness, session RPE and recovery colours: refused by the owner (Q2).
+- Readiness (sleep, soreness, energy) and a recovery percentage: refused by the owner (Q2). RPE of a whole session: it is a statement on how the user feels, so Claude counts it to the same answer.
+- Force type (push or pull) and compound or isolation as fields of their own: the movement pattern already says it. The order "complex, compound, isolation" is the user's own order in the main part (PLN-02).
 
 ## 9. Definitions
 | Term | Meaning |
 |---|---|
 | Hard set | Every set except a warm-up. A drop set with all its drops is one (SET-03). A set logged with 5 or more reps in reserve does not count, and neither do stretching and cardio. The 5 is our number |
 | Success | Every working set reached its target reps at the target load |
-| Result of an exercise | The best estimated one-rep maximum of the session (ANA-06). With more than 10 reps or without a load: the most reps, seconds or distance at the same load. Sessions of a deload are not compared |
+| Result of an exercise | The best estimated one-rep maximum of the session (ANA-06). With more than 10 reps or without a load: the most reps, seconds or distance at the same load. Sessions of a deload are left out, and so are two sessions of which one has a one-rep estimate and the other has not |
 | Group, muscle | 16 groups for plans and overviews, 35 muscles below them for exercises and the figure. The list stands in the design, section 8; the names are checked in `muscle-names.md` |
 | Week | 7 days from Monday. With a cycle of 7 days both views show the same |
 | Share | How much a muscle takes part: primary counts 1, secondary 0.5, light 0 |
@@ -215,7 +216,7 @@ Source: proposal
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
-**PLN-07** A group below 10 hard sets in 7 days is marked "low", in the plan and afterwards. The user can set another line for each group and can switch the marks off for a block with another aim than growth. A deload gets no marks, because fewer sets are its purpose.
+**PLN-07** A group below 10 hard sets in a week (section 9) is marked "low", in the plan and afterwards. The user can set another line for each group and can switch the marks off for a block with another aim than growth. A week with days of a deload gets no marks, because fewer sets are its purpose.
 Status: new
 Source: R-12, R-3, proposal, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz
 
@@ -244,7 +245,7 @@ Status: new
 Source: proposal
 
 #### Feature: Targets
-**SET-04** A set can have a target of reps or a range of reps, seconds, distance, load, reps in reserve, tempo and rest. The load is given in kilograms or as a percentage of the estimated one-rep maximum (ANA-06). Every target is optional.
+**SET-04** A set can have a target of reps or a range of reps, seconds, distance, load, reps in reserve, tempo and rest. The load is given in kilograms or as a percentage of the estimated one-rep maximum (ANA-06). The kilograms are then worked out once and shown; a new estimate changes them only when the user accepts. Without an estimate the app asks for the load. Every target is optional.
 Status: new
 Source: R-14, brief, proposal
 
@@ -396,7 +397,7 @@ Source: existing client/src/today/nextSession.ts, R-45, R-46
 Status: change
 Source: proposal
 
-**TOD-03** The next session is shown with its body and, after a week of data, the groups that are low in the last 7 days (PLN-07).
+**TOD-03** The next session is shown with its body and, after a week of data, the groups that stay low this week even when everything still planned is done (PLN-07).
 Status: new
 Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, proposal
 
@@ -476,7 +477,7 @@ Source: proposal
 Status: new
 Source: R-44, proposal
 
-**USE-05** The app says when a new version waits. It starts the next time the app is opened while no session is running or interrupted.
+**USE-05** The app says when a new version waits. It starts the next time the app is opened while no session is running. An interrupted session does not hold it back.
 Status: new
 Source: proposal
 
@@ -534,7 +535,7 @@ WCAG 2.2 level AA for accessibility. The licences CC BY 4.0, CC BY-SA 4.0, MIT a
 ## 18. Software system attributes
 
 ### 18.1 Compatibility
-**CMP-01** It works on an Android phone with Chrome and on an iPhone, added to the home screen, and opens there in its own window, with its own name and icon. The oldest supported system is named in the design.
+**CMP-01** It works on the owner's phone, whatever its make: an Android phone with Chrome (the owner used one for the trial) or an iPhone. It is added to the home screen and opens there in its own window, with its own name and icon. The oldest supported system is named in the design.
 Status: change
 Source: R-44, proposal
 

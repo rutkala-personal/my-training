@@ -31,7 +31,7 @@ The review of the earlier app had taken for granted that the owner uses it. `inp
 ## The corrected specification: decided by Claude, not approved by the owner (29 December 2026, late evening)
 
 What the owner did for this text, in order:
-1. 22:27 UTC, a card here: "Yes, I confirm", to the three answers 6 to 8 and to "the specification with the ten changes". The answers count (`questions.md`). For the text it does not count: at 22:25 UTC, on a card in the rutkala project (reported from there, not read here), the owner had been told that 42 of 126 requirements rest on proposals, and the right number was 73. The text has changed since as well.
+1. 22:27 UTC, a card here: "Yes, I confirm", to the three answers 6 to 8 and to "the specification with the ten changes". The answers count (`questions.md`). For the text it does not count: at 22:25 UTC, the owner pressed "Yes, approve all" on a card in the rutkala project (reported from there, not read here). It told the owner that 42 of 126 requirements rest on proposals, and the right number was 73. The text has changed since as well.
 2. 22:43 UTC, in the rutkala project (message cmsg_012fij7cNndLKtQojFeX6DCKKNZMRtM9cjjo8zgLtbx8gg, copied here by the server): "I want you make all recommended decisions. I will.not review before release. I will validate only on deployedz production.products".
 3. 22:43 UTC, same place (cmsg_012fij7cNndLKtQojFeX6DCKCdm8NnkM5162JpFoFFme9E): "I accept that", to the answer that money above the limits, new access, permanent deleting and contacting people still come to the owner, and that facts only the owner knows stay out until they are given.
 
@@ -46,4 +46,4 @@ Decided by Claude:
 | 55 requirements nobody asked for stay, 3 went out as weak | each has a reason in `proposals.md`, the weakest are named there first |
 | Points of the first message are built or named as left out | section 8 of the specification |
 
-**Checked by a second Claude** that did not write the text, against the owner's own messages and choices: `spec-reading.md`, 29 December 2026. What it found is repaired; the repairs were read once more (end of that file).
+**Checked by a second Claude** that did not write the text, against the owner's own messages and choices: `spec-reading.md`, 29 December 2026. The repairs were read once more by the same second Claude (end of that file), and what it found then is repaired too.

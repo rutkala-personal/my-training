@@ -55,3 +55,38 @@ The head of the SRS, proposals.md and approvals.md say plainly that Radek did no
 
 ## Not checked
 Cards and messages of the rutkala project (only this thread's reports of them); 22:43 words seen only as copied in the thread and files; the sources behind R-1 to R-61, and whether each finding carries its requirement; backlog, design and code apart from single searches; the framework's own scripts were not run (I counted sources with my own script).
+
+
+---
+
+# Check of the repairs (claude/spec-draft, 96da3f4)
+
+A to G is mostly repaired. The counts hold (120, 55, 36, the 5 ids).
+
+## 1. Not or wrongly repaired
+- approvals.md, "in order", still omits the press "Yes, approve all" (22:25); it names only that card's number.
+- approvals.md: "the repairs were read once more (end of that file)". spec-reading.md has no such end yet.
+- SRS section 8 does not name as left out: force type, compound/isolation and the order built on it.
+- CMP-01 now requires an iPhone and no longer names Radek's phone. Only Android is known; no reason is given.
+
+## 2. New faults
+1. **USE-05 can block updates for good.** A new version starts only "while no session is running or interrupted", but an interrupted session may stay open without limit (TOD-02). OPS-05's version put back "at the next opening" is blocked too. Say "running" only.
+2. **SET-04, percentage load.** When the estimate changes, the kilograms change without a tap. Section 2 excludes that (Q6). Fix the kilograms until accepted. No rule when there is no estimate.
+3. **Three windows for "low":** week from Monday (section 9), "7 days" (PLN-07), "last 7 days" (TOD-03). After a deload, TOD-03 still counts deload days.
+4. **Section 9, "Result":** a session of up to 10 reps cannot be compared with one above 10; SET-08 and SWP-06 need that.
+5. **Section 8:** session RPE "refused by the owner" exceeds the card, which named soreness, sleep and energy.
+6. **proposals.md:** "cycles of 7 to 10 days (first message)" is untrue; it says 8 to 10.
+
+Owner sources of USE-08, SEC-01, ATL-08 and PLN-07 hold. FND-04 and OPS-01 now agree.
+
+## 3. Weak reasons
+- PLN-01: "PLN-07 needs the aim". No longer; marks are switched off by hand.
+- PLN-05 (ease of use table): "twenty sessions ... typed again". Session plans are reused in cycles (PLN-02, PLN-03).
+- SES-01: "always the next one" conflicts with SES-03 (skip, reorder).
+- SES-06, time of each set: no requirement shows the rest between sets.
+- PLN-04, FIL-04: say only that the number is ours.
+- SES-04, REL-01, ANA-09: no outside source, so not for this table.
+
+"A second Claude judged every reason" is true only of the earlier tables, not of this one or the rewritten reasons.
+
+Not checked: design and backlog against the new text (02_ARCH.md line 11 still names USE-01).
