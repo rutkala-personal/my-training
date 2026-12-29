@@ -1,0 +1,54 @@
+name: gates
+
+# The order of the design steps and their approvals, checked by the framework's own program (src/gates) on every change.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: product
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: rutkala-lab/spec-engine-template
+          ref: b4b883e794352c478d17b9c2214973c485f41729  # version of the line
+          persist-credentials: false
+          path: framework
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npm run -s build
+        working-directory: framework
+      - name: Which tasks are finished
+        # A task is finished when its issue is closed as completed, or when this pull request closes it.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '.[] | select(.pull_request == null) | [.number, .state, (.state_reason // "-"), .title] | @tsv' > issues.tsv
+          awk -F'\t' '$2 == "open" { print $1 }' issues.tsv > open.txt
+          closes=$({ grep -oE 'Closes #[0-9]+' <<<"$BODY" || true; } | tr -dc '0-9\n' | tr '\n' ' ')
+          awk -F'\t' -v closes=" $closes " '($3 == "completed" || index(closes, " " $1 " ")) && match($4, /^[A-Z]+-[0-9]+/) { print substr($4, RSTART, RLENGTH) }' issues.tsv > finished.txt
+          echo "$(wc -l < open.txt) open, $(wc -l < finished.txt) finished"
+      - name: Steps, seals and approvals
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node framework/dist/src/gates/main.js check --repo product --change .spec-engine/changes/my-training --issues open.txt --finished finished.txt --base "$BASE"

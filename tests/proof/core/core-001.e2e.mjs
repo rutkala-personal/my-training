@@ -8,7 +8,8 @@ const FROM = '/src/ui/platform.tsx';
 test('S-CORE-001-1 <QueryClientProvider client={spaceQueryClient}>Hello</QueryClientProvider>: the page text is "Hello"', async ({ page }) => {
   await showPart(page, { 'QueryClientProvider, spaceQueryClient': FROM }, `h(QueryClientProvider, { client: spaceQueryClient }, 'Hello')`);
   await expect(page.locator('#part')).toHaveText('Hello');
-  expect(await page.locator('#part').innerHTML()).toBe('Hello');
+  // Asked again until it fits: the development server may load the page a second time.
+  await expect.poll(() => page.locator('#part').innerHTML()).toBe('Hello');
 });
 
 test('S-CORE-001-2 SafeAreaTopScrim backgroundColor "red": position fixed, height env(safe-area-inset-top)', async ({ page }) => {
