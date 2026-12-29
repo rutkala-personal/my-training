@@ -49,10 +49,10 @@ export async function serve(dist) {
     if (host.mode === 'sign-in') return res.writeHead(302, { Location: `http://127.0.0.1:${other.address().port}/login` }).end();
     let file = join(host.dist, pathname);
     if (!existsSync(file) || statSync(file).isDirectory()) file = join(host.dist, 'index.html');
-    const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? ''), { size } = statSync(file);
-    const [start, end] = range ? [Number(range[1]), range[2] ? Number(range[2]) : size - 1] : [0, size - 1];
-    res.writeHead(range ? 206 : 200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1, ...(range && { 'Content-Range': `bytes ${start}-${end}/${size}` }) });
-    return createReadStream(file, { start, end }).pipe(res);
+    const { size } = statSync(file);
+    // Like Cloudflare for plain files: a request for a part gets the whole file with 200.
+    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache', 'Content-Length': size });
+    return createReadStream(file).pipe(res);
   });
   return Object.assign(host, { url: `http://127.0.0.1:${server.address().port}`, close() { for (const s of [server, other]) { s.closeAllConnections(); s.close(); } } });
 }

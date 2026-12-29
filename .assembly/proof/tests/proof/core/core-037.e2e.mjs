@@ -1,5 +1,5 @@
 // CORE-037: the app without a connection. Names stand in the agreed names of offline.ts. vite-plugin-pwa with generateSW: file sw.js, injectRegister null, registerType "prompt", no skipWaiting: a new version waits until the app was closed. Kept at the
-// first visit: js, css, html, svg, json, webmanifest up to 6 MB, never /clips. Every navigation gets the kept index.html, except one with "?signin" in its address, which goes to the host (CORE-038 needs it). The manifest: name and short_name my-training,
+// first visit: js, css, html, svg, json, webmanifest up to 6 MB, never /clips. Every navigation gets the kept index.html, except one with "?signin" in its address and every one below /cdn-cgi/, which go to the host: there Cloudflare shows the sign-in and takes its answer. The manifest: name and short_name my-training,
 // display standalone, start_url and scope "/", background_color and theme_color as the light --bg of theme.css, the icon icon.svg (sizes "any"); useCredentials true. startOffline also looks for a new version each time the app comes back into view.
 // The check builds a copy of the product and serves it from a small host (tests/shared/host.mjs).
 import { readFileSync } from 'node:fs';
@@ -40,6 +40,10 @@ test('S-CORE-037-1 what is kept, and what is not', async ({ page }) => {
   const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (c) => (await (await caches.open(c)).keys()).map((r) => new URL(r.url).pathname)))).flat());
   for (const path of ['/index.html', '/icon.svg', '/catalog-037.json']) expect(kept).toContain(path);
   expect(kept.filter((p) => p.startsWith('/clips'))).toEqual([]);
+  await page.goto(host.url);
+  host.asked.length = 0;
+  for (const path of ['/?signin', '/cdn-cgi/access/authorized?nonce=1', '/plans']) await page.goto(host.url + path);
+  expect(host.asked.filter((p) => /signin|cdn-cgi|plans/.test(p)), 'the sign-in goes to the host').toEqual(['/?signin', '/cdn-cgi/access/authorized?nonce=1']);
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('crossorigin', 'use-credentials');
   const css = readFileSync(new URL('../../../client/src/theme.css', import.meta.url), 'utf8');
   const bg = /--bg:\s*([^;]+);/.exec(css)[1].trim();
