@@ -3,7 +3,7 @@
 - R-1 | Exercise atlas | product | "where a workout’s focus goes" | https://www.jefit.com/features/bodymap | 2026-12-29
 - R-2 | Body map | product | "from 0% to 100%, based on how much it was trained" | https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery | 2026-12-29
 - R-3 | Analysis | practice | "The relative evidence for the ‘fractional’ quantification method was strongest" | https://sportrxiv.org/index.php/server/preprint/view/460 | 2026-12-29
-- R-4 | Exercise atlas | practice | "the limited evidence validating the amplitude of surface electromyograms" | https://link.springer.com/content/pdf/10.1007/s40279-021-01619-2.pdf | 2026-12-29
+- R-4 | Exercise atlas | practice | "the limited evidence validating the amplitude of surface electromyograms" | https://link.springer.com/article/10.1007/s40279-021-01619-2 | 2026-12-29
 - R-5 | Body map | standard | "at least 24 by 24 CSS pixels" | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html | 2026-12-29
 - R-6 | Foundation | standard | "all data pertaining to the health status of a data subject" | https://gdpr-info.eu/recitals/no-35/ | 2026-12-29
 - R-7 | Content and licences | practice | "Do not assume they are public domain" | https://github.com/yuhonas/free-exercise-db | 2026-12-29
@@ -23,22 +23,22 @@
 - R-21 | Files | practice | "Browsers can store up to 5 MiB of local storage" | https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria | 2026-12-29
 - R-22 | Sets and progression | practice | "Training intensity could remain high during the deload" | https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/ | 2026-12-29
 - R-23 | Foundation | product | "Works fully offline." | https://play.google.com/store/apps/details?id=com.lockset.app | 2026-12-29
-- R-24 | Foundation | practice | "the user coming from a previous version" | https://web.dev/articles/indexeddb-best-practices | 2026-12-29
+- R-24 | Foundation | practice | "Unit tests can be very helpful here" | https://web.dev/articles/indexeddb-best-practices | 2026-12-29
 - R-25 | Foundation | layout | "Do not use flags or country codes to indicate languages." | https://designsystem.digital.gov/patterns/select-a-language/two-languages/ | 2026-12-29
-- R-26 | Exercise atlas | standard | "Approved and adopted by the IFAA General Assembly, 2020" | https://libraries.dal.ca/Fipat/ta2.html | 2026-12-29
+- R-26 | Exercise atlas | standard | "Approved and adopted by the IFAA General Assembly, 2020" | https://fipat.library.dal.ca/ta2/ | 2026-12-29
 - R-27 | Body map | practice | "give the high value a dark color and the low value a bright color" | https://www.datawrapper.de/blog/how-to-choose-a-color-palette-for-choropleth-maps | 2026-12-29
-- R-28 | Body map | layout | "Tap on a muscle you want to work on" | https://apps.apple.com/us/app/id430559374 | 2026-12-29
+- R-28 | Body map | layout | "Tap on a muscle you want to work on" | https://apps.apple.com/us/app/imuscle-2/id430559374 | 2026-12-29
 - R-29 | Plan | layout | "You can only move a workout within the same week, or one week forward or one week backward." | https://intercom.help/runna/en/articles/10137793-how-to-use-and-manage-your-training-calendar | 2026-12-29
 - R-30 | Plan | standard | "All functionality that uses a dragging movement for operation" | https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/ | 2026-12-29
 - R-31 | Sets and progression | standard | "2-10% increase in load be applied" | https://pubmed.ncbi.nlm.nih.gov/19204579/ | 2026-12-29
 - R-32 | Session and log | practice | "did not detect appreciable differences in hypertrophy when resting >90 s between sets" | https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full | 2026-12-29
-- R-33 | Session and log | practice | "the screen wake lock is automatically released when you minimize a tab or window" | https://developer.chrome.com/docs/capabilities/web-apis/wake-lock | 2026-12-29
+- R-33 | Session and log | practice | "A recipe app that keeps the screen on while you bake a cake" | https://developer.chrome.com/docs/capabilities/web-apis/wake-lock | 2026-12-29
 - R-34 | Session and log | standard | "status messages can be programmatically determined through role or properties" | https://www.w3.org/WAI/WCAG21/Understanding/status-messages | 2026-12-29
 - R-35 | Session and log | layout | "it only takes one tap on a set circle" | https://support.stronglifts.com/article/23-sets-reps | 2026-12-29
 - R-36 | Analysis | product | "sets per muscle group per week, month, or year" | https://www.hevyapp.com/features/sets-per-muscle-group-per-week/ | 2026-12-29
 - R-37 | Analysis | layout | "is included in the form of a mark (usually a short line) rather than another bar" | https://www.perceptualedge.com/blog/?p=217 | 2026-12-29
 - R-38 | Swaps | layout | "Keep enough identifying detail to distinguish variants." | https://screensdesign.com/articles/workout-app-exercise-substitution-ux/ | 2026-12-29
-- R-39 | Content and licences | product | "shows a list of open source libraries used in your app" | https://developers.google.com/android/guides/opensource | 2026-12-29
+- R-39 | Content and licences | product | "a list of open source libraries that are compiled into your app" | https://developers.google.com/android/guides/opensource | 2026-12-29
 - R-40 | Content and licences | layout | "publishing a web page with attribution information" | https://wiki.creativecommons.org/Best_practices_for_attribution | 2026-12-29
 - R-41 | Files | standard | "structured, commonly used and machine-readable format" | https://www.legislation.gov.uk/eur/2016/679/article/20/adopted | 2026-12-29
 - R-42 | Files | layout | "your users should have a chance to fix them before the data gets uploaded" | https://www.smashingmagazine.com/2020/12/designing-attractive-usable-data-importer-app/ | 2026-12-29

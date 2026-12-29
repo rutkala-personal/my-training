@@ -19,3 +19,5 @@ The step "research" was closed although it was not finished. A check against `LI
 - `state.json` names no list of standard elements for this type of product.
 
 So research and every step after it are open in `state.json`. Their files stay where they are, because the assembly line reads them; the check `gates` is red until the steps are closed again, one after the other. The 21 tasks already on main stay. No paid round starts before that.
+
+The red of `gates` has a second reason: the framework's program calls every later file a fault while an earlier step is open (`src/gates/steps.ts`). The lab confirmed this as its fault and repairs it. No file is deleted and no step is closed to get a green check.
