@@ -15,7 +15,7 @@ Questions 6 to 8 were answered through a message of another assistant (Muse) tha
 The step "research" was closed although it was not finished. A check against `LIFECYCLE.md` found:
 - 30 of 52 topics have no source: 18 said "still to be researched", 12 said that v1 stays as it is, which is no research. Today, Guide and Account have no source at all.
 - No second session tried to disprove the findings.
-- Not one of the links could be opened by the script.
+- The script that opens every link had never been run where it can reach them. On GitHub it opened 15 of 22, and in one of these it did not find the quoted words (R-4).
 - `state.json` names no list of standard elements for this type of product.
 
 So research and every step after it are open in `state.json`. Their files stay where they are, because the assembly line reads them; the check `gates` is red until the steps are closed again, one after the other. The 21 tasks already on main stay. No paid round starts before that.
