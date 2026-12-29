@@ -15,7 +15,7 @@
   "pullRequest": { "labels": [], "checks": ["check"], "workflows": ["check"] },
   "released": false,
   "oneRun": true,
-  "coder": { "model": "claude-haiku-5-5", "dollars": 15 },
+  "coder": { "model": "claude-haiku-5-5", "dollars": 2 },
   "lineEnabledAt": "2026-12-29T00:00:00Z",
   "auditedAreas": []
 }

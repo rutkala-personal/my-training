@@ -16,6 +16,6 @@ concurrency:
 jobs:
   draw:
     name: Draw
-    uses: rutkala-lab/spec-engine-template/.github/workflows/picture.yml@42e1ca45084a44b1356f48d9979d6a9537acb40b  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/picture.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
     with:
-      line-ref: 42e1ca45084a44b1356f48d9979d6a9537acb40b
+      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2

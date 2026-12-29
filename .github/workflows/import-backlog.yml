@@ -3,12 +3,18 @@ name: Import backlog
 # Makes one GitHub issue from every entry of the approved backlog (.spec-engine/changes/my-training/03_BACKLOG.json),
 # with the import program of the framework (rutkala-lab/spec-engine-template) at the version named below. It runs by
 # itself when a changed backlog reaches main (not after a merge with "skip ci"), and by hand. Issues that exist
-# already are left alone, so a run that stopped is simply started again. The issues get the label line:inbox; nothing
+# already are left alone, so a run that stopped is simply started again, and a trial with the first few entries comes
+# before the rest. The issues get the label line:inbox; nothing
 # works on them yet. Then every open issue gets GitHub's links "blocked by", as the backlog says. Written as the
 # organisation's GitHub App, because the line trusts only its own issues.
 
 on:
   workflow_dispatch:
+    inputs:
+      first:
+        description: Only the first N entries, for a trial (empty for all)
+        type: string
+        default: ""
   push:
     branches: [main]
     paths: [.spec-engine/changes/my-training/03_BACKLOG.json]
@@ -26,7 +32,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      LINE_COMMIT: 42e1ca45084a44b1356f48d9979d6a9537acb40b
+      LINE_COMMIT: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
       BACKLOG: .spec-engine/changes/my-training/03_BACKLOG.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -57,9 +63,14 @@ jobs:
           APP_TOKEN: ${{ steps.app.outputs.token }}
           APP_LOGIN: ${{ steps.app.outputs.app-slug }}[bot]
           ISSUE_TYPE: Task
+          FIRST: ${{ inputs.first }}
         run: |
           set -euo pipefail
           export LINE_ACCOUNTS="$RUNNER_TEMP/line/agents.json"
+          if [ -n "$FIRST" ]; then
+            jq --argjson n "$FIRST" '.tickets |= .[:$n]' "$BACKLOG" > "$RUNNER_TEMP/first.json"
+            BACKLOG="$RUNNER_TEMP/first.json"
+          fi
           # One round makes at most 60 issues; the pause keeps the run under GitHub's limits.
           for round in $(seq 1 10); do
             [ "$round" = 1 ] || sleep 90
