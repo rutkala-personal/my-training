@@ -27,7 +27,7 @@ test('S-CORE-009-1 openApp(page, makeV1(), "2026-12-29"): "In progress" and the 
 
 test('S-CORE-009-2 delete the plan "Upper": "Upper" is not in Plans, and is in History', async ({ page }) => {
   await open(page);
-  await tab(page, 'Plans');
+  await tab(page, /^Plans?$/); // the tab is called Plan later
   await button(page, 'Edit plan Upper').click();
   await button(page, 'Delete plan Upper').click();
   await button(page, 'Yes, delete plan').click();

@@ -1,5 +1,4 @@
 // A small catalogue for checks in the browser: all 16 groups and 35 muscles of 02_ARCH.md, a figure of squares, a few exercises, and a clip of one second.
-import { DEV } from './part.mjs';
 
 /** Group: its names, its muscles. A muscle whose name matters to a check has it here; every other is named by its id. */
 const GROUPS = {
@@ -41,12 +40,12 @@ export const exercises = [
 ];
 export const CATALOG = { exercises, muscles, groups, figure };
 
-/** Answers the three files of the catalogue; `change` replaces parts of CATALOG. With `change.failAfter`, a promise, the first answer for the figure waits for it and is a failure. */
+/** Answers the three files of the catalogue, whatever the address of the host; `change` replaces parts of CATALOG. With `change.failAfter`, a promise, the first answer for the figure waits for it and is a failure. */
 export async function serveCatalog(page, change = {}) {
   const all = { ...CATALOG, ...change };
   const files = { exercises: all.exercises, muscles: { muscles: all.muscles, groups: all.groups }, figure: all.figure };
   let { failAfter } = change;
-  await page.route(`${DEV}/catalog/*.json`, async (route) => {
+  await page.route('**/catalog/*.json', async (route) => {
     const name = route.request().url().match(/catalog\/(.+)\.json/)[1];
     if (failAfter && name === 'figure') {
       const wait = failAfter;

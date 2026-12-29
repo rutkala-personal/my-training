@@ -1,7 +1,7 @@
 // SESS-015: SessionScreen waits for the save. onSaveLog, onFinish and onInterrupt answer true, false or a promise of one of them. While a promise is open, the button that was tapped is disabled;
-// a rejected promise counts as false. All words stay as they are.
+// a rejected promise counts as false. All words stay as they are. Later issues let the screen read the store, too; it then still shows a plan that is only in its props.
 import { expect, test } from '../../shared/check.mjs';
-import { showPart } from '../../shared/part.mjs';
+import { showOldScreen } from '../../shared/screen.mjs';
 
 export const PROVES = ['client/src/session/SessionScreen.tsx'];
 const times = { createdAt: '2026-12-29T09:30:00.000Z', updatedAt: '2026-12-29T09:30:00.000Z' };
@@ -10,7 +10,7 @@ const SESSION = { id: 's', planId: 'p', status: 'in-progress', plannedFor: null,
 const DATA = { version: 1, user: { id: 'u', displayName: null, email: null, ...times }, plans: [{ id: 'p', name: 'Lower', ...times }], items: ['Squat', 'Row'].map((name, order) => ({ id: name, planId: 'p', name, order, ...numbers, ...times })), sessions: [SESSION], logs: [], notes: [] };
 /** Shows the screen; `answer` is the text of what every callback returns. */
 async function show(page, answer) {
-  await showPart(page, { SessionScreen: '/src/session/SessionScreen.tsx' }, `(() => {
+  await showOldScreen(page, { SessionScreen: '/src/session/SessionScreen.tsx' }, `(() => {
     window.calls = [];
     const say = (name) => (...args) => { window.calls.push(name); return ${answer}; };
     return h(SessionScreen, { data: ${JSON.stringify(DATA)}, session: ${JSON.stringify(SESSION)}, onSaveLog: say('log'), onFinish: say('finish'), onInterrupt: say('interrupt'), onBack() {} });

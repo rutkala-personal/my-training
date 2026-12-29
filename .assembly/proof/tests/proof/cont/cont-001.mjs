@@ -1,5 +1,5 @@
 // CONT-001: scripts/content/check-sources.ts reads content/sources.json of the folder it is started in and prints to the standard output.
-// Each entry has the fields id, name, address, version, licence, licenceAddress, credit, taken: texts that are not empty.
+// Each entry has the fields id, name, address, version, licence, licenceAddress, credit, taken: texts that are not empty. Its field files, what the scripts take from there, is not looked at.
 // Every fault is one line, "<id>: <field> is missing" (an entry without an id is called "entry <number from 1>"), or
 // "<id>: licence <licence> is not allowed", or "<id>: stands twice"; then code 1. Else "<n> sources", code 0.
 import { spawnSync } from 'node:child_process';

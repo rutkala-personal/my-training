@@ -2,7 +2,7 @@
 // names in English; aliases may be missing. pairs is a list of [exercise id, entry id]; left out, it is the content of content/matches.json.
 // Order: a pair, then the same id, then the same folded name, then any name of the one equal to any name of the other. The first of these
 // steps that finds something decides: one entry is the answer, two or more give null. A pair whose entry is not in the list throws an error
-// that names both ids. Folded: small letters, accents and signs away (a sign parts words), words sorted, plural stays.
+// that names both ids. A pair [exercise id, null] means that no entry fits, whatever the names say: null. Folded: small letters, accents and signs away (a sign parts words), words sorted, plural stays.
 import { expect, test } from '../../shared/check.mjs';
 
 export const PROVES = ['scripts/content/match.ts', 'content/matches.json'];
@@ -27,6 +27,7 @@ test('S-CONT-005-1 the same id, other names and pairs set by hand', async () => 
   expect(match(e('row', 'Seated Row'), list, [['row', 'c']])).toBe(list[2]);
   expect(match(e('x', 'Pendlay Row', 'Barbell Row'), list, []), 'the main name decides before other names').toBe(list[2]);
   expect(() => match(e('row', 'Seated Row'), list, [['row', 'gone']])).toThrow(/row.*gone/);
+  expect(match(e('row', 'Seated Row'), list, [['row', null]])).toBe(null);
 });
 
 test('S-CONT-005-2 "Row" fits two entries: null', async () => {

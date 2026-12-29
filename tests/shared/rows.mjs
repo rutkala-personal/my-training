@@ -10,7 +10,7 @@ export const planItem = (id, name, exerciseId, more = {}) => ({
   group: null, roundRestSec: null, rule: null, archivedAt: null, ...times, ...more,
 });
 export const session = (id, day, more = {}) => ({
-  id, planId: 'plan-a', status: 'completed', plannedFor: null, startedAt: `${day}T09:00:00.000Z`, finishedAt: `${day}T10:00:00.000Z`, ...times, cycleId: null, placeId: null, restEndsAt: null, planCopy: null, ownItems: null, ...more,
+  id, planId: 'plan-a', status: 'finished', plannedFor: null, startedAt: `${day}T09:00:00.000Z`, finishedAt: `${day}T10:00:00.000Z`, ...times, cycleId: null, placeId: null, restEndsAt: null, planCopy: null, ownItems: null, ...more,
 });
 /** One set done, 8 × 80 kg. */
 export const setRecord = (id, day, exerciseId, more = {}) => ({
