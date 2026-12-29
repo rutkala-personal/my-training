@@ -2479,11 +2479,11 @@
    "target_files": [
     "vite.config.ts",
     "client/src/core/offline.ts",
-    "tests/proof/core/core-037.mjs"
+    "tests/proof/core/core-037.e2e.mjs"
    ],
    "new_files": [
     "client/src/core/offline.ts",
-    "tests/proof/core/core-037.mjs"
+    "tests/proof/core/core-037.e2e.mjs"
    ],
    "started_by": [
     "CORE-038"
@@ -2605,10 +2605,10 @@
    ],
    "target_files": [
     "vite.config.ts",
-    "tests/proof/core/core-053.mjs"
+    "tests/proof/core/core-053.e2e.mjs"
    ],
    "new_files": [
-    "tests/proof/core/core-053.mjs"
+    "tests/proof/core/core-053.e2e.mjs"
    ],
    "started_by": [],
    "remove": [],
@@ -2663,11 +2663,11 @@
    ],
    "target_files": [
     "client/src/core/clips.ts",
-    "tests/proof/core/core-049.mjs"
+    "tests/proof/core/core-049.e2e.mjs"
    ],
    "new_files": [
     "client/src/core/clips.ts",
-    "tests/proof/core/core-049.mjs"
+    "tests/proof/core/core-049.e2e.mjs"
    ],
    "started_by": [
     "FILE-009"
@@ -3292,7 +3292,8 @@
     "content/muscles.json",
     "content/sources.json",
     "scripts/content/fetch-base.ts",
-    "client/src/core/catalog-types.ts"
+    "client/src/core/catalog-types.ts",
+    "content/matches.json"
    ],
    "uses": [
     "tool: node",
@@ -5640,7 +5641,8 @@
    "depends_on": [
     "CORE-051",
     "CORE-029",
-    "CORE-024"
+    "CORE-024",
+    "FILE-001"
    ],
    "target_files": [
     "client/src/files/RescueScreen.tsx",
@@ -5658,7 +5660,8 @@
    "read": [
     "client/src/core/db/store.tsx",
     "client/src/core/storage.ts",
-    "client/src/i18n/words.ts"
+    "client/src/i18n/words.ts",
+    "client/src/files/export.ts"
    ],
    "uses": [
     "package: react"
@@ -6134,7 +6137,15 @@
    "depends_on": [
     "CORE-029",
     "CORE-031",
-    "CORE-027"
+    "CORE-027",
+    "CORE-032",
+    "ATLAS-003",
+    "BODY-009",
+    "ATLAS-013",
+    "ATLAS-005",
+    "ATLAS-016",
+    "FILE-004",
+    "PLAN-018"
    ],
    "target_files": [
     "client/src/guide/text.ts",
@@ -6156,7 +6167,16 @@
     "client/src/guide/GuideOverlay.tsx",
     "client/src/i18n/words.ts",
     "client/src/i18n/text.tsx",
-    "client/src/core/route.tsx"
+    "client/src/core/route.tsx",
+    "client/src/atlas/AtlasScreen.tsx",
+    "client/src/body/MuscleScreen.tsx",
+    "client/src/atlas/LinkScreen.tsx",
+    "client/src/atlas/PlacesScreen.tsx",
+    "client/src/atlas/OwnExerciseScreen.tsx",
+    "client/src/files/FilesPanel.tsx",
+    "client/src/i18n/LanguageSwitch.tsx",
+    "client/src/plans/PlansScreen.tsx",
+    "client/src/today/TodayScreen.tsx"
    ],
    "uses": [
     "package: react"
