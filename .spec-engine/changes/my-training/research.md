@@ -5,8 +5,8 @@
 - R-3 | Analysis | practice | "The relative evidence for the ‘fractional’ quantification method was strongest" | https://sportrxiv.org/index.php/server/preprint/view/460 | 2026-12-29
 - R-4 | Exercise atlas | practice | "the limited evidence validating the amplitude of surface electromyograms" | https://link.springer.com/article/10.1007/s40279-021-01619-2 | 2026-12-29
 - R-5 | Body map | standard | "at least 24 by 24 CSS pixels" | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html | 2026-12-29
-- R-6 | Foundation | standard | "all data pertaining to the health status of a data subject" | https://gdpr-info.eu/recitals/no-35/ | 2026-12-29
-- R-7 | Content and licences | practice | "Do not assume they are public domain" | https://github.com/yuhonas/free-exercise-db | 2026-12-29
+- R-6 | Foundation | standard | "in the course of a purely personal or household activity" | https://gdpr-info.eu/recitals/no-18/ | 2026-12-29
+- R-7 | Content and licences | practice | "Do not assume they are public domain" | https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md | 2026-12-29
 - R-8 | Content and licences | standard | "use them anywhere, with credit to Peak Health" | https://github.com/erikpr1994/open-exercise-db | 2026-12-29
 - R-9 | Exercise atlas | layout | "Every exercise has a looping 3D clip that colours the working muscles" | https://github.com/erikpr1994/open-exercise-db | 2026-12-29
 - R-10 | Plan | product | "for you to complete at any time" | https://help.hevyapp.com/hc/en-us/articles/34953606698903-Build-a-Workout-Program-Create-Organize-Routines | 2026-12-29
@@ -14,45 +14,48 @@
 - R-12 | Plan | standard | "≥10 sets/week (dose-response)" | https://www.acsm.org/wp-content/uploads/2026/03/Pronouncement-ppt-deck_resistance-training-ps.pdf | 2026-12-29
 - R-13 | Sets and progression | product | "Warm-up sets are lighter-weight sets used to prepare the body for heavy sets." | https://help.hevyapp.com/hc/en-us/articles/34896293707927-Set-Types-in-Hevy-Explained-Drop-Sets-Warm-Up-Sets-and-More | 2026-12-29
 - R-14 | Sets and progression | layout | "This allows you to input two values––for example, 6 to 8." | https://www.hevyapp.com/features/exercise-programming-options/ | 2026-12-29
-- R-15 | Analysis | standard | "The accuracy of these predictions appears to be enhanced if fewer than 10 RTF are used." | https://www.unm.edu/~rrobergs/478PredictionAccuracy.pdf | 2026-12-29
+- R-15 | Analysis | practice | "fewer than 10 RTF were used" | https://pubmed.ncbi.nlm.nih.gov/18714230/ | 2026-12-29
 - R-16 | Session and log | product | "mark sets as completed to start the automatic rest timer" | https://www.hevyapp.com/features/track-workouts/ | 2026-12-29
 - R-17 | Swaps | product | "replace any exercise in a Boostcamp program, for one workout or for every future week" | https://www.boostcamp.app/features/swap-exercises | 2026-12-29
 - R-18 | Swaps | practice | "The new exercise keeps the program's prescription." | https://www.boostcamp.app/features/swap-exercises | 2026-12-29
-- R-19 | Swaps | standard | "Excessive and random variation may lead to redundant stimuli, compromising muscular gains." | https://newbaselineclimbing.com/does-varying-resistance-exercises-promote-superior-muscle-hypertrophy-and-strength-gains-a-systematic-review/ | 2026-12-29
+- R-19 | Swaps | practice | "random variation may compromise muscular gains" | https://pubmed.ncbi.nlm.nih.gov/35438660/ | 2026-12-29
 - R-20 | Files | product | "Hevy will automatically create a custom exercise on your account" | https://help.hevyapp.com/hc/en-us/articles/35687878672663-Tutorial-Log-Previous-Workouts-and-Import-CSV | 2026-12-29
 - R-21 | Files | practice | "Browsers can store up to 5 MiB of local storage" | https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria | 2026-12-29
 - R-22 | Sets and progression | practice | "Training intensity could remain high during the deload" | https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/ | 2026-12-29
 - R-23 | Foundation | product | "Works fully offline." | https://play.google.com/store/apps/details?id=com.lockset.app | 2026-12-29
-- R-24 | Foundation | practice | "Unit tests can be very helpful here" | https://web.dev/articles/indexeddb-best-practices | 2026-12-29
+- R-24 | Foundation | practice | "a database structure change was requested elsewhere" | https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/versionchange_event | 2026-12-29
 - R-25 | Foundation | layout | "Do not use flags or country codes to indicate languages." | https://designsystem.digital.gov/patterns/select-a-language/two-languages/ | 2026-12-29
 - R-26 | Exercise atlas | standard | "Approved and adopted by the IFAA General Assembly, 2020" | https://fipat.library.dal.ca/ta2/ | 2026-12-29
-- R-27 | Body map | practice | "give the high value a dark color and the low value a bright color" | https://www.datawrapper.de/blog/how-to-choose-a-color-palette-for-choropleth-maps | 2026-12-29
-- R-28 | Body map | layout | "Tap on a muscle you want to work on" | https://apps.apple.com/us/app/imuscle-2/id430559374 | 2026-12-29
+- R-27 | Body map | practice | "Colors that are very dark on the white background will be very bright" | https://www.datawrapper.de/dark-mode | 2026-12-29
+- R-28 | Body map | layout | "Tap on a muscle you want to work on" | https://apps.apple.com/us/app/id430559374 | 2026-12-29
 - R-29 | Plan | layout | "You can only move a workout within the same week, or one week forward or one week backward." | https://intercom.help/runna/en/articles/10137793-how-to-use-and-manage-your-training-calendar | 2026-12-29
 - R-30 | Plan | standard | "All functionality that uses a dragging movement for operation" | https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/ | 2026-12-29
-- R-31 | Sets and progression | standard | "2-10% increase in load be applied" | https://pubmed.ncbi.nlm.nih.gov/19204579/ | 2026-12-29
+- R-31 | Sets and progression | standard | "progression is not necessary to achieve beneficial outcomes" | https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823 | 2026-12-29
 - R-32 | Session and log | practice | "did not detect appreciable differences in hypertrophy when resting >90 s between sets" | https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full | 2026-12-29
-- R-33 | Session and log | practice | "A recipe app that keeps the screen on while you bake a cake" | https://developer.chrome.com/docs/capabilities/web-apis/wake-lock | 2026-12-29
+- R-33 | Session and log | practice | "prevent devices from dimming or locking the screen" | https://developer.mozilla.org/docs/Web/API/Screen_Wake_Lock_API | 2026-12-29
 - R-34 | Session and log | standard | "status messages can be programmatically determined through role or properties" | https://www.w3.org/WAI/WCAG21/Understanding/status-messages | 2026-12-29
 - R-35 | Session and log | layout | "it only takes one tap on a set circle" | https://support.stronglifts.com/article/23-sets-reps | 2026-12-29
 - R-36 | Analysis | product | "sets per muscle group per week, month, or year" | https://www.hevyapp.com/features/sets-per-muscle-group-per-week/ | 2026-12-29
 - R-37 | Analysis | layout | "is included in the form of a mark (usually a short line) rather than another bar" | https://www.perceptualedge.com/blog/?p=217 | 2026-12-29
-- R-38 | Swaps | layout | "Keep enough identifying detail to distinguish variants." | https://screensdesign.com/articles/workout-app-exercise-substitution-ux/ | 2026-12-29
-- R-39 | Content and licences | product | "a list of open source libraries that are compiled into your app" | https://developers.google.com/android/guides/opensource | 2026-12-29
+- R-38 | Swaps | layout | "recommend a list of alternative exercises" | https://support.stronglifts.com/article/128-replace-exercises | 2026-12-29
+- R-39 | Content and licences | product | "The output is a oss-licenses.json file" | https://www.npmjs.com/package/rollup-license-plugin | 2026-12-29
 - R-40 | Content and licences | layout | "publishing a web page with attribution information" | https://wiki.creativecommons.org/Best_practices_for_attribution | 2026-12-29
-- R-41 | Files | standard | "structured, commonly used and machine-readable format" | https://www.legislation.gov.uk/eur/2016/679/article/20/adopted | 2026-12-29
+- R-41 | Files | standard | "lightweight, text-based, language-independent data interchange format" | https://rfc-editor.org/rfc/rfc8259.html | 2026-12-29
 - R-42 | Files | layout | "your users should have a chance to fix them before the data gets uploaded" | https://www.smashingmagazine.com/2020/12/designing-attractive-usable-data-importer-app/ | 2026-12-29
 - R-43 | Files | practice | "Use a confirmation dialog before committing to actions with serious consequences" | https://www.nngroup.com/articles/confirmation-dialog/ | 2026-12-29
-- R-44 | Files | practice | "whether the website is opened as a Home Screen Web App" | https://webkit.org/blog/14403/updates-to-storage-policy/ | 2026-12-29
+- R-44 | Files | practice | "have their own counter of days of use" | https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/ | 2026-12-29
 - R-45 | Today | product | "they will show up in a widget on your start page" | https://help.strengthlog.com/?p=833 | 2026-12-29
 - R-46 | Today | practice | "Having more than 1 reduces their impact" | https://service-manual.nhs.uk/design-system/components/buttons | 2026-12-29
-- R-47 | Today | standard | "the dialogue should make it clear what the user should do next" | https://userfocus.co.uk/resources/iso9241/part110.html | 2026-12-29
+- R-47 | Today | standard | "principles for interaction between a user and a system" | https://www.iso.org/standard/75258.html?browse=ics | 2026-12-29
 - R-48 | Today | layout | "Use only 1 primary button on a page." | https://service-manual.nhs.uk/design-system/components/buttons | 2026-12-29
-- R-49 | Guide | product | "How Fitbod Creates Your Workout" | https://help.fitbod.me/hc/en-us/sections/360001078993-How-Fitbod-Works | 2026-12-29
+- R-49 | Guide | product | "Fitbod selects exercises based on your fitness goal" | https://help.fitbod.me/hc/en-us/articles/360004429814 | 2026-12-29
 - R-50 | Guide | practice | "Reactive help is provided in response to the user encountering a problem." | https://www.nngroup.com/articles/help-and-documentation/ | 2026-12-29
-- R-51 | Guide | standard | "If a web page contains any of the following help mechanisms" | https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/ | 2026-12-29
+- R-51 | Guide | standard | "they occur in the same relative order to other page content" | https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/ | 2026-12-29
 - R-52 | Guide | layout | "Chunk content, create a clear visual hierarchy, highlight keywords, and use bulleted or numbered lists." | https://www.nngroup.com/articles/help-and-documentation/ | 2026-12-29
 - R-53 | Account | product | "No LockSet account, ever" | https://play.google.com/store/apps/details?id=com.lockset.app | 2026-12-29
 - R-54 | Account | practice | "Login walls require a significant interaction cost" | https://www.nngroup.com/articles/login-walls/ | 2026-12-29
-- R-55 | Account | standard | "is not required for any step in an authentication process" | https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/ | 2026-12-29
+- R-55 | Account | standard | "A mechanism is available to assist the user in completing the cognitive function test" | https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication.html | 2026-12-29
 - R-56 | Account | layout | "The button must always include the standard color for the Google" | https://developers.google.com/identity/branding-guidelines | 2026-12-29
+- R-57 | Analysis | standard | "≥10 sets/muscle group/wk" | https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823 | 2026-12-29
+- R-58 | Swaps | standard | "insufficient data to determine if strength was affected by" | https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823 | 2026-12-29
+- R-59 | Analysis | practice | "prediction accuracy degrades at higher repetition ranges" | https://arxiv.org/pdf/2603.17495v1.pdf | 2026-12-29
