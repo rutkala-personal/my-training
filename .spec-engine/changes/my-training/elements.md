@@ -1,6 +1,6 @@
-- CORE-01 | does not apply | nothing is behind a sign-in; one user, data only on the phone (Q5)
-- CORE-02 | does not apply | nothing is behind a sign-in
-- CORE-03 | does not apply | nothing is behind a sign-in
+- CORE-01 | ACC-02
+- CORE-02 | ACC-02
+- CORE-03 | ACC-02
 - CORE-04 | SEC-02, FIL-02
 - CORE-05 | SEC-01
 - CORE-06 | does not apply | the product uses no secret key; the Google client ID is public and typed in by the user
@@ -8,7 +8,7 @@
 - CORE-08 | LIC-01, SEC-03
 - CORE-09 | SEC-03
 - CORE-10 | does not apply | one user, who is also the owner
-- CORE-11 | does not apply | nothing is behind a sign-in
+- CORE-11 | ACC-02
 - CORE-12 | does not apply | the owner keeps data only about themselves, on their own phone
 - CORE-13 | SES-09, FIL-06
 - CORE-14 | FIL-01, FIL-06

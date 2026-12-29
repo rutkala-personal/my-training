@@ -44,7 +44,7 @@ Nothing is left out. The order is set at Gate 3. My proposal: release 1 holds th
 | Main lifts | Squat, deadlift, bench press, overhead press, row, pull-up |
 
 ## 10. References
-The opening of SPECIFY with the eight questions and answers, the v1 review and the research, all in this document. Q1 to Q8 name the owner's answers, R-1 to R-22 the findings listed under Supporting information.
+The opening of SPECIFY with the eight questions and answers, the v1 review and the research, all in this document. Q1 to Q8 name the owner's answers, R-1 to R-61 the findings listed under Supporting information.
 
 ## 11. External interfaces
 A phone screen used by touch, and files the user saves or opens. Optional Google sign-in stays as in v1. No other product is connected.
@@ -178,6 +178,10 @@ Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q1
 Status: new
 Source: R-5
 
+**BOD-07** Where an area of the figure stands for several muscles, or for a part of one, the page of the muscle names them. "Upper abs" and "lower abs" are called areas of one muscle.
+Status: new
+Source: R-60, R-61
+
 ### Module: Plan
 
 #### Feature: Blocks and cycles
@@ -193,9 +197,9 @@ Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 Status: new
 Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 
-**PLN-04** A cycle can be marked as a deload. It starts with half the sets and the same load, and both can be changed.
+**PLN-04** A cycle can be marked as a deload. It starts with half the sets and the same load, and both can be changed. Half is our start value; the sources only say that sets are lowered.
 Status: new
-Source: R-11, R-22
+Source: R-11, R-22, proposal
 
 **PLN-05** A block can be copied as the start of the next one.
 Status: new
@@ -206,9 +210,9 @@ Source: proposal
 Status: new
 Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
 
-**PLN-07** When a block aims at muscle growth, a group below 10 hard sets in 7 days is marked "low". The user can set another line for each group.
+**PLN-07** When a block aims at muscle growth, a group below 10 hard sets in 7 days is marked "low". The user can set another line for each group. A deload gets no "low" marks, because fewer sets are its purpose.
 Status: new
-Source: R-12, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
+Source: R-12, R-3, proposal, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#Q3
 
 **PLN-08** A group planned more than half above the user's own average of the last four weeks is marked "more than usual". The app does not say "too much".
 Status: new
@@ -283,6 +287,10 @@ Source: existing client/src/App.tsx
 Status: change
 Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 
+**SES-10** The screen stays on while a session runs, where the phone allows it. It may go dark again when the session is interrupted or finished.
+Status: new
+Source: R-33
+
 #### Feature: What the log keeps
 **SES-06** Each set is recorded on its own: kind, reps or seconds, load, reps in reserve, and time.
 Status: change
@@ -327,7 +335,7 @@ Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 #### Feature: Strength over time
 **ANA-06** An estimated one-rep maximum is given only from sets of 10 reps or fewer. It is always called an estimate and names its formula.
 Status: new
-Source: R-15
+Source: R-15, R-59
 
 **ANA-07** Records are kept for each exercise: heaviest load, most reps at a load, best estimate.
 Status: new
@@ -363,7 +371,7 @@ Source: R-18
 
 **SWP-05** The app shows when an exercise was last replaced. It gives no warning.
 Status: new
-Source: R-19
+Source: R-19, R-58, proposal
 
 **SWP-06** When an exercise has not improved in four sessions, the app may propose a swap. The user accepts or refuses.
 Status: new
@@ -427,6 +435,14 @@ Source: R-21
 Status: new
 Source: proposal
 
+**FIL-07** Before the first export, and beside the date of the last one, the app says that clearing the browser's data or losing the phone deletes everything that was not exported.
+Status: new
+Source: R-21, R-44
+
+**FIL-08** With the app open in two windows, no entry of one overwrites an entry of the other. An upgrade of the stored data waits until the other window is closed, and says so.
+Status: new
+Source: R-24
+
 ### Module: Guide
 
 #### Feature: Help
@@ -445,6 +461,10 @@ Source: proposal
 Status: built
 Source: existing client/src/core/AccountCard.tsx
 
+**ACC-02** Only the owner can open the address of the app. When that sign-in has ended, the app on the phone keeps working without it and shows "Sign in to update". The host records every sign-in, allowed or refused.
+Status: new
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSFUbRm6u5HKKarYQcR4h56o
+
 ## 13. Usability requirements
 **USE-01** A set done as planned is recorded with one tap, one-handed, without scrolling to it.
 Status: new
@@ -452,11 +472,19 @@ Source: proposal
 
 **USE-02** The app meets WCAG 2.2 level AA. Page zoom works. Load is never shown by colour alone: number or label stands beside it.
 Status: new
-Source: R-5
+Source: R-5, R-30, R-34, R-51, R-55
 
 **USE-03** Every new screen has its loading, empty and error state, each saying what to do.
 Status: change
 Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
+
+**USE-04** The app explains in a few words how to put it on the home screen of an iPhone and of an Android phone, as long as it runs in an ordinary browser tab.
+Status: new
+Source: R-44, proposal
+
+**USE-05** The app says when a new version waits. It starts at the next opening and never in the middle of a session.
+Status: new
+Source: proposal
 
 ## 14. Performance requirements
 **PER-01** On Radek's phone the app opens to Today within 2 seconds, without a connection.
