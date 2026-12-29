@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: rutkala-lab/spec-engine-template
-          ref: b4b883e794352c478d17b9c2214973c485f41729  # version of the line
+          ref: 41289e7c6add568531c2ae8439bf912165ac8222  # step check of the framework, newer than the line
           persist-credentials: false
           path: framework
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
