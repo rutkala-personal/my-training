@@ -141,3 +141,6 @@ The table above speaks of the findings as they stood when they were read. Change
 - The rest stays. R-2 is an example that this product does not follow (BOD-04).
 
 The notes on the specification are answered in `comparison.md`; those on the draft list were worked into the list.
+
+## Opened by hand
+The script reports two kinds of trouble. It cannot open 15 pages (refused, not found, or a PDF). And it does not find the words on any page of PubMed or PubMed Central (R-11, R-15, R-19, R-22, R-31, R-57, R-58). The words of those seven were seen there through a web tool on 29 December 2026; probably the script is given another page than a reader, but that was not checked. Of the 15, the second reader or the author opened each one through the same tool: R-2, R-20 in part or by sense, the others with the quoted words.

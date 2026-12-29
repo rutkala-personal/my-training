@@ -3,7 +3,7 @@
 - R-1 | Exercise atlas | product | "where a workout’s focus goes" | https://www.jefit.com/features/bodymap | 2026-12-29
 - R-2 | Body map | product | "from 0% to 100%, based on how much it was trained" | https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery | 2026-12-29
 - R-3 | Analysis | practice | "The relative evidence for the ‘fractional’ quantification method was strongest" | https://sportrxiv.org/index.php/server/preprint/view/460 | 2026-12-29
-- R-4 | Exercise atlas | practice | "the limited evidence validating the amplitude of surface electromyograms" | https://link.springer.com/article/10.1007/s40279-021-01619-2 | 2026-12-29
+- R-4 | Exercise atlas | practice | "the limited evidence validating the amplitude of surface electromyograms" | https://link.springer.com/content/pdf/10.1007/s40279-021-01619-2.pdf | 2026-12-29
 - R-5 | Body map | standard | "at least 24 by 24 CSS pixels" | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html | 2026-12-29
 - R-6 | Foundation | standard | "in the course of a purely personal or household activity" | https://gdpr-info.eu/recitals/no-18/ | 2026-12-29
 - R-7 | Content and licences | practice | "Do not assume they are public domain" | https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md | 2026-12-29
@@ -23,7 +23,7 @@
 - R-21 | Files | practice | "Browsers can store up to 5 MiB of local storage" | https://developer.mozilla.org/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria | 2026-12-29
 - R-22 | Sets and progression | practice | "Training intensity could remain high during the deload" | https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/ | 2026-12-29
 - R-23 | Foundation | product | "Works fully offline." | https://play.google.com/store/apps/details?id=com.lockset.app | 2026-12-29
-- R-24 | Foundation | practice | "a database structure change was requested elsewhere" | https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/versionchange_event | 2026-12-29
+- R-24 | Foundation | practice | "most probably in another window/tab on the same computer" | https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/versionchange_event | 2026-12-29
 - R-25 | Foundation | layout | "Do not use flags or country codes to indicate languages." | https://designsystem.digital.gov/patterns/select-a-language/two-languages/ | 2026-12-29
 - R-26 | Exercise atlas | standard | "Approved and adopted by the IFAA General Assembly, 2020" | https://fipat.library.dal.ca/ta2/ | 2026-12-29
 - R-27 | Body map | practice | "Colors that are very dark on the white background will be very bright" | https://www.datawrapper.de/dark-mode | 2026-12-29
