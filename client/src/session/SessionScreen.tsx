@@ -37,6 +37,18 @@ export interface LogValues {
 
 type Draft = Record<NumericField, string>;
 
+/** A save answer: true or false now, or a promise of one of them later. */
+type SaveOutcome = boolean | Promise<boolean>;
+
+/** Settles a save answer to true or false; a rejected promise counts as false. */
+async function settle(outcome: SaveOutcome): Promise<boolean> {
+  try {
+    return await outcome;
+  } catch {
+    return false;
+  }
+}
+
 function draftFrom(values: LogValues): Draft {
   const text = (value: number | null) => (value === null ? "" : String(value));
   return {
@@ -218,12 +230,13 @@ function EndSessionControls({
 }: {
   loggedCount: number;
   totalCount: number;
-  /** Returns false when the on-phone save failed; nothing has ended. */
-  onFinish: () => boolean;
-  onInterrupt: () => boolean;
+  /** Answers false when the on-phone save failed; nothing has ended. */
+  onFinish: () => SaveOutcome;
+  onInterrupt: () => SaveOutcome;
 }) {
   const [confirming, setConfirming] = useState<"finish" | "interrupt" | null>(null);
   const [endFailed, setEndFailed] = useState(false);
+  const [pending, setPending] = useState(false);
   const unlogged = totalCount - loggedCount;
 
   if (confirming === null) {
@@ -258,6 +271,15 @@ function EndSessionControls({
   }
 
   const finishing = confirming === "finish";
+
+  /** Runs the confirmed end once; the button stays off until the answer comes. */
+  const confirmEnd = async () => {
+    if (pending) return;
+    setPending(true);
+    const ended = await settle(finishing ? onFinish() : onInterrupt());
+    setPending(false);
+    setEndFailed(!ended);
+  };
   return (
     <div
       role="alertdialog"
@@ -281,8 +303,9 @@ function EndSessionControls({
         <button
           type="button"
           aria-label={finishing ? "Yes, finish session" : "Yes, interrupt session"}
-          onClick={() => setEndFailed(!(finishing ? onFinish() : onInterrupt()))}
-          className="min-h-12 flex-1 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)]"
+          onClick={confirmEnd}
+          disabled={pending}
+          className="min-h-12 flex-1 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)] disabled:opacity-50"
         >
           {finishing ? "Yes, finish session" : "Yes, interrupt session"}
         </button>
@@ -312,11 +335,11 @@ export function SessionScreen({
 }: {
   data: TrainingData;
   session: Session;
-  /** Returns false when the on-phone save failed; the draft stays put. */
-  onSaveLog: (itemId: string, values: LogValues) => boolean;
+  /** Answers false when the on-phone save failed; the draft stays put. */
+  onSaveLog: (itemId: string, values: LogValues) => SaveOutcome;
   /** MOD-SESSION-002: end as finished / interrupted. False = save failed. */
-  onFinish: () => boolean;
-  onInterrupt: () => boolean;
+  onFinish: () => SaveOutcome;
+  onInterrupt: () => SaveOutcome;
   onBack: () => void;
 }) {
   const items = useMemo(() => planItems(data, session.planId), [data, session.planId]);
@@ -335,6 +358,7 @@ export function SessionScreen({
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saveFailed, setSaveFailed] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
@@ -397,8 +421,9 @@ export function SessionScreen({
     setSaveFailed(false);
   };
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (saving) return;
     const nextErrors: Record<string, string> = {};
     const values = {} as LogValues;
     for (const { field, integer } of NUMERIC_FIELDS) {
@@ -411,7 +436,10 @@ export function SessionScreen({
       setSaveFailed(false);
       return;
     }
-    if (!onSaveLog(item.id, values)) {
+    setSaving(true);
+    const saved = await settle(onSaveLog(item.id, values));
+    setSaving(false);
+    if (!saved) {
       setSaveFailed(true);
       return;
     }
@@ -546,7 +574,8 @@ export function SessionScreen({
         <button
           type="submit"
           aria-label={savedLog ? `Save log for ${item.name}` : `Done, log ${item.name}`}
-          className="mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)]"
+          disabled={saving}
+          className="mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 text-base font-bold text-[var(--on-accent)] disabled:opacity-50"
         >
           <Check size={20} aria-hidden />
           {savedLog ? "Save log" : "Done — log exercise"}
