@@ -8,36 +8,6 @@
     },
     "initial": {
       "seal": "a3f22199f4fab83b29786e59f174f10ebd7f24a4adbc3134ffc70cce0917853f"
-    },
-    "research": {
-      "seal": "2cb1bd311989083524d0b944b97c9fd0bcc85e5865484e0c5fc7d01044a2653c"
-    },
-    "questions": {
-      "seal": "07d9e1f2ed4cce62f11c19512aeac72a4e818a88bf87e9f4cda245388c973a93"
-    },
-    "specification": {
-      "seal": "6055e3654535e73a9a5ef6371dbf3c34b22f361b87d27584c9a7da74f69461cb",
-      "approval": {
-        "words": "I accept the specification",
-        "link": "https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSE7j3hEaS1AZf4zWQV9Axe4",
-        "date": "2026-12-29"
-      }
-    },
-    "design": {
-      "seal": "5327608cd4347d779d21d05c9c464e62ec28b294a9cf192e8cd430b6b482b2a6",
-      "approval": {
-        "words": "Approve the design",
-        "link": "https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSQ7y9PLtH6mN9A6bSNdD34i",
-        "date": "2026-12-29"
-      }
-    },
-    "backlog": {
-      "seal": "23e1fe4ccab8851e420a4b89330c8d6e28498ddcbdacb3ece086e54a4831273e",
-      "approval": {
-        "words": "Approve the list",
-        "link": "https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSWJ3wTXhtJeXGV344CZWmur",
-        "date": "2026-12-29"
-      }
     }
   }
 }
