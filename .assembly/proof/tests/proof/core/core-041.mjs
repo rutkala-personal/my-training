@@ -3,7 +3,7 @@
 // the sign-in; status 200: "The address is open to everyone. Set up the sign-in first."; anything else: "The address does not answer with the sign-in."; both code 1. 3. npx --no-install wrangler deploy, 4. the last line "version <id>" from wrangler's
 // "Current Version ID: <id>". first: only while the address does not demand the sign-in, else "The sign-in is there already. Nothing was sent.", code 1; it runs npx --no-install wrangler deploy --assets <folder> with a folder of its own that holds only
 // index.html, a page with the title and the words "my-training". back: npx --no-install wrangler rollback --yes. When wrangler fails, its code is the code. Any other word: "use: first, release or back", code 1. The output of wrangler is shown,
-// with *** in place of the key.
+// with *** in place of the key. The host of APP_ADDRESS is my-training.<account>.workers.dev, else "APP_ADDRESS is not the address of my-training.", code 1, before anything else runs: another address could have a sign-in while this app has none.
 import { spawn } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -29,8 +29,10 @@ async function run(word, { host = 'sign-in', checks = 0, wrangler = 0, env = {} 
     const calls = join(folder, 'calls');
     writeFileSync(join(folder, 'bin/npx'), `#!/bin/sh\necho "npx $*" >> "$CALLS"\nfor a in "$@"; do last=$a; done\n[ -d "$last" ] && ls "$last" >> "$CALLS" && cat "$last/index.html" >> "$CALLS"\necho "key $CLOUDFLARE_API_TOKEN"\necho "Current Version ID: 1234-abcd"\nexit ${wrangler}\n`);
     chmodSync(join(folder, 'bin/npx'), 0o755);
+    // In this made-up product every name leads to the small server.
+    writeFileSync(join(folder, 'names.mjs'), `import dns from 'node:dns';\ndns.lookup = (_, options, done = options) => (options.all ? done(null, [{ address: '127.0.0.1', family: 4 }]) : done(null, '127.0.0.1', 4));\n`);
     writeFileSync(join(folder, 'scripts/check-all.ts'), `import { appendFileSync } from 'node:fs';\nappendFileSync(process.env.CALLS ?? '', 'check-all\\n');\nconsole.log('${checks ? 'stopped at: npm test' : '5 of 5 passed'}');\nprocess.exit(${checks});\n`);
-    const child = spawn('node', [SCRIPT, ...(word ? [word] : [])], { cwd: folder, env: { ...process.env, PATH: `${join(folder, 'bin')}:${process.env.PATH}`, CALLS: calls, APP_ADDRESS: `http://127.0.0.1:${server.address().port}`, CLOUDFLARE_API_TOKEN: KEY, ...env } });
+    const child = spawn('node', [SCRIPT, ...(word ? [word] : [])], { cwd: folder, env: { ...process.env, PATH: `${join(folder, 'bin')}:${process.env.PATH}`, CALLS: calls, APP_ADDRESS: `http://my-training.someone.workers.dev:${server.address().port}`, NODE_OPTIONS: `--import ${join(folder, 'names.mjs')}`, CLOUDFLARE_API_TOKEN: KEY, ...env } });
     let out = '';
     for (const stream of [child.stdout, child.stderr]) stream.on('data', (d) => { out += d; });
     const code = await new Promise((done) => child.on('close', done));
@@ -77,5 +79,6 @@ test('S-CORE-041-3 node scripts/release.ts back: wrangler rollback is called onc
 test('S-CORE-041-1 what is missing is named', async () => {
   expect(await run('release', { env: { CLOUDFLARE_API_TOKEN: '' } })).toMatchObject({ said: 'CLOUDFLARE_API_TOKEN is missing', code: 1, calls: [] });
   expect(await run('release', { env: { APP_ADDRESS: '' } })).toMatchObject({ said: 'APP_ADDRESS is missing', code: 1, calls: [] });
+  expect(await run('release', { env: { APP_ADDRESS: 'https://my-training-trial.someone.workers.dev' } })).toMatchObject({ said: 'APP_ADDRESS is not the address of my-training.', code: 1, calls: [] });
   expect(await run('')).toMatchObject({ said: 'use: first, release or back', code: 1, calls: [] });
 });

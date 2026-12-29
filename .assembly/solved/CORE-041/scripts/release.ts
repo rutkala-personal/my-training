@@ -20,6 +20,10 @@ const word = process.argv[2] ?? "";
 if (!["first", "release", "back"].includes(word)) stop("use: first, release or back");
 const address = fromEnvironment("APP_ADDRESS");
 const key = fromEnvironment("CLOUDFLARE_API_TOKEN");
+// Another address could demand a sign-in while this app stands open.
+if (!URL.canParse(address) || !/^my-training\.[\w-]+\.workers\.dev$/.test(new URL(address).hostname)) {
+  stop("APP_ADDRESS is not the address of my-training.");
+}
 
 /** Runs wrangler and shows what it says, without the key. */
 function wrangler(...args: string[]): string {

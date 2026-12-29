@@ -34,7 +34,7 @@ const offline = VitePWA({
     globIgnores: ["clips/**"],
     maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
     navigateFallback: "/index.html",
-    navigateFallbackDenylist: [/[?&]signin/], // this address has to reach the host, which shows the sign-in
+    navigateFallbackDenylist: [/[?&]signin/, /^\/cdn-cgi\//], // these have to reach the host: it shows the sign-in and takes its answer
   },
 });
 

@@ -34,7 +34,8 @@ const offline = VitePWA({
     globIgnores: ["clips/**"],
     maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
     navigateFallback: "/index.html",
-    navigateFallbackDenylist: [/[?&]signin/], // this address has to reach the host, which shows the sign-in
+    navigateFallbackDenylist: [/[?&]signin/, /^\/cdn-cgi\//], // these have to reach the host: it shows the sign-in and takes its answer
+    clientsClaim: true, // from the first visit on, or no clip plays on an iPhone before the second
     runtimeCaching: [
       {
         // A clip that lies in the phone's store "clips" plays from there, also in parts, as an iPhone asks for it.
@@ -43,7 +44,28 @@ const offline = VitePWA({
         options: {
           cacheName: "clips",
           rangeRequests: true,
-          plugins: [{ cacheWillUpdate: async () => null }], // any other clip is played and not kept
+          plugins: [
+            {
+              cacheWillUpdate: async () => null, // any other clip is played and not kept
+              // The host always sends the whole file, and an iPhone plays a video only in the parts it asks for.
+              handlerWillRespond: async ({ request, response }) => {
+                const part = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get("range") ?? "");
+                if (!part || response.status !== 200) return response;
+                const file = await response.blob();
+                const start = Number(part[1]);
+                const end = Math.min(part[2] ? Number(part[2]) : file.size - 1, file.size - 1);
+                if (start > end) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${file.size}` } });
+                return new Response(file.slice(start, end + 1), {
+                  status: 206,
+                  headers: {
+                    "Content-Type": response.headers.get("content-type") ?? "video/mp4",
+                    "Content-Length": String(end - start + 1),
+                    "Content-Range": `bytes ${start}-${end}/${file.size}`,
+                  },
+                });
+              },
+            },
+          ],
         },
       },
     ],

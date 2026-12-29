@@ -8,18 +8,20 @@ Release commands read two things from the environment: `APP_ADDRESS`, the addres
 
 The app must never stand open to everyone, so an almost empty page goes first.
 
-1. Send the page that holds only the name of the app:
+1. In `.assembly/config.json` take out the line `"released": false`. It told the assembly line that nobody has the app yet. No round starts from now on until step 7 is done.
+2. Send the page that holds only the name of the app:
    ```sh
    node scripts/release.ts first
    ```
-2. In the Cloudflare dashboard open **Workers & Pages**, choose `my-training` and turn on [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) for it, production and previews. Zero Trust has to be on in the account.
-3. Let in one e-mail address only, your own, and set the sign-in to last one month.
-4. Open the address in a private window. The sign-in page has to come, not the page with the name.
-5. Send the app:
+3. In the Cloudflare dashboard open **Workers & Pages**, choose `my-training` and turn on [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) for it, production and previews. Zero Trust has to be on in the account.
+4. Let in one e-mail address only, your own, and set the sign-in to last one month.
+5. Open the address in a private window. The sign-in page has to come, not the page with the name.
+6. Send the app:
    ```sh
    node scripts/release.ts release
    ```
    The script stops while the address is open to everyone.
+7. Send it a second time, go back once as in the chapter "Go back", and send it again. Write the day and the link to the run that shows it into `undoTried` in `.assembly/config.json`.
 
 ## Release
 
@@ -46,6 +48,8 @@ The app must never stand open to everyone, so an almost empty page goes first.
    ```
 2. Open the app on the phone twice and look at the last session.
 3. If the app says that the data comes from a newer version, nothing is lost. Save the raw data as a file, and release a repaired newer version. An older one cannot read that data.
+
+Never go back from the very first release: the version before it is the empty page, and the phone would keep the faulty app. Release a repaired version instead.
 
 Going back changes the program only. The training data on the phone stays as it is.
 
