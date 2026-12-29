@@ -1,14 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "Preserve",
     "moduleDetection": "force",
     "moduleResolution": "bundler",
-    "allowJs": true,
+    "jsx": "react-jsx",
+    "types": ["react", "react-dom"],
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "strict": true,
-    "noImplicitAny": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
@@ -18,7 +19,10 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "incremental": true,
-    "tsBuildInfoFile": "./.tsbuildinfo"
-  }
+    "paths": {
+      "@hatch/space-sdk/client": ["./client/src/ui/platform.tsx"],
+      "@tanstack/react-query": ["./client/src/ui/platform.tsx"]
+    }
+  },
+  "include": ["client/src"]
 }
