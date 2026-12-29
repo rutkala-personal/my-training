@@ -20,4 +20,7 @@ The step "research" was closed although it was not finished. A check against `LI
 
 So research and every step after it are open in `state.json`. Their files stay where they are, because the assembly line reads them. The 21 tasks already on main stay. No paid round starts before that.
 
-Until the evening of 29 December `gates` had a second reason to be red: the framework's program called every later file a fault while an earlier step was open. The lab repaired it (commit 41289e7, used since PR 282). Later files may now stay as they are on main; a changed one is refused while an earlier step is open.
+Until the evening of 29 December `gates` had a second reason to be red: the framework's program called every later file a fault while an earlier step was open. The lab repaired it (commit 41289e7, used since PR 282; now 771362d). Later files may now stay as they are on main; a changed one is refused while an earlier step is open.
+
+## Research closed again on 29 December 2026
+All 52 topics have a source, a second session tried to disprove the findings (`second-reading.md`), the link check has run (`quotes-report.md`), and the lab's list of standard elements for this type of product exists (set `offline-app`). The specification and every later step stay open; the owner's old approvals do not count for a changed text.

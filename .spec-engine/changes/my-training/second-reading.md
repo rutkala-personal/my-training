@@ -143,4 +143,4 @@ The table above speaks of the findings as they stood when they were read. Change
 The notes on the specification are answered in `comparison.md`; those on the draft list were worked into the list.
 
 ## Opened by hand
-The last run of the script (29 December 2026) left two kinds of trouble. It could not open 15 pages: refused, not found, or a PDF. On 4 pages it did not find the words: R-4, R-15, R-19, R-56. The words of those four were seen there through a web tool the same day. The pages of PubMed Central (R-11, R-22, R-31, R-57, R-58) failed in one run and passed in the next without a change, so a single run does not settle it; why was not looked into. The 15 pages were opened through the same web tool: R-2 and R-20 in part or by sense, the others with the quoted words.
+See `quotes-report.md`.

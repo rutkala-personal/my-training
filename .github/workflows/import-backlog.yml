@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      LINE_COMMIT: 41289e7c6add568531c2ae8439bf912165ac8222  # import and step check; the line itself stays on the commit in line.yml
+      LINE_COMMIT: 771362d8be3e8f413b24726695fbba18ee872f2b  # import and step check; the line itself stays on the commit in line.yml
       BACKLOG: .spec-engine/changes/my-training/03_BACKLOG.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
