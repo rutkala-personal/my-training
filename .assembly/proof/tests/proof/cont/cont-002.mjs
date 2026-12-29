@@ -1,4 +1,4 @@
-// CONT-002: scripts/content/fetch-base.ts works in the folder it is started in. It gets each entry of `base` in content/downloads.json, { file, address, sha256 }, by fetch, and compares the SHA-256 of what came. Faults, one line each, code 1, and nothing is
+// CONT-002: scripts/content/fetch-base.ts works in the folder it is started in. It gets the `files` of each source in content/sources.json but peak-health-clips, each { file, address, sha256 }, by fetch, and compares the SHA-256 of what came. Faults, one line each, code 1, and nothing is
 // written: "<file>: checksum differs", "<file>: status <number>". Else it writes to content/base/: exercises.json, byte for byte as it came. figure.json, { front, back }: the objects in front.ts and back.ts. grading.json: the list in exercise-rows.ts.
 // These three are TypeScript of others and are never run or imported, only read as text: the value stands between the first "= " and the last ";". It becomes JSON when names without quotes get them and a comma before ] or } goes; texts stay as they are.
 // names-pl.json: a list with, for each entry of movekit.json that movekit-pl.json names, { id: slug, name: { en, pl }, aliases: { en: [], pl: [] } }, in the order of movekit.json; nothing else of MoveKit is kept.
@@ -6,7 +6,7 @@
 import { expect, test } from '../../shared/check.mjs';
 import { inFolder, ours, sha } from '../../shared/content.mjs';
 
-export const PROVES = ['scripts/content/fetch-base.ts', 'content/downloads.json'];
+export const PROVES = ['scripts/content/fetch-base.ts'];
 const view = (name, d) => `import type { BodyMap } from "./core.js";\n\n/** Artwork: see ARTWORK.md. */\nexport const ${name}: BodyMap = {\n  view: "${name}", layer: "muscles", width: 400.3, height: 1000,\n  outline: "M1 2c.5 0, .8 .4 1.3 .4z",\n  regions: [\n    { id: "soleus", d: "${d}" },\n    { id: "head", d: "M3 3z" },\n  ],\n};\n`;
 const kit = { slug: 'plank', name: 'Front Plank', aliases: ['Plank'], url: 'https://movekit.com/x', poster: 'https://movekit.com/x.webp' };
 const CAME = {
@@ -18,9 +18,9 @@ const CAME = {
   'movekit-pl.json': JSON.stringify({ license: 'CC BY 4.0', exercises: { plank: { name: 'Deska', aliases: ['Podpór'], description: 'Opis.' } } }),
 };
 const at = (file) => `https://example.com/${file}`;
-const list = () => ({ base: Object.entries(CAME).map(([file, text]) => ({ file, address: at(file), sha256: sha(text) })), clips: [] });
+const list = () => [{ id: 'peak-health-clips', files: [{ file: 'clips-1.tar', address: at('clips'), sha256: '' }] }, { id: 'all', files: Object.entries(CAME).map(([file, text]) => ({ file, address: at(file), sha256: sha(text) })) }];
 const answers = (change = {}) => Object.fromEntries(Object.entries({ ...CAME, ...change }).filter(([, text]) => text !== null).map(([file, text]) => [at(file), text]));
-const run = (change, look) => inFolder({ files: { 'content/downloads.json': list() } }, (place) => look(place.start('scripts/content/fetch-base.ts', answers(change)), place));
+const run = (change, look) => inFolder({ files: { 'content/sources.json': list() } }, (place) => look(place.start('scripts/content/fetch-base.ts', answers(change)), place));
 
 test('S-CONT-002-1 node scripts/content/fetch-base.ts: content/base/exercises.json with 1170 entries', () => run({}, ({ lines, code }, place) => {
   expect([lines.at(-1), code]).toEqual(['1170 exercises, 2 gradings, 1 Polish names', 0]);
@@ -31,11 +31,10 @@ test('S-CONT-002-1 node scripts/content/fetch-base.ts: content/base/exercises.js
   expect(place.json('content/base/grading.json')).toEqual([['Ab_Roller', 'Ab Roller, {on: knees,}', 'strength', null, 'abs deltoids:0.6'], ['Plank', 'Plank', 'strength', 'body only', 'abs']]);
 }));
 
-test('S-CONT-002-1 the real list names the versions of content/sources.json', () => {
-  const { base } = ours('content/downloads.json');
-  expect(base.map((e) => e.file)).toEqual(Object.keys(CAME));
-  const version = (id) => ours('content/sources.json').find((e) => e.id === id).version;
-  for (const e of base.slice(1)) expect(e.address).toContain(`/${version(e.file.startsWith('movekit') ? 'movekit-names' : 'humanome-drawings')}/`);
+test('S-CONT-002-1 the real list has these files, at the version it names', () => {
+  const real = ours('content/sources.json').filter((s) => s.id !== 'peak-health-clips');
+  expect(real.flatMap((s) => s.files.map((f) => f.file))).toEqual(Object.keys(CAME));
+  for (const { version, files } of real.slice(1)) for (const { address } of files) expect(address).toContain(`/${version}/`);
 });
 
 test('S-CONT-002-2 content/base/names-pl.json: each entry has only id, names and other names in en and pl', () => run({}, (_, place) => {

@@ -1,8 +1,9 @@
-// CONT-007: scripts/content/fetch-clips.ts works in the folder it is started in. It gets each entry of `clips` in content/downloads.json, { file, address, sha256 }, by fetch and compares the SHA-256; faults as in fetch-base.ts, one line each, code 1, and nothing is written:
-// "<file>: checksum differs", "<file>: status <number>". It unpacks them in their order with `tar`; a later one replaces files of an earlier one. For each exercise of content/base/exercises.json it takes <id>.mp4 and <id>.webp, never the .dark ones.
+// CONT-007: scripts/content/fetch-clips.ts works in the folder it is started in. It gets the `files` of peak-health-clips in content/sources.json, each { file, address, sha256 }, by fetch and compares the SHA-256; faults as in fetch-base.ts, one line each, code 1, and nothing is written:
+// "<file>: checksum differs", "<file>: status <number>". It reads these tar archives itself, in their order; a file of a later one replaces that of an earlier one. A tar is blocks of 512 bytes: a head (name at bytes 0 to 99, size in octal
+// digits at 124 to 135, kind at 156: "0" is a file), then the content, filled up to whole blocks; a head of zeros ends it. Names start with "./" or not. For each exercise of content/base/exercises.json it takes <id>.mp4 and <id>.webp, never the .dark ones.
 // One of the two is not there: missing. ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 <file> ends with another code than 0 or prints nothing for the mp4, or the webp is empty: broken. The others go to
 // client/public/clips/; a file of a missing or broken clip that lies there goes away. content/clips.json gets { <id>: true or false } for every exercise, in the order of the base. Lines: "<n> clips", then "missing: <id>, <id>" and "broken: <id>",
-// each only if there are any. Then it starts build.ts, the one beside it, in the same folder, shows its lines, and ends with its code. What is unpacked lies in a folder of its own outside the repository, which goes away at the end.
+// each only if there are any. Then it starts build.ts, the one beside it, in the same folder, shows its lines, and ends with its code. What is unpacked for ffprobe lies in a folder outside the repository, which goes away at the end.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -30,8 +31,8 @@ const pair = (id, film = `h264 ${id}`, still = `still ${id}`) => ({ [`${id}.mp4`
 function run(ids, archives, look, { before = {}, sum = sha } = {}) {
   const tars = archives.map(tar);
   const at = (i) => `https://example.com/clips-${i + 1}/clips.tar`;
-  const files = { 'content/base/exercises.json': ids.map(exercise), 'content/base/grading.json': [], 'content/base/names-pl.json': [], 'content/downloads.json': { base: [], clips: tars.map((t, i) => ({ file: `clips-${i + 1}.tar`, address: at(i), sha256: sum(t) })) }, ...before };
-  inFolder({ copies: ['content/sources.json', 'content/muscles.json', 'content/base/figure.json'], files }, (place) => look(place.start('scripts/content/fetch-clips.ts', Object.fromEntries(tars.map((t, i) => [at(i), t])), { ffprobe: PROBE }), place));
+  const files = { 'content/base/exercises.json': ids.map(exercise), 'content/base/grading.json': [], 'content/base/names-pl.json': [], 'content/sources.json': ours('content/sources.json').map((s) => ({ ...s, files: s.id === 'peak-health-clips' ? tars.map((t, i) => ({ file: `clips-${i + 1}.tar`, address: at(i), sha256: sum(t) })) : [] })), ...before };
+  inFolder({ copies: ['content/muscles.json', 'content/base/figure.json'], files }, (place) => look(place.start('scripts/content/fetch-clips.ts', Object.fromEntries(tars.map((t, i) => [at(i), t])), { ffprobe: PROBE }), place));
 }
 
 test('S-CONT-007-1 node scripts/content/fetch-clips.ts: 1169 clips; "missing: prying-goblet-squat"', () => {

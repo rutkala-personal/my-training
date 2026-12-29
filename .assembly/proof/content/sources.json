@@ -7,7 +7,10 @@
     "licence": "Unlicense",
     "licenceAddress": "https://github.com/erikpr1994/open-exercise-db/blob/d973c149b5d88b27f7d3e0000c0cfc4f8599bb48/LICENSE",
     "credit": "Exercises from Open Exercise DB, public domain",
-    "taken": "names, muscles, equipment and instructions of the exercises"
+    "taken": "names, muscles, equipment and instructions of the exercises",
+    "files": [
+      {"file": "exercises.json", "address": "https://github.com/erikpr1994/open-exercise-db/releases/download/v0.6.4/exercises.json", "sha256": "a0b63885a542a64b596841c50bab3faa934aa0bc69cda2362822fedf621d930a"}
+    ]
   },
   {
     "id": "peak-health-clips",
@@ -17,7 +20,12 @@
     "licence": "CC BY 4.0",
     "licenceAddress": "https://creativecommons.org/licenses/by/4.0/",
     "credit": "Exercise clips © Peak Health, CC BY 4.0",
-    "taken": "clips and stills of the exercises, from the folder clips of Open Exercise DB"
+    "taken": "clips and stills of the exercises, from the folder clips of Open Exercise DB",
+    "files": [
+      {"file": "clips-1.tar", "address": "https://github.com/erikpr1994/open-exercise-db/releases/download/clips-1/clips.tar", "sha256": "51d6d4faa171ee9b33afb85a9eacf9999c37def542b70211b99ac1f2576fdae1"},
+      {"file": "clips-2.tar", "address": "https://github.com/erikpr1994/open-exercise-db/releases/download/clips-2/clips.tar", "sha256": "d82557c6a83e5a65bd8ba0cead9e0c97ab4c58164859f411b37ddbce1a85dea1"},
+      {"file": "clips-3.tar", "address": "https://github.com/erikpr1994/open-exercise-db/releases/download/clips-3/clips.tar", "sha256": "0c8c4dcea8fa41b489cc96418a8efd92c87f833cf4577c776b900146dbefb5ef"}
+    ]
   },
   {
     "id": "humanome-drawings",
@@ -27,7 +35,11 @@
     "licence": "CC BY-SA 4.0",
     "licenceAddress": "https://creativecommons.org/licenses/by-sa/4.0/",
     "credit": "Muscle map: Humanome (humanome.co), from Z-Anatomy and BodyParts3D, CC BY-SA 4.0. Mirrored to a whole body by us",
-    "taken": "drawings of the body, front and back, mirrored by us to a whole body"
+    "taken": "drawings of the body, front and back, mirrored by us to a whole body",
+    "files": [
+      {"file": "front.ts", "address": "https://raw.githubusercontent.com/founden-bot/muscle-map/4e0ce0325db335d69624e68d53515788996fe8af/src/front.ts", "sha256": "f4760916241c13332272fcc4d1f5d9ea4a4846c9ee5a4e45269a0bf2a7a0066c"},
+      {"file": "back.ts", "address": "https://raw.githubusercontent.com/founden-bot/muscle-map/4e0ce0325db335d69624e68d53515788996fe8af/src/back.ts", "sha256": "04c042302715f3fc6c50b79543b363f464c102b78a86c1c732376a1b8c7aa42d"}
+    ]
   },
   {
     "id": "humanome-grading",
@@ -37,7 +49,10 @@
     "licence": "MIT",
     "licenceAddress": "https://github.com/founden-bot/muscle-map/blob/4e0ce0325db335d69624e68d53515788996fe8af/LICENSE",
     "credit": "Muscle grading of exercises: copyright (c) 2026 Humanome, MIT License",
-    "taken": "how strongly each exercise works each muscle"
+    "taken": "how strongly each exercise works each muscle",
+    "files": [
+      {"file": "exercise-rows.ts", "address": "https://raw.githubusercontent.com/founden-bot/muscle-map/4e0ce0325db335d69624e68d53515788996fe8af/src/exercise-rows.ts", "sha256": "222274c16656b97ecd0c2412b5adbd5783ac503768cefcc11244a14c4f43fbcf"}
+    ]
   },
   {
     "id": "movekit-names",
@@ -47,6 +62,10 @@
     "licence": "CC BY 4.0",
     "licenceAddress": "https://creativecommons.org/licenses/by/4.0/",
     "credit": "Exercise data by MoveKit (https://movekit.com), licensed under CC BY 4.0",
-    "taken": "Polish names of the exercises"
+    "taken": "Polish names of the exercises",
+    "files": [
+      {"file": "movekit.json", "address": "https://raw.githubusercontent.com/movekit-dev/exercise-database/8aeb7b5479b67faee28ef1588ce73bb1502b32ad/data/exercises.json", "sha256": "c66e226c7f5d1fb98304d4386c86dc257fb8d1770ba38e20ed73ac9590f4b503"},
+      {"file": "movekit-pl.json", "address": "https://raw.githubusercontent.com/movekit-dev/exercise-database/8aeb7b5479b67faee28ef1588ce73bb1502b32ad/data/i18n/pl.json", "sha256": "8595530858c10ee7890fc85fe3b755c83a0a559e363c39e56cf0f731cf45b8f3"}
+    ]
   }
 ]
