@@ -1,5 +1,7 @@
 # Research
 
+Checked again on 29 December 2026 against the corrected `input.md`: all 61 findings hold, because each is about other products, practice or standards, and none about the earlier app. R-56 (the look of a Google sign-in button) stays on record; the draft specification no longer has such a button.
+
 - R-1 | Exercise atlas | product | "where a workout’s focus goes" | https://www.jefit.com/features/bodymap | 2026-12-29
 - R-2 | Body map | product | "from 0% to 100%, based on how much it was trained" | https://help.fitbod.me/hc/en-us/articles/360006269014-Muscle-Recovery | 2026-12-29
 - R-3 | Analysis | practice | "The relative evidence for the ‘fractional’ quantification method was strongest" | https://sportrxiv.org/index.php/server/preprint/view/460 | 2026-12-29
