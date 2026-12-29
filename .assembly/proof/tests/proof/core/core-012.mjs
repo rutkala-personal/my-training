@@ -1,5 +1,5 @@
-// CORE-012: the database of the phone. openDatabase() gives the open database of idb; close() ends it. META is { version: 'version', user: 'user',
-// settings: 'settings', beforeUpgrade: 'before-upgrade' }, the keys of the store meta, whose rows are { key, ... }. A database is made empty.
+// CORE-012: the database of the phone. All names and types stand in the agreed names of the file. openDatabase() gives the open database of idb.
+// A database is made empty.
 // Whatever stops the opening, thrown or answered, the promise is rejected with an Error whose message is "no-database".
 import 'fake-indexeddb/auto';
 import { expect, test } from '../../shared/check.mjs';
