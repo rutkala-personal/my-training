@@ -1,0 +1,33 @@
+name: quotes
+
+# Opens every link of the research and looks for the quoted words: src/review/quotes.ts of the framework.
+
+on:
+  pull_request:
+    paths: ['.spec-engine/changes/my-training/research.md', '.github/workflows/quotes.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quotes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          path: product
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: rutkala-lab/spec-engine-template
+          ref: b4b883e794352c478d17b9c2214973c485f41729  # version of the line
+          persist-credentials: false
+          path: framework
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npm run -s build
+        working-directory: framework
+      - run: node framework/dist/src/review/quotes.js --initial product/.spec-engine/changes/my-training/initial-spec.md product/.spec-engine/changes/my-training/research.md
