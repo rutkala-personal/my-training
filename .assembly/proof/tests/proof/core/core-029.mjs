@@ -3,25 +3,14 @@
 // plural(language, n, [one, few, many]) returns one of the three texts. Polish: 1 is one; numbers that end in 2, 3, 4 but not in 12, 13, 14
 // are few; all others many, also 0 and 21. A number that is not whole is many.
 // English: 1 is one, every other number many.
-import { spawnSync } from 'node:child_process';
-import { rmSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { expect, test } from '../../shared/check.mjs';
+import { typesOf } from '../../shared/types.mjs';
 
 export const PROVES = ['client/src/i18n/words.ts'];
-const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 const load = () => import('../../../client/src/i18n/words.ts');
 
 /** What the type check says about this text beside the file. */
-function types(text) {
-  const probe = `${REPO}client/src/i18n/probe-029.ts`;
-  writeFileSync(probe, `import { defineWords } from './words';\n${text}\n`);
-  try {
-    return spawnSync('npx', ['--no-install', 'tsc', '--noEmit', '--pretty', 'false'], { cwd: REPO, encoding: 'utf8' }).stdout;
-  } finally {
-    rmSync(probe);
-  }
-}
+const types = (text) => typesOf('probe-029.ts', `import { defineWords } from './words';\n${text}\n`, 'client/src/i18n/probe.ts');
 
 test(`S-CORE-029-1 defineWords({en: {a: "A", b: "B"}, pl: {a: "A"}}): error at pl: "Property 'b' is missing"`, async () => {
   await load();
