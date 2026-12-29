@@ -59,3 +59,5 @@
 - R-57 | Analysis | standard | "≥10 sets/muscle group/wk" | https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823 | 2026-12-29
 - R-58 | Swaps | standard | "insufficient data to determine if strength was affected by" | https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823 | 2026-12-29
 - R-59 | Analysis | practice | "prediction accuracy degrades at higher repetition ranges" | https://arxiv.org/pdf/2603.17495v1.pdf | 2026-12-29
+- R-60 | Body map | standard | "Rectus abdominis" | https://ifaa.unifr.ch/Public/EntryPage/TA98%20Tree/TA98%20EN/04.5.01%20TA98%20EN.htm | 2026-12-29
+- R-61 | Body map | standard | "Descending part" | https://ifaa.unifr.ch/Public/EntryPage/TA98%20Tree/TA98%20EN/04.3.01%20TA98%20EN.htm | 2026-12-29

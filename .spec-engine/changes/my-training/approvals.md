@@ -18,6 +18,6 @@ The step "research" was closed although it was not finished. A check against `LI
 - The script that opens every link had never been run where it can reach them. On GitHub it opened 15 of 22, and in one of these it did not find the quoted words (R-4).
 - `state.json` names no list of standard elements for this type of product.
 
-So research and every step after it are open in `state.json`. Their files stay where they are, because the assembly line reads them; the check `gates` is red until the steps are closed again, one after the other. The 21 tasks already on main stay. No paid round starts before that.
+So research and every step after it are open in `state.json`. Their files stay where they are, because the assembly line reads them. The 21 tasks already on main stay. No paid round starts before that.
 
-The red of `gates` has a second reason: the framework's program calls every later file a fault while an earlier step is open (`src/gates/steps.ts`). The lab confirmed this as its fault and repairs it. No file is deleted and no step is closed to get a green check.
+Until the evening of 29 December `gates` had a second reason to be red: the framework's program called every later file a fault while an earlier step was open. The lab repaired it (commit 41289e7, used since PR 282). Later files may now stay as they are on main; a changed one is refused while an earlier step is open.

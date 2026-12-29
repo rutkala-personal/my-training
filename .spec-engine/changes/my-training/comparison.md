@@ -11,20 +11,21 @@
 | 4 | CMP-01 wants the app on the home screen | The app explains how to put it there | In a normal Safari tab, data may be deleted after 7 days without use; on the home screen the days are counted separately (R-44) |
 | 5 | The app offers an export after 14 days (FIL-03) | It also says that clearing the browser data or losing the phone deletes everything | No one else holds a copy |
 | 6 | nothing | With the app open in two windows, neither overwrites the other | R-24. Otherwise entries can be lost |
+| 7 | A tapped area shows one name | Where an area stands for several muscles, or for a part of one, its page names them | 12 of our 35 do. "Upper abs" and "lower abs" are areas of one muscle; "Soleus" also holds the outer calf. See `muscle-names.md` |
 
 ## Changes of reasons only
 - PLN-04: "half the sets" is ours; the source names no amount. PLN-07: the line of 10 has a source, counting a helping muscle as half a set in it comes from R-3.
 - SWP-05: "gives no warning" is ours. The source warns of frequent change, R-58 says that data is too thin for a rule.
 - ANA-06: the source tested the bench press. R-59 reports larger errors for the deadlift and lower body. The app calls the number an estimate already.
 - USE-02: R-5 is one rule of WCAG 2.2, not all of it.
-- Section 10: findings R-1 to R-59.
+- Section 10: findings R-1 to R-61.
 - Design, risk on iPhone: WebKit's own words are now known (R-44).
 
 ## Looked at, nothing to change
 Moving without dragging, help in the same place, languages without flags, darker or lighter scale, blocked addresses, full storage, newer data in an older app: covered by the design or a task (see `second-reading.md`).
 
 ## The finished tasks
-The objectives of the finished tasks do not contain any of the points above. The marks (PLAN-005), rest timer (SESS-006), offline part (CORE-037), database (CORE-012) and estimate (STAT-006) are not built yet, so no built code is replaced by this.
+The objectives of the finished tasks do not contain any of the points above. The list of muscles (CONT-003), marks (PLAN-005), rest timer (SESS-006), offline part (CORE-037), database (CORE-012) and estimate (STAT-006) are not built yet, so no built code is replaced by this.
 
 ## Not checked
-The official names of muscles (R-26) were not compared with our 35. No other app was opened or tried.
+The 35 muscles were compared in `muscle-names.md`; what is open there stands at its end. No other app was opened or tried.

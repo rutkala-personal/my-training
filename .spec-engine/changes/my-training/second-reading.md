@@ -137,7 +137,7 @@ The table above speaks of the findings as they stood when they were read. Change
 - R-31: now the edition of 2026. It says that steady progress is no duty, so the size of a step has no standard and stays the user's choice (SET-06).
 - R-38, R-39, R-41, R-47, R-49, R-51, R-55: better source or the missing half of the rule.
 - R-24, R-28, R-33: same point from a page that the script may be able to open. R-44: WebKit's own words about web apps on the home screen.
-- R-8 and R-9: page not opened by the second reader. The script opened it in its first run and found no fault.
+- R-8 and R-9: opened later the same day; both quotes stand there word for word, and the script finds them too.
 - The rest stays. R-2 is an example that this product does not follow (BOD-04).
 
 The notes on the specification are answered in `comparison.md`; those on the draft list were worked into the list.
