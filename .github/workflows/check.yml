@@ -29,4 +29,4 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
       - run: npx playwright install --with-deps webkit
-      - run: npm run e2e -- --project iphone core-037 core-038 core-053
+      - run: npm run e2e -- core-037 core-038 core-053 --project=iphone
