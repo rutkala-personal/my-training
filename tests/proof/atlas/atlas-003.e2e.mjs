@@ -22,7 +22,6 @@ test('S-ATLAS-003-1 1170 in the catalogue: "1170 exercises", 40 rows drawn', asy
   await expect(rows(page)).toHaveCount(40);
   await expect(rows(page).first()).toContainText('Barbell Squat');
   await rows(page).last().scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 4000);
   await expect.poll(() => rows(page).count()).toBeGreaterThanOrEqual(80);
   await field(page).fill('variant 1007');
   await count(page, '1 exercise');
