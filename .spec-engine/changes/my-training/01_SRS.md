@@ -54,7 +54,7 @@ A phone screen used by touch, and files the user saves or opens. Optional Google
 ### Core: Foundation
 
 #### Feature: Upgrade of stored data
-**FND-01** Data stored by v1 opens in the new version with every plan, exercise, session, log and note kept. The counts before and after are compared; if they differ, nothing is changed and the user is told.
+**FND-01** Data stored by v1 opens in the new version with every plan, exercise, session, log and note kept. The data comes by a file (FIL-09), because the new app has another address. The counts before and after are compared; if they differ, nothing is changed and the user is told.
 Status: new
 Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 
@@ -427,7 +427,7 @@ Source: proposal
 Status: new
 Source: R-21, owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 
-**FIL-05** The app asks the phone to keep its data permanently and says when the phone refused.
+**FIL-05** When the first plan, session or imported file is saved, the app asks the phone to keep its data permanently. It says when the phone refused.
 Status: new
 Source: R-21
 
@@ -442,6 +442,15 @@ Source: R-21, R-44
 **FIL-08** With the app open in two windows, no entry of one overwrites an entry of the other. An upgrade of the stored data waits until the other window is closed, and says so.
 Status: new
 Source: R-24
+
+#### Feature: Moving from the old app
+**FIL-09** An app without data offers two ways: bring the data from the old app, or start new. It explains how to save the export file in the old app, reads the file, and shows the counts of plans, exercises, sessions, logs and notes from the file beside those it stored. The old app and its data are not touched. Then the app says that training goes on only in the new one.
+Status: new
+Source: R-44, proposal
+
+**FIL-10** On an iPhone the app asks to be put on the home screen before the first entry and before the file is brought, because the installed app starts with its own empty storage.
+Status: new
+Source: R-44, proposal
 
 ### Module: Guide
 
@@ -486,6 +495,14 @@ Source: R-44, proposal
 Status: new
 Source: proposal
 
+**USE-06** Every screen fits every phone from 320 pixels wide. Nothing important lies under the camera, the round corners or the bar at the bottom. Light and dark follow the setting of the phone.
+Status: change
+Source: proposal
+
+**USE-07** The back button or gesture leads to the screen before and does not close the app.
+Status: change
+Source: proposal
+
 ## 14. Performance requirements
 **PER-01** On Radek's phone the app opens to Today within 2 seconds, without a connection.
 Status: new
@@ -528,7 +545,7 @@ WCAG 2.2 level AA for accessibility. The licences CC BY 4.0, CC BY-SA 4.0, MIT a
 ## 18. Software system attributes
 
 ### 18.1 Compatibility
-**CMP-01** It works on Radek's phone, added to the home screen as in v1. The oldest supported system is named at Gate 2.
+**CMP-01** It works on Radek's phone, added to the home screen as in v1, and opens there in its own window, with its own name and icon. The oldest supported system is named at Gate 2.
 Status: change
 Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 
@@ -545,8 +562,16 @@ Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt#3356ee2d-6205
 Status: new
 Source: proposal
 
+**REL-04** Every main function works without a connection, also after the phone was restarted. What cannot be shown without one, such as a demonstration not yet stored, says so in its place.
+Status: new
+Source: R-23, proposal
+
+**REL-05** A new version never mixes with files of the old one, and program files of earlier versions are removed from the phone.
+Status: new
+Source: proposal
+
 ### 18.3 Security
-**SEC-01** Training data never leaves the phone unless the user exports it. No tracking and no advertising.
+**SEC-01** Training data never leaves the phone unless the user exports it. No tracking and no advertising. A rule in the browser names the only addresses that scripts, pictures and forms may reach.
 Status: new
 Source: proposal
 
@@ -587,6 +612,14 @@ Status: new
 Source: proposal
 
 **OPS-03** If the product ends, the last version keeps working on the phone and exports everything.
+Status: new
+Source: proposal
+
+**OPS-04** The app gets an address that is meant to last. Before it is ever changed, the app leads the user through export and import, because a new address starts empty.
+Status: new
+Source: proposal
+
+**OPS-05** Going back (OPS-01) also reaches the phone: at the next opening with a connection and a valid sign-in, the phone takes the version put back, and the data stays. The steps are written down and tried once before the first real use.
 Status: new
 Source: proposal
 

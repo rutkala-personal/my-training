@@ -13,6 +13,18 @@
 | 6 | nothing | With the app open in two windows, neither overwrites the other | R-24. Otherwise entries can be lost |
 | 7 | A tapped area shows one name | Where an area stands for several muscles, or for a part of one, its page names them | 12 of our 35 do. "Upper abs" and "lower abs" are areas of one muscle; "Soleus" also holds the outer calf. See `muscle-names.md` |
 
+## Added after the lab's list of standard elements
+The lab's list for offline apps on the phone (set `offline-app`, commit 771362d) has 26 elements. Together with the 27 for every product, 47 are covered and 6 do not apply. New in the draft for them:
+| Requirement | What | Was it there before? |
+|---|---|---|
+| FIL-09, FIL-10, change in FND-01 | The data from the old app comes by a file | planned in task FILE-005, not in the specification; see `data-move.md` |
+| ACC-02 | Only the owner can open the address; the app on the phone works without the sign-in | the owner's decision, not in the specification |
+| OPS-04 | The address is meant to last | new |
+| OPS-05 | Going back reaches the phone too, and is tried once | partly in OPS-01 |
+| REL-04, REL-05 | Everything works offline; versions never mix | in design and tasks |
+| USE-06, USE-07 | Fits every phone, light and dark; back leads one screen back | in design and tasks |
+| FIL-05, SEC-01, CMP-01 | When permanent storage is asked for; the browser's rule against sending data away; own window and icon | made more exact |
+
 ## Changes of reasons only
 - PLN-04: "half the sets" is ours; the source names no amount. PLN-07: the line of 10 has a source, counting a helping muscle as half a set in it comes from R-3.
 - SWP-05: "gives no warning" is ours. The source warns of frequent change, R-58 says that data is too thin for a rule.

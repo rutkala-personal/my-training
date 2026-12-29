@@ -1,7 +1,9 @@
 {
   "change_id": "my-training",
   "kind": "existing",
-  "sets": [],
+  "sets": [
+    "offline-app"
+  ],
   "steps": {
     "input": {
       "seal": "6cbdc04b3811ddb321dae394cebc824316c33cc98b459ac0f7a0144bfd01da3b"
