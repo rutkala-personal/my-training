@@ -1,5 +1,5 @@
 // CORE-003: the page can be zoomed and has an icon.
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../../shared/check.mjs';
 
 export const PROVES = ['client/index.html', 'client/public/icon.svg'];
 

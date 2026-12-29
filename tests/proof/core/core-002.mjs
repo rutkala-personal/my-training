@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } fr
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, test } from 'vitest';
+import { expect, test } from '../../shared/check.mjs';
 
 export const PROVES = ['package.json', 'vite.config.ts'];
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));

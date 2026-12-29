@@ -2,7 +2,7 @@
 // The host is a small server of this check; "signedIn = false" sends every request on to another address, as the sign-in does.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../../shared/check.mjs';
 
 export const PROVES = ['tests/shared/offline-trial/index.html', 'tests/shared/offline-trial/sw.js'];
 const FILES = { '/': ['index.html', 'text/html'], '/sw.js': ['sw.js', 'text/javascript'] };

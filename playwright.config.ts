@@ -16,7 +16,7 @@ export default defineConfig({
     { name: "iphone", use: { ...devices["iPhone 14"] } },
   ],
   webServer: [
-    { command: "npx vite preview --host 127.0.0.1 --port 4173 --strictPort", url: BUILT, reuseExistingServer: !process.env.CI },
+    { command: "npx vite build --logLevel error && npx vite preview --host 127.0.0.1 --port 4173 --strictPort", url: BUILT, reuseExistingServer: !process.env.CI },
     { command: "npx vite --host 127.0.0.1 --port 5173 --strictPort", url: `${PARTS}/src/main.tsx`, reuseExistingServer: !process.env.CI },
   ],
 });

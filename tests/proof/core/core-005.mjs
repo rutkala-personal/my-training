@@ -1,12 +1,12 @@
 // CORE-005: every browser check runs once for each phone.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { expect, test } from 'vitest';
+import { expect, test } from '../../shared/check.mjs';
 
 export const PROVES = ['playwright.config.ts'];
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 // Lists the runs without a browser, so this check needs none. That they pass is shown by "npm run e2e" itself.
-const list = (...more) => JSON.parse(execFileSync('npx', ['playwright', 'test', '--list', '--reporter=json', ...more], { cwd: REPO, encoding: 'utf8' }));
+const list = (...more) => JSON.parse(execFileSync('npx', ['playwright', 'test', '--list', '--reporter=json', ...more], { cwd: REPO, encoding: 'utf8', env: { ...process.env, VITEST: '' } }));
 
 test('S-CORE-005-1 npm run e2e with one test: 2 runs, android and iphone', () => {
   const { suites, errors } = list('core-003', '-g', 'S-CORE-003-1');

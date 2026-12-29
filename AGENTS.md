@@ -13,7 +13,7 @@ Node 22 or newer. `npm ci` first.
 | `npm test` | checks without a browser, `tests/proof/**/*.mjs` |
 | `npm run e2e` | checks in a browser at phone size, `tests/proof/**/*.e2e.mjs`; run `npm run build` first |
 
-A single check: `npx vitest run <file>` or `npx playwright test <file>`. The browsers come from `npx playwright install chromium webkit`; `CHROMIUM_PATH` names another Chromium.
+A single check: `node <file>` prints one line for each case, the way the assembly line runs it. `tests/shared/check.mjs` starts Vitest or Playwright for it, so every check takes `test` and `expect` from there. The browsers come from `npx playwright install chromium webkit`; `CHROMIUM_PATH` names another Chromium.
 
 ## Release
 The app is not released from here yet. Task CORE-041 brings `scripts/release.ts`; a person starts it. The host is Cloudflare, behind a sign-in.
