@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      LINE_COMMIT: ff183046de4424a464a1b792962cc638d19a13b0
+      LINE_COMMIT: 42e1ca45084a44b1356f48d9979d6a9537acb40b
       BACKLOG: .spec-engine/changes/my-training/03_BACKLOG.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
