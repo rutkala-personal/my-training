@@ -1,0 +1,264 @@
+{
+ "modules": [
+  {
+   "name": "Foundation",
+   "paths": [
+    "client/src/core",
+    "client/src/ui",
+    "client/src/i18n",
+    "client/src/theme.css",
+    "client/src/globals.d.ts",
+    "client/index.html",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "wrangler.jsonc",
+    "tests/shared",
+    "tests/proof/core",
+    "client/public/icon.svg",
+    "client/public/_headers",
+    "scripts/check-all.ts",
+    "scripts/release.ts",
+    "scripts/audit.ts",
+    "AGENTS.md",
+    "server",
+    "drizzle",
+    "client/build.mjs",
+    "client/tsconfig.json",
+    "tsconfig.base.json",
+    "bunfig.toml",
+    "client/src/api.ts"
+   ],
+   "mayImport": []
+  },
+  {
+   "name": "Body map",
+   "paths": [
+    "client/src/body",
+    "tests/body",
+    "tests/proof/body"
+   ],
+   "mayImport": [
+    "Foundation"
+   ]
+  },
+  {
+   "name": "Content and licences",
+   "paths": [
+    "content",
+    "scripts/content",
+    "client/src/credits",
+    "client/public/catalog",
+    "client/public/clips",
+    "tests/content",
+    "tests/proof/cont"
+   ],
+   "mayImport": [
+    "Foundation"
+   ]
+  },
+  {
+   "name": "Exercise atlas",
+   "paths": [
+    "client/src/atlas",
+    "tests/atlas",
+    "tests/proof/atlas"
+   ],
+   "mayImport": [
+    "Foundation",
+    "Body map"
+   ]
+  },
+  {
+   "name": "Sets and progression",
+   "paths": [
+    "client/src/sets",
+    "tests/sets",
+    "tests/proof/sets"
+   ],
+   "mayImport": [
+    "Foundation"
+   ]
+  },
+  {
+   "name": "Swaps",
+   "paths": [
+    "client/src/swaps",
+    "tests/swaps",
+    "tests/proof/swap"
+   ],
+   "mayImport": [
+    "Foundation",
+    "Body map",
+    "Exercise atlas",
+    "Sets and progression"
+   ]
+  },
+  {
+   "name": "Plan",
+   "paths": [
+    "client/src/plans",
+    "tests/plans",
+    "tests/proof/plan"
+   ],
+   "mayImport": [
+    "Foundation",
+    "Body map",
+    "Exercise atlas",
+    "Sets and progression",
+    "Swaps"
+   ]
+  },
+  {
+   "name": "Session and log",
+   "paths": [
+    "client/src/session",
+    "tests/session",
+    "tests/proof/sess"
+   ],
+   "mayImport": [
+    "Foundation",
+    "Body map",
+    "Exercise atlas",
+    "Sets and progression",
+    "Swaps"
+   ]
+  },
+  {
+   "name": "Analysis",
+   "paths": [
+    "client/src/history",
+    "tests/history",
+    "tests/proof/stat"
+   ],
+   "mayImport": [
+    "Foundation",
+    "Body map",
+    "Sets and progression"
+   ]
+  },
+  {
+   "name": "Files",
+   "paths": [
+    "client/src/files",
+    "tests/files",
+    "tests/proof/file"
+   ],
+   "mayImport": [
+    "Foundation"
+   ]
+  },
+  {
+   "name": "Guide",
+   "paths": [
+    "client/src/guide",
+    "docs/operations.md",
+    "tests/guide",
+    "tests/proof/guide"
+   ],
+   "mayImport": [
+    "Foundation"
+   ]
+  },
+  {
+   "name": "Account",
+   "paths": [
+    "client/src/account",
+    "tests/account",
+    "tests/proof/acc"
+   ],
+   "mayImport": [
+    "Foundation"
+   ]
+  },
+  {
+   "name": "Today",
+   "paths": [
+    "client/src/today",
+    "client/src/App.tsx",
+    "client/src/main.tsx",
+    "tests/today",
+    "tests/proof/today"
+   ],
+   "mayImport": [
+    "Foundation",
+    "Body map",
+    "Content and licences",
+    "Exercise atlas",
+    "Sets and progression",
+    "Swaps",
+    "Plan",
+    "Session and log",
+    "Analysis",
+    "Files",
+    "Guide",
+    "Account"
+   ]
+  }
+ ],
+ "uses": {
+  "table": [
+   "meta",
+   "sessionPlans",
+   "planItems",
+   "blocks",
+   "cycles",
+   "sessions",
+   "setRecords",
+   "weekSums",
+   "notes",
+   "ownExercises",
+   "exerciseEdits",
+   "places",
+   "suggestions",
+   "swaps"
+  ],
+  "tool": [
+   "bun",
+   "node",
+   "npm",
+   "wrangler",
+   "ffprobe"
+  ],
+  "package": [
+   "react",
+   "react-dom",
+   "tailwindcss",
+   "@tailwindcss/vite",
+   "tailwindcss-safe-area",
+   "lucide-react",
+   "idb",
+   "zod",
+   "vite",
+   "@vitejs/plugin-react",
+   "vite-plugin-pwa",
+   "workbox-window",
+   "workbox-build",
+   "typescript",
+   "vitest",
+   "@playwright/test",
+   "@axe-core/playwright",
+   "fake-indexeddb",
+   "@types/react",
+   "@types/react-dom"
+  ],
+  "key": [],
+  "format": [
+   "json",
+   "mp4",
+   "webp"
+  ]
+ },
+ "storedData": [
+  "client/src/core/db",
+  "client/src/core/upgrade",
+  "client/src/files/transfer.ts"
+ ],
+ "generated": [
+  "client/public/catalog",
+  "client/public/clips",
+  "package-lock.json"
+ ]
+}
