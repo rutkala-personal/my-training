@@ -1,23 +1,25 @@
-# Building this web artifact
+# my-training
 
-This directory is a web artifact — a TypeScript space: a React client in
-`client/`, server actions in `server/src/actions.ts`, the schema in
-`server/src/schema.ts`, and Drizzle SQL migrations in `drizzle/` (see
-`space.json` for its runtime and slug).
+A strength-training app for one person on a phone. What it does, how it is built and what comes next stand in `.spec-engine/changes/my-training/`: `01_SRS.md`, `02_ARCH.md`, `03_BACKLOG.json`. The rules of work are those of [the framework](https://github.com/rutkala-lab/spec-engine-template/blob/main/LIFECYCLE.md).
 
-Build, audit, and ship it only through the web-artifact tools your builder
-instructions describe. Do not hand-edit the built bundle under
-`~/workspace/ts-spaces/<slug>/.space-build/`, and do not `bun run build`:
-neither publishes the artifact.
+## Commands
+Node 22 or newer. `npm ci` first.
 
-If you are not the builder subagent (for example, the main assistant landed
-here), do not build from this directory. List the existing artifacts and
-request a change by describing the edit — that spawns a builder to do the
-work.
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | the app on this computer, port 5173 |
+| `npm run build` | the site into `dist` |
+| `npm run typecheck` | types of the whole client |
+| `npm test` | checks without a browser, `tests/proof/**/*.mjs` |
+| `npm run e2e` | checks in a browser at phone size, `tests/proof/**/*.e2e.mjs`; run `npm run build` first |
 
-## This artifact's data
+A single check: `npx vitest run <file>` or `npx playwright test <file>`. The browsers come from `npx playwright install chromium webkit`; `CHROMIUM_PATH` names another Chromium.
 
-This artifact's data lives in `~/workspace/ts-spaces/<slug>/app.db`, managed by
-the app. If you are the main agent, follow your own Artifacts instructions for
-reading and changing a web artifact's records. Do not run sqlite or scripts
-against `~/workspace/ts-spaces/<slug>/app.db`.
+## Release
+The app is not released from here yet. Task CORE-041 brings `scripts/release.ts`; a person starts it. The host is Cloudflare, behind a sign-in.
+
+## Rules
+- Training data lives only on the phone. None of it, no key and no address of a person goes into this repository.
+- Data stored by an older version must open in a newer one. A change of what is stored needs a tested upgrade first.
+- Every task has its check, named after it. The check is written first and has to fail before the code is there.
+- `docs/v1/` is the record of the first version and stays as it is.
