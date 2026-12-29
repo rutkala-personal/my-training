@@ -12,9 +12,9 @@ permissions:
   contents: read
 jobs:
   all:
-    uses: rutkala-lab/spec-engine-template/.github/workflows/stop.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/stop.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       do: ${{ inputs.do }}
     secrets:

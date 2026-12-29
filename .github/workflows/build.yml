@@ -1,9 +1,14 @@
 # Written by the assembly line from the plan of the backlog (src/round/workflow.ts there). One run builds all of it:
-# 15 issues, each in the first round that finds what it needs. It is done when every issue is closed. A change of the backlog writes this file again.
+# 95 issues, each in the first round that finds what it needs. It is done when every issue is closed. A change of the backlog writes this file again.
 name: build the backlog
-run-name: 'Full run, 15 issues'
+run-name: ${{ inputs.first != '' && format('Trial with the first {0} issues', inputs.first) || 'Full run, 95 issues' }}
 on:
   workflow_dispatch:
+    inputs:
+      first:
+        description: Only the first N issues, in one round, for a trial (empty for all)
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: write # the step to the live product starts the product's own runs around a change of stored tables
@@ -14,21 +19,22 @@ concurrency:
 jobs:
   live0:
     name: Go live 0
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
   round1:
     name: Round 1
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '01'
-      issues: '68 72 26 27 50 51 52 57 64 65 67 30 38 117 116'
+      issues: '30 27 38 68 52 57 51 50 72 26 65 117 67 64 116 31 36 77 69 58 81 60 29 28 33 37 39 40 44 41 70 59 86 32 66 34 35 87 76 97 71 106 48 42 45 105 73 49 46 107 74 43 47 115 128 53 90 108 109 110 111 114 78 54 56 92 55 61 104 75 112 79 88 80 83 63 62 82 89 113 93 91 100 84 94 98 101 85 95 118 99 102 96 119 103'
+      first: ${{ inputs.first }}
       python: '3.12'
       claude: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }} ${{ vars.ANTHROPIC_ORGANIZATION_ID }} ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }} ${{ vars.ANTHROPIC_WORKSPACE_ID }}
     secrets:
@@ -37,20 +43,20 @@ jobs:
     name: Go live 1
     needs: [round1, live0]
     if: ${{ !cancelled() && needs.round1.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
-      sparing: true  # the stored tables are built only when many issues need it
+      sparing: ${{ inputs.first == '' }}  # after a trial nothing more comes, so the stored tables are built for a few issues too
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
   round2:
     name: Round 2
     needs: round1
-    if: ${{ !cancelled() && needs.round1.result == 'success' && needs.round1.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round1.result == 'success' && needs.round1.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '02'
       issues: '${{ needs.round1.outputs.left }}'
@@ -62,9 +68,9 @@ jobs:
     name: Go live 2
     needs: [round2, live1]
     if: ${{ !cancelled() && needs.round2.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -72,10 +78,10 @@ jobs:
   round3:
     name: Round 3
     needs: round2
-    if: ${{ !cancelled() && needs.round2.result == 'success' && needs.round2.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round2.result == 'success' && needs.round2.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '03'
       issues: '${{ needs.round2.outputs.left }}'
@@ -87,9 +93,9 @@ jobs:
     name: Go live 3
     needs: [round3, live2]
     if: ${{ !cancelled() && needs.round3.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -97,10 +103,10 @@ jobs:
   round4:
     name: Round 4
     needs: round3
-    if: ${{ !cancelled() && needs.round3.result == 'success' && needs.round3.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round3.result == 'success' && needs.round3.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '04'
       issues: '${{ needs.round3.outputs.left }}'
@@ -112,9 +118,9 @@ jobs:
     name: Go live 4
     needs: [round4, live3]
     if: ${{ !cancelled() && needs.round4.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -122,10 +128,10 @@ jobs:
   round5:
     name: Round 5
     needs: round4
-    if: ${{ !cancelled() && needs.round4.result == 'success' && needs.round4.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round4.result == 'success' && needs.round4.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '05'
       issues: '${{ needs.round4.outputs.left }}'
@@ -137,9 +143,9 @@ jobs:
     name: Go live 5
     needs: [round5, live4]
     if: ${{ !cancelled() && needs.round5.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -147,10 +153,10 @@ jobs:
   round6:
     name: Round 6
     needs: round5
-    if: ${{ !cancelled() && needs.round5.result == 'success' && needs.round5.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round5.result == 'success' && needs.round5.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '06'
       issues: '${{ needs.round5.outputs.left }}'
@@ -162,9 +168,9 @@ jobs:
     name: Go live 6
     needs: [round6, live5]
     if: ${{ !cancelled() && needs.round6.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -172,10 +178,10 @@ jobs:
   round7:
     name: Round 7
     needs: round6
-    if: ${{ !cancelled() && needs.round6.result == 'success' && needs.round6.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round6.result == 'success' && needs.round6.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '07'
       issues: '${{ needs.round6.outputs.left }}'
@@ -187,9 +193,9 @@ jobs:
     name: Go live 7
     needs: [round7, live6]
     if: ${{ !cancelled() && needs.round7.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -197,10 +203,10 @@ jobs:
   round8:
     name: Round 8
     needs: round7
-    if: ${{ !cancelled() && needs.round7.result == 'success' && needs.round7.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round7.result == 'success' && needs.round7.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '08'
       issues: '${{ needs.round7.outputs.left }}'
@@ -212,9 +218,9 @@ jobs:
     name: Go live 8
     needs: [round8, live7]
     if: ${{ !cancelled() && needs.round8.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -222,10 +228,10 @@ jobs:
   round9:
     name: Round 9
     needs: round8
-    if: ${{ !cancelled() && needs.round8.result == 'success' && needs.round8.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round8.result == 'success' && needs.round8.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '09'
       issues: '${{ needs.round8.outputs.left }}'
@@ -237,9 +243,9 @@ jobs:
     name: Go live 9
     needs: [round9, live8]
     if: ${{ !cancelled() && needs.round9.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -247,10 +253,10 @@ jobs:
   round10:
     name: Round 10
     needs: round9
-    if: ${{ !cancelled() && needs.round9.result == 'success' && needs.round9.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round9.result == 'success' && needs.round9.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '10'
       issues: '${{ needs.round9.outputs.left }}'
@@ -262,9 +268,9 @@ jobs:
     name: Go live 10
     needs: [round10, live9]
     if: ${{ !cancelled() && needs.round10.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       sparing: true  # the stored tables are built only when many issues need it
     secrets:
@@ -272,10 +278,10 @@ jobs:
   round11:
     name: Round 11
     needs: round10
-    if: ${{ !cancelled() && needs.round10.result == 'success' && needs.round10.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round10.result == 'success' && needs.round10.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '11'
       issues: '${{ needs.round10.outputs.left }}'
@@ -287,19 +293,19 @@ jobs:
     name: Go live 11
     needs: [round11, live10]
     if: ${{ !cancelled() && needs.round11.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
   round12:
     name: Round 12
     needs: round11
-    if: ${{ !cancelled() && needs.round11.result == 'success' && needs.round11.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round11.result == 'success' && needs.round11.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '12'
       issues: '${{ needs.round11.outputs.left }}'
@@ -311,19 +317,19 @@ jobs:
     name: Go live 12
     needs: [round12, live11]
     if: ${{ !cancelled() && needs.round12.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
   round13:
     name: Round 13
     needs: round12
-    if: ${{ !cancelled() && needs.round12.result == 'success' && needs.round12.outputs.left != '' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && needs.round12.result == 'success' && needs.round12.outputs.left != '' && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
       round: '13'
       issues: '${{ needs.round12.outputs.left }}'
@@ -335,20 +341,20 @@ jobs:
     name: Go live 13
     needs: [round13, live12]
     if: ${{ !cancelled() && needs.round13.result == 'success' }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-land.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
   end:
     name: Every issue is closed
     needs: [live0, round1, live1, round2, live2, round3, live3, round4, live4, round5, live5, round6, live6, round7, live7, round8, live8, round9, live9, round10, live10, round11, live11, round12, live12, round13, live13]
-    if: ${{ !cancelled() }}
-    uses: rutkala-lab/spec-engine-template/.github/workflows/round-end.yml@11acb3ecd73276c8b3bb7eced8da4d8d54acbef2  # version of the line
+    if: ${{ !cancelled() && inputs.first == '' }}
+    uses: rutkala-lab/spec-engine-template/.github/workflows/round-end.yml@b4b883e794352c478d17b9c2214973c485f41729  # version of the line
     with:
-      line-ref: 11acb3ecd73276c8b3bb7eced8da4d8d54acbef2
+      line-ref: b4b883e794352c478d17b9c2214973c485f41729
       app-client-id: ${{ vars.ORG_BOT_CLIENT_ID }}
-      issues: '68 72 26 27 50 51 52 57 64 65 67 30 38 117 116'
+      issues: '30 27 38 68 52 57 51 50 72 26 65 117 67 64 116 31 36 77 69 58 81 60 29 28 33 37 39 40 44 41 70 59 86 32 66 34 35 87 76 97 71 106 48 42 45 105 73 49 46 107 74 43 47 115 128 53 90 108 109 110 111 114 78 54 56 92 55 61 104 75 112 79 88 80 83 63 62 82 89 113 93 91 100 84 94 98 101 85 95 118 99 102 96 119 103'
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
