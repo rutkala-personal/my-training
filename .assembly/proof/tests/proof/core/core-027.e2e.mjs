@@ -1,6 +1,6 @@
 // CORE-027: which screen is open. The first route is { screen: "today" }. open(route) adds an entry to the history of the browser
 // (the route is its state), back() does what the back key does. A page that is loaded again starts at "today".
-// useRoute() outside RouteProvider throws an error. The file is client/src/core/route.tsx.
+// All names and types stand in the agreed names of client/src/core/route.tsx.
 import { expect, test } from '../../shared/check.mjs';
 import { showPart } from '../../shared/part.mjs';
 
@@ -19,9 +19,9 @@ test('S-CORE-027-1 open exercise, open muscle, history.back() twice: route.scree
   await isOn(page, 'atlas');
   await open(page, { screen: 'exercise', id: 'barbell-squat', from: 'atlas' });
   await isOn(page, 'exercise');
-  await open(page, { screen: 'muscle', id: 'rectus-femoris', with: { filter: 'legs' } });
+  await open(page, { screen: 'muscle', id: 'rectus-femoris', with: { filter: { muscle: 'vasti' } } });
   await isOn(page, 'muscle');
-  expect(await now(page)).toEqual({ screen: 'muscle', id: 'rectus-femoris', with: { filter: 'legs' } });
+  expect(await now(page)).toEqual({ screen: 'muscle', id: 'rectus-femoris', with: { filter: { muscle: 'vasti' } } });
   await page.evaluate(() => history.back());
   await isOn(page, 'exercise');
   expect(await now(page)).toEqual({ screen: 'exercise', id: 'barbell-squat', from: 'atlas' });
