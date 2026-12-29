@@ -1,8 +1,9 @@
 // CORE-004: one type check for the whole client, and nothing left of the old server.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '../../shared/check.mjs';
+import { typecheckWith } from '../../shared/types.mjs';
 
 export const PROVES = ['tsconfig.json', 'AGENTS.md'];
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
@@ -15,15 +16,9 @@ test('S-CORE-004-1 npm run typecheck: exit code 0', () => {
 });
 
 test('the type check sees a fault', () => {
-  const file = `${REPO}client/src/core-004-fault.ts`;
-  writeFileSync(file, 'export const n: number = "text";\n');
-  try {
-    const run = typecheck();
-    expect(run.stdout).toContain('core-004-fault.ts(1,14): error TS2322');
-    expect(run.status).not.toBe(0);
-  } finally {
-    rmSync(file);
-  }
+  const run = typecheckWith('client/src/core-004-fault.ts', 'export const n: number = "text";\n');
+  expect(run.stdout).toContain('core-004-fault.ts(1,14): error TS2322');
+  expect(run.status).not.toBe(0);
 });
 
 test('S-CORE-004-2 ls server drizzle: both "No such file or directory"', () => {

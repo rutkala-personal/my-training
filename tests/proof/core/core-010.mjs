@@ -1,11 +1,8 @@
 // CORE-010: the form of data version 2. All names and types stand in the agreed names of the file.
-import { spawnSync } from 'node:child_process';
-import { rmSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { expect, test } from '../../shared/check.mjs';
+import { typesOf } from '../../shared/types.mjs';
 
 export const PROVES = ['client/src/core/db/model.ts'];
-const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 const NOW = '2026-12-29T08:00:00.000Z';
 const LISTS = ['sessionPlans', 'planItems', 'blocks', 'cycles', 'sessions', 'setRecords', 'notes', 'ownExercises', 'exerciseEdits', 'places', 'suggestions', 'swaps'];
 const make = async () => (await import('../../../client/src/core/db/model.ts')).emptyAppData;
@@ -25,8 +22,7 @@ test('S-CORE-010-1 emptyAppData("2026-12-29T08:00:00.000Z"): version 2, minReade
 });
 
 test('S-CORE-010-1 the types take these records and refuse wrong ones', () => {
-  const probe = `${REPO}client/src/core/db/probe-010.ts`;
-  writeFileSync(probe, `import type { AppData, Block, Cycle, PlanItem, Session, SetRecord, SetTarget } from './model';
+  expect(typesOf('probe-010.ts', `import type { AppData, Block, Cycle, PlanItem, Session, SetRecord, SetTarget } from './model';
 const at = '${NOW}';
 const target: SetTarget = { id: 't1', dropOf: null, kind: 'work', repsMin: 8, repsMax: 12, sec: null, kg: 80, rir: 2, tempo: '3-1-1-0', skipped: false };
 const item: PlanItem = { id: 'i1', planId: 'p1', order: 0, name: 'Squat', exerciseId: null, keepUnlinked: false, targets: [target], setsGiven: true, loadKind: 'total', perSide: false, restSec: 120, group: null, roundRestSec: null, rule: { kind: 'double', stepKg: 2.5 }, archivedAt: null, createdAt: at, updatedAt: at };
@@ -43,10 +39,5 @@ export const wrongAim: Block = { ...block, aim: 'speed' };
 export const wrongOrigin: SetRecord = { ...record, origin: 'v1' };
 // @ts-expect-error data of version 1 is not this data
 export const wrongVersion: AppData['version'] = 1;
-`);
-  try {
-    expect(spawnSync('npx', ['--no-install', 'tsc', '--noEmit', '--pretty', 'false'], { cwd: REPO, encoding: 'utf8' }).stdout).toBe('');
-  } finally {
-    rmSync(probe);
-  }
+`, 'client/src/core/db/probe.ts')).toBe('');
 });

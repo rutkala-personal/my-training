@@ -6,9 +6,9 @@ import { showPart } from '../../shared/part.mjs';
 
 export const PROVES = ['client/src/i18n/text.tsx'];
 async function show(page, text, language) {
-  await showPart(page, { StoreProvider: '/src/core/db/store.tsx', 'LanguageProvider, useLanguage': '/src/i18n/language.tsx', TwoLanguageText: '/src/i18n/text.tsx' }, `h(StoreProvider, null, h(LanguageProvider, null,
-    h(function Set() { window.language = useLanguage(); return h('i', null, window.language.language); }), h('p', null, h(TwoLanguageText, { text: ${JSON.stringify(text)} }))))`);
-  await expect(page.locator('#part i')).toBeVisible();
+  await showPart(page, { 'StoreProvider, useStore': '/src/core/db/store.tsx', 'LanguageProvider, useLanguage': '/src/i18n/language.tsx', TwoLanguageText: '/src/i18n/text.tsx' }, `h(StoreProvider, null, h(LanguageProvider, null,
+    h(function Set() { window.language = useLanguage(); return h('i', { title: useStore().status }, window.language.language); }), h('p', null, h(TwoLanguageText, { text: ${JSON.stringify(text)} }))))`);
+  await expect(page.locator('#part i[title="ready"]')).toBeVisible(); // a choice before that would be replaced by the stored one
   await expect.poll(async () => { await page.evaluate((l) => window.language.setLanguage(l), language); return page.locator('#part i').textContent(); }).toBe(language);
   return page.locator('#part p');
 }

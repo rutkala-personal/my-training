@@ -1,3 +1,4 @@
+/* The colours, type sizes and safe-area padding of the app, light and dark. */
 @import "tailwindcss";
 @import "tailwindcss-safe-area";
 
@@ -24,34 +25,53 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #eef1ea;
-  --surface: #f8faf5;
-  --text: #161a17;
-  --dim: #5c665e;
-  --border: #d4dbd0;
-  --accent: #4d7c0f;
-  --on-accent: #ffffff;
+  --bg: #F4F7F9;
+  --surface: #FFFFFF;
+  --text: #24292E;
+  --dim: #5D636B;
+  --border: #E2E8F0;
+  --accent: #2C6E76;
+  --on-accent: #FFFFFF;
+  --bar: #3B8B94;
+  --warn: #B45309;
+  --less-1: #E8A96B;
+  --less-2: #B45309;
+  --more-1: #7FBDC6;
+  --more-2: #2C6E76;
   --danger: #b3261e;
   --on-danger: #ffffff;
+  --load-0: #E2E8F0;
+  --load-1: #C5E3E7;
+  --load-2: #9BD0D7;
+  --load-3: #5BAFBA;
+  --load-4: #3B8B94;
+  --load-5: #1C5A61;
   --radius: 16px;
-  --space-surface: var(--surface);
-  --space-surface-alt: var(--surface);
-  --space-muted: var(--dim);
-  --space-border: var(--border);
-  --space-accent: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111417;
-    --surface: #1a1e21;
-    --text: #f4f6f4;
-    --dim: #9aa3a8;
-    --border: #2a2f33;
-    --accent: #b6f09c;
-    --on-accent: #16240f;
+    --bg: #111315;
+    --surface: #181B1E;
+    --text: #E8EAED;
+    --dim: #A2A9B2;
+    --border: #2A2F34;
+    --accent: #5FB3BC;
+    --on-accent: #111315;
+    --bar: #5FB3BC;
+    --warn: #F2C14E;
+    --less-1: #9C7A3C;
+    --less-2: #F2C14E;
+    --more-1: #3F8F98;
+    --more-2: #5FB3BC;
     --danger: #f2b8b5;
     --on-danger: #3a0d0b;
+    --load-0: #2A2F34;
+    --load-1: #1F474D;
+    --load-2: #2C6E76;
+    --load-3: #3F8F98;
+    --load-4: #5FB3BC;
+    --load-5: #A6DEE3;
   }
 }
 
@@ -61,5 +81,6 @@
   }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 }
