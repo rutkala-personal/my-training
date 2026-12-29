@@ -1,54 +1,54 @@
 # Initial specification: my-training with exercise atlas
-The review of v1 and the owner's requirement of 29 December 2026 are the input.
+Checked again on 29 December 2026 against the corrected `input.md`. The thirteen modules hold. A source "owner" is a link to the owner's own choice on a card; "existing" is code of the earlier app that can be used again, which is no reason by itself.
 
 ## Module: Foundation
-Languages, upgrade of stored data, notes, protection of what is stored.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Languages, notes, protection of what is stored, upgrades between versions.
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY, existing client/src/core
 
 ## Module: Exercise atlas
 Every exercise with its muscles, explanation and demonstration.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS5KBwvoy1ghNBjtMhcVjJjB, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY
 
 ## Module: Body map
 Front and back figure that shows load and selects muscles.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF
 
 ## Module: Plan
 Blocks, weeks, sessions.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, existing client/src/plans
 
 ## Module: Sets and progression
 Kinds of sets, targets, rules for the next load.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY
 
 ## Module: Session and log
 Following a session and recording what was done.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, existing client/src/session
 
 ## Module: Analysis
 Load per muscle, planned against done, records.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz, owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis
 
 ## Module: Swaps
 Replacing an exercise with its effect on the body.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY
 
 ## Module: Content and licences
 Where every exercise, clip and drawing comes from.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: existing content/sources.json
 
 ## Module: Today
 The one next step.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: existing client/src/today
 
 ## Module: Files
 Export, import, backup.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: existing client/src/files
 
 ## Module: Guide
 Help inside the app.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Source: existing client/src/guide
 
 ## Module: Account
-Optional sign-in, as in v1.
-Source: owner https://claude.ai/artifact/RtsEpvUxK4FxCAi3as8FVt
+Who may open the app.
+Source: owner https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSFUbRm6u5HKKarYQcR4h56o

@@ -5,6 +5,9 @@
   "steps": {
     "input": {
       "seal": "9432f19a748006f8d04b59e21091ed2b07d05b4fe629f1fe08798fc8bb7d52da"
+    },
+    "initial": {
+      "seal": "c11d8a1c86ef3f6778fcb3a1b3d14c0081d8eb0af510da8be624de51020457ca"
     }
   }
 }
