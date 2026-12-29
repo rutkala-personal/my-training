@@ -6,7 +6,7 @@ Written again on 29 December 2026. Step 1 of `LIFECYCLE.md` for an existing prod
 
 ## 1. The idea in one paragraph
 - *From Muse:* the owner's one hard requirement is an exercise atlas connected both to the training plan and to the real body. Pick an exercise and see which muscles work, on a body map; tap a muscle and get its exercises; the plan view shows what the body will be doing ([first message](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSMF23S7KFAiN89K3JqXtDDk)).
-- *Confirmed:* the body is one figure "Coloured by your training" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF)); the plan shows sessions, weeks and blocks, with "Add planned against done" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz)).
+- *Confirmed:* the body is one figure "Coloured by your training" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSPHk7eAekUoAEFLw5biHsWF)); the plan shows sessions, weeks and blocks, with moving demonstrations and "Add planned against done" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6QDV3HkegcBRBUYiFiGMGz)).
 - *Inferred:* with these two choices the owner took up the requirement. It was never written in their own words.
 
 ## 2. Who it is for, and which problem it solves
@@ -18,7 +18,7 @@ Written again on 29 December 2026. Step 1 of `LIFECYCLE.md` for an existing prod
 - *Observed:* section 8 lists what the earlier code can do and where it fails.
 
 ## 4. What was considered and rejected
-- *Confirmed:* no sleep, soreness or energy: "Training facts only" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis)), and again for sleep: "No, training facts only" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAcgVcexsjGKfiATFA99hN9)). Muse had reported "sleep only"; the owner's own later choice counts.
+- *Confirmed:* no sleep, soreness or energy: "Training facts only" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAVAfhqmsAyage8xgnWzTis)), and again for sleep: "No, training facts only" ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSAcgVcexsjGKfiATFA99hN9)). Muse had reported "sleep only", and repeated it twice after that choice; the owner's own choice counts.
 - *Confirmed:* the app suggests, the owner accepts or refuses. It does not change the plan by itself ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY)).
 - *Confirmed by the choice made:* no body measurements, no photos, no other users for now (the cards of headings 1 and 2).
 
@@ -32,11 +32,11 @@ Written again on 29 December 2026. Step 1 of `LIFECYCLE.md` for an existing prod
 - *Confirmed:* the colours of zohelo: "Take color pallete from zohelo project" ([message](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSGUMkcwTSjqoBGoMVjiP2CZ)).
 - *Confirmed:* only the spec framework is the way of working ([message](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS6Uv8dd9aonvckrFB3yQpWB)).
 - *Confirmed:* Polish and English with a switch; all 1,170 exercises with a filter for the owner's equipment ([card](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCS4udQZtXGs5t9pavAsnsbWY)).
-- *From Muse:* usability first, performance second, free third; private; works offline; no reminders ([message about v1](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSGXMJe2Ae95mqFn9Hgzhtv2)). Free, private and offline fit the owner's own later choices; the order and "no reminders" were never confirmed.
+- *From Muse:* usability first, performance second, free third; private; works offline; no reminders (`docs/v1/tickets.md`, "Key choices"). Free, private and offline fit the owner's own later choices; the order and "no reminders" were never confirmed.
 - *Reported by the project that coordinates all products, not read here:* the owner does not have the earlier app and starts with an empty one. So no old data is moved, and "v1 did it" is no reason for a requirement.
 
 ## 7. What "done" means
-- *From Muse:* two weeks of use without notes, and an export that survives a restart with nothing lost ([message about v1](https://claude.ai/code/project/chan_01DouuUUoLREQM33YM9cTDCS?thread=cmsg_01DouuUUoLREQM33YM9cTDCSGXMJe2Ae95mqFn9Hgzhtv2)). It was meant for v1 and was still open.
+- *From Muse:* two weeks of use without notes, and an export that survives a restart with nothing lost (`docs/v1/tickets.md`, "Acceptance test still open"). It was meant for v1 and was still open.
 - *Open:* the owner has not said it. Proposal for the next approval: two weeks of the owner's own training in the new app, with nothing lost.
 
 # Review of the code
