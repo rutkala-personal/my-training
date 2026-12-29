@@ -47,3 +47,5 @@ Decided by Claude:
 | Points of the first message are built or named as left out | section 8 of the specification |
 
 **Checked by a second Claude** that did not write the text, against the owner's own messages and choices: `spec-reading.md`, 29 December 2026. The repairs were read once more by the same second Claude (end of that file), and what it found then is repaired too.
+
+The step "specification" is closed with this decision of Claude, not with words of the owner. The card of 22:27 UTC is a real choice, but for a text with the old data move and a wrong number behind it. The second reader is a separate Claude agent, started from the thread that wrote the text, with no part in writing it; it is not a separate session.

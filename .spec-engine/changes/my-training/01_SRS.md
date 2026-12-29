@@ -28,7 +28,7 @@ One user, Radek (Q5). Wants to know why a movement works, not only which muscles
 - The phone is the only place the data lives, so an export is the only copy outside it.
 
 ## 8. Apportioning of requirements
-Release 1 holds the foundation, the atlas, the body map and the plan on the body; release 2 holds weeks, blocks, sets and planned against done; release 3 holds suggestions, swaps and the deep texts. This order is Claude's proposal.
+Release 1 holds the foundation, the atlas, the body map and the plan on the body; release 2 holds weeks, blocks, sets and planned against done; release 3 holds suggestions, swaps and the texts: first the one sentence of "why" for each exercise (ATL-06), then the depth for the main lifts (ATL-07). Inside release 1 the atlas and the body map come first, so that the owner can open them early. This order is Claude's proposal.
 
 Asked for in the first message and left out by Claude, with the reason:
 - RPE as a second scale: it is the same fact as reps in reserve, counted from the other end (RPE 8 = 2 in reserve). One scale keeps results comparable.

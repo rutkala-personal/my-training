@@ -16,6 +16,15 @@
     },
     "questions": {
       "seal": "c81ab0a6cfdb0c40dbc2d17ce6cd0d76fb98cf67699971a4de1d7d4fbc854696"
+    },
+    "specification": {
+      "seal": "931ef9e8486dbb1e46962e009a35f8f4cc16fd6b4af299cf5ccdb2f36f659194",
+      "decision": {
+        "what": "The corrected specification with 120 requirements: old data move, Google sign-in in the app and weekly streak out; 55 requirements nobody asked for stay with a written reason, 3 weak ones out",
+        "why": "The owner starts with an empty app, judges the live product and leaves recommended decisions to Claude; each reason is in proposals.md and approvals.md",
+        "link": "https://github.com/rutkala-personal/my-training/blob/main/.spec-engine/changes/my-training/approvals.md",
+        "date": "2026-12-29"
+      }
     }
   }
 }
