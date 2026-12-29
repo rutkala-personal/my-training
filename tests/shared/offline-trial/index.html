@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-from="host">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offline trial</title>
+<style>
+  :root { color-scheme: light dark; font: 18px/1.5 system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 30rem; padding: 1.5rem; }
+  h1 { font-size: 1.4rem; }
+  dt { opacity: .7; font-size: .85rem; }
+  dd { margin: 0 0 1rem; font-size: 1.3rem; font-weight: 600; }
+  a, button { display: block; box-sizing: border-box; width: 100%; min-height: 48px; margin: .75rem 0; padding: .6rem; font: inherit; text-align: center;
+    color: inherit; background: none; border: 1px solid; border-radius: 8px; text-decoration: none; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Offline trial</h1>
+<dl>
+  <dt>This page</dt><dd id="version">version 1</dd>
+  <dt>Where it came from</dt><dd id="from"></dd>
+  <dt>Ready without a connection</dt><dd id="ready">not yet</dd>
+  <dt>The host now</dt><dd id="host" role="status">asking</dd>
+  <dt>Last answer of the host</dt><dd id="last">none yet</dd>
+</dl>
+<button id="ask" type="button">Ask the host again</button>
+<!-- The worker leaves both addresses alone, so they always reach the host. -->
+<a id="signin" href="./?signin" hidden>Sign in</a>
+<a id="signout" href="/cdn-cgi/access/logout">End the sign-in</a>
+<script>
+  const show = (id, text) => { document.getElementById(id).textContent = text; };
+  const KEY = 'offline-trial:last';
+  const last = () => show('last', localStorage.getItem(KEY) ?? 'none yet');
+  show('from', document.documentElement.dataset.from === 'stored' ? 'stored' : 'from the host');
+  last();
+
+  async function ask() {
+    show('host', 'asking');
+    const signin = document.getElementById('signin');
+    try {
+      // "manual": an answer that is sent on to the sign-in is seen as such and never followed.
+      const answer = await fetch('./?ask', { cache: 'no-store', redirect: 'manual' });
+      const signedOut = answer.type === 'opaqueredirect' || answer.status === 401 || answer.status === 403;
+      signin.hidden = !signedOut;
+      if (signedOut) return show('host', 'Sign in to get updates');
+      if (!answer.ok) return show('host', 'error ' + answer.status);
+      localStorage.setItem(KEY, new Date().toLocaleString());
+      last();
+      show('host', 'answers');
+    } catch {
+      show('host', 'no connection');
+    }
+  }
+  document.getElementById('ask').addEventListener('click', ask);
+  addEventListener('online', ask);
+  ask();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {}); // refused while signed out; the worker already there stays
+    navigator.serviceWorker.ready.then(() => show('ready', 'yes'));
+  } else show('ready', 'not possible in this browser');
+</script>
+</body>
+</html>
