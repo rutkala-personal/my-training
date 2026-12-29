@@ -1,0 +1,19 @@
+{
+  "kind": "web",
+  "spec": ".spec-engine/changes/my-training",
+  "commands": {
+    "install": "npm ci --ignore-scripts --no-audit --no-fund && npx playwright install chromium",
+    "typecheck": "npm run -s typecheck",
+    "test": "npm test",
+    "build": "npm run build",
+    "preview": "npx vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "e2e": "npm run e2e -- --project android"
+  },
+  "dataPaths": ["client/src/core/db/**", "client/src/core/upgrade/**", "client/src/files/transfer.ts"],
+  "releaseFiles": ["wrangler.jsonc", "scripts/release.ts"],
+  "testPaths": ["tests/shared/**", "tests/files/samples/**"],
+  "pullRequest": { "labels": [], "checks": ["check"], "workflows": ["check"] },
+  "oneRun": true,
+  "lineEnabledAt": "2026-12-29T00:00:00Z",
+  "auditedAreas": []
+}

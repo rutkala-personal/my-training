@@ -1,5 +1,5 @@
 // CORE-001: the stand-ins for what v1 took from the platform it was built on.
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../../shared/check.mjs';
 import { DEV, showPart } from '../../shared/part.mjs';
 
 export const PROVES = ['client/src/ui/platform.tsx'];

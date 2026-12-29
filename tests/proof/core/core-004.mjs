@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { expect, test } from 'vitest';
+import { expect, test } from '../../shared/check.mjs';
 
 export const PROVES = ['tsconfig.json', 'AGENTS.md'];
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
