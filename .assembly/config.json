@@ -12,7 +12,7 @@
   "dataPaths": ["client/src/core/db/**", "client/src/core/upgrade/**", "client/src/files/transfer.ts"],
   "releaseFiles": ["wrangler.jsonc", "scripts/release.ts"],
   "testPaths": ["tests/shared/**", "tests/files/samples/**"],
-  "pullRequest": { "labels": [], "checks": ["check"], "workflows": ["check"] },
+  "pullRequest": { "labels": [], "checks": ["check", "gates", "safety"], "workflows": ["check", "gates", "safety"] },
   "released": false,
   "oneRun": true,
   "coder": { "model": "claude-haiku-5-5", "dollars": 2 },

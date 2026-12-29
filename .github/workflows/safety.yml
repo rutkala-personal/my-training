@@ -1,0 +1,25 @@
+name: safety
+
+# Pinned actions, Dependabot settings, security policy, and keys in the commits: safety/ of the framework.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '47 5 * * 1' # Mondays, over the whole history
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: rutkala-lab/spec-engine-template/safety/check@5050aaae054d8d641d4d9f0838452f0ff20f7e17  # v1.0.0 of the safety set
