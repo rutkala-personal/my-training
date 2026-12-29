@@ -22,3 +22,18 @@ export const everything = (page) => page.evaluate(async () => {
   const { db } = window.store;
   return Object.fromEntries(await Promise.all([...db.objectStoreNames].map(async (s) => [s, await db.getAll(s)])));
 });
+/** A file of this app with these rows ({ <list>: rows }), as FILE-001 makes it. */
+export const v2File = (rows, settings = {}) => JSON.stringify({
+  app: 'my-training', version: 2, minReader: 2, exportedAt: '2026-12-29T08:00:00.000Z', beforeUpgrade: null,
+  data: {
+    version: 2, minReader: 2, user: { id: 'u', displayName: null, email: null, createdAt: '2026-12-01T10:00:00.000Z', updatedAt: '2026-12-01T10:00:00.000Z' },
+    settings: { language: null, placeId: null, lastExportAt: null, startedAt: '2026-12-01T10:00:00.000Z', groupLines: {}, ...settings },
+    ...Object.fromEntries(['sessionPlans', 'planItems', 'blocks', 'cycles', 'sessions', 'setRecords', 'notes', 'ownExercises', 'exerciseEdits', 'places', 'suggestions', 'swaps'].map((l) => [l, []])), ...rows,
+  },
+});
+/** Brings a file into an app that was never opened, on its first page. */
+export async function bring(page, text) {
+  await page.getByRole('button', { name: 'Bring my data from the old app', exact: true }).click();
+  await choose(page, page.getByRole('button', { name: 'Choose the file', exact: true }), text);
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+}

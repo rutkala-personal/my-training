@@ -51,7 +51,8 @@ function ofVitest(result) {
   return result.testResults.flatMap((f) => f.assertionResults).map((c) => ({ name: c.fullName, ok: c.status === 'passed', why: c.failureMessages.join('\n') }));
 }
 
+/** A case that never ran, because what comes before all cases failed, is a failure too. */
 function ofPlaywright(result) {
   const inside = (suite) => [...suite.specs, ...(suite.suites ?? []).flatMap(inside)];
-  return result.suites.flatMap(inside).map((s) => ({ name: s.title, ok: s.ok, why: s.tests.flatMap((t) => t.results).flatMap((r) => r.errors).map((e) => e.message).join('\n') }));
+  return result.suites.flatMap(inside).map((s) => ({ name: s.title, ok: s.ok && s.tests.every((t) => t.status !== 'skipped'), why: s.tests.flatMap((t) => t.results).flatMap((r) => r.errors).map((e) => e.message).join('\n') }));
 }

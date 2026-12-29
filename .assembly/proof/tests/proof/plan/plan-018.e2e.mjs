@@ -1,12 +1,12 @@
 // PLAN-018: PlansScreen waits for the save. onCreatePlan, onUpdatePlan and onDeletePlan answer true, false or a promise of one of them. While a promise is open, the button that was tapped is
-// disabled; a rejected promise counts as false. The form closes and its note comes only after true. All words stay as they are.
+// disabled; a rejected promise counts as false. The form closes and its note comes only after true. All words stay as they are. Later issues let the screen read the store, too; it then still shows a plan that is only in its props.
 import { expect, test } from '../../shared/check.mjs';
-import { showPart } from '../../shared/part.mjs';
+import { showOldScreen } from '../../shared/screen.mjs';
 
 export const PROVES = ['client/src/plans/PlansScreen.tsx'];
 const times = { createdAt: '2026-12-29T09:30:00.000Z', updatedAt: '2026-12-29T09:30:00.000Z' };
 const DATA = { version: 1, user: { id: 'u', displayName: null, email: null, ...times }, plans: [{ id: 'p', name: 'Lower', ...times }], items: [{ id: 'i', planId: 'p', name: 'Squat', order: 0, sets: 4, reps: 8, weightKg: 80, timeSec: null, restSec: null, ...times }], sessions: [], logs: [], notes: [] };
-const show = (page, answer) => showPart(page, { PlansScreen: '/src/plans/PlansScreen.tsx' }, `(() => {
+const show = (page, answer) => showOldScreen(page, { PlansScreen: '/src/plans/PlansScreen.tsx' }, `(() => {
   window.calls = [];
   const say = (name) => () => { window.calls.push(name); return ${answer}; };
   return h(PlansScreen, { data: ${JSON.stringify(DATA)}, onCreatePlan: say('create'), onUpdatePlan: say('update'), onDeletePlan: say('delete'), onStartSession() {}, onContinueSession() {}, onResumeSession() {} });

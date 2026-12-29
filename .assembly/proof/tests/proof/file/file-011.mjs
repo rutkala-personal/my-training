@@ -47,7 +47,7 @@ test('S-FILE-011-2 every list is compared, also those that v1 does not have', ()
     expect(done.said.some((l) => new RegExp(`^${list} \\d+( \\w+)?: (lost|changed)$`).test(l)), `${list}: ${done.said.join(' / ')}`).toBe(true);
     expect(done.code).toBe(1);
   }
-  const done = run('(d) => { d.setRecords[2].kg = 1; d.settings.groupLines = {}; }');
+  const done = run('(d) => { d.setRecords[2].kg = 1; d.settings.groupLines = { lats: 1 }; }');
   expect(done.said).toContain('setRecords 2 kg: changed');
   expect(done.said.some((l) => /^meta \d+ value: changed$/.test(l))).toBe(true);
 }, 120_000);
